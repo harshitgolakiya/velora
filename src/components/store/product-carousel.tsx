@@ -7,20 +7,18 @@ import { ProductScroller } from "./product-scroller";
 export function ProductCarousel({
   products,
   title,
-  subtitle,
   ctaHref,
   ctaLabel,
   priorityCount = 0,
 }: {
   products: Product[];
   title: string;
-  subtitle?: string;
   ctaHref: string;
   ctaLabel: string;
   priorityCount?: number;
 }) {
   return (
-    <ProductScroller title={title} subtitle={subtitle} ctaHref={ctaHref} ctaLabel={ctaLabel}>
+    <ProductScroller title={title} ctaHref={ctaHref} ctaLabel={ctaLabel}>
       {products.map((product, index) => (
         <div
           key={product.id}
@@ -31,7 +29,7 @@ export function ProductCarousel({
             product={product}
             priority={index < priorityCount}
             className="select-none"
-            imageSizes="(min-width: 1800px) 260px, (min-width: 1024px) 25vw, (min-width: 640px) 42vw, 78vw"
+            imageSizes="(min-width: 1024px) 25vw, (min-width: 640px) 42vw, 62vw"
           />
         </div>
       ))}

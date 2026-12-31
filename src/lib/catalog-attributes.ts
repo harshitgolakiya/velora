@@ -30,6 +30,17 @@ export function isValidCatalogAttribute(value: string | null | undefined) {
   return normalizeCatalogAttribute(value) !== null;
 }
 
+const sizeOrder = ["xxs", "xs", "s", "m", "l", "xl", "xxl", "2xl", "3xl"];
+
+/** Smallest to largest. Names outside the letter scale keep their order, after it. */
+export function sortSizes(values: string[]) {
+  const rank = (value: string) => {
+    const index = sizeOrder.indexOf(value.toLowerCase());
+    return index < 0 ? sizeOrder.length : index;
+  };
+  return [...values].sort((a, b) => rank(a) - rank(b));
+}
+
 export function uniqueCatalogAttributes(values: Array<string | null | undefined>) {
   const byKey = new Map<string, string>();
   for (const value of values) {

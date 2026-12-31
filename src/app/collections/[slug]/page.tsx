@@ -57,7 +57,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd(collection, collectionProducts.length)) }}
       />
-      <PageHeader eyebrow={catalogCopy[locale].collection} title={collection.name} description={collection.summary} image={collection.image} />
+      <PageHeader title={collection.name} description={collection.summary} image={collection.image} />
       <section className="storefront-container py-12">
         <Breadcrumbs items={[{ label: catalogCopy[locale].shop, href: "/shop" }, { label: collection.name }]} />
         <ShopControls

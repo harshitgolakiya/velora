@@ -4,7 +4,7 @@ import { CollectionStatus, Prisma, ProductStatus } from "@prisma/client";
 import { prisma } from "./prisma";
 import { publishDueScheduledCollections, publishDueScheduledHomepageSections, publishDueScheduledProducts } from "./scheduled-publishing";
 import { categoryDescriptions, collections as fallbackCollections, products as fallbackProducts, type Category, type Collection, type Product, type ProductMedia } from "./catalog";
-import { normalizeCatalogAttribute, uniqueCatalogAttributes } from "./catalog-attributes";
+import { normalizeCatalogAttribute, sortSizes, uniqueCatalogAttributes } from "./catalog-attributes";
 import { buildPublishedReviewPresentation } from "./review-presentation";
 import type { Locale } from "./i18n";
 import {
@@ -206,7 +206,7 @@ function mapProduct(row: ProductWithRelations, mediaMetadata: MediaMetadataByUrl
   const displayColorName = (name: string) => normalizeCatalogAttribute(name, "One Color") ?? "One Color";
   const displaySizeName = (name: string) => normalizeCatalogAttribute(name, "One Size") ?? "One Size";
   const colorNames = uniqueCatalogAttributes(row.variants.map((variant) => displayColorName(variant.color.name)));
-  const sizeNames = uniqueCatalogAttributes(row.variants.map((variant) => displaySizeName(variant.size.name)));
+  const sizeNames = sortSizes(uniqueCatalogAttributes(row.variants.map((variant) => displaySizeName(variant.size.name))));
   const colorHex = Object.fromEntries(row.variants.map((variant) => [displayColorName(variant.color.name), variant.color.hex]));
   const variantMediaByColor = row.variants.reduce<Record<string, ProductMedia[]>>((map, variant) => {
     const colorName = displayColorName(variant.color.name);

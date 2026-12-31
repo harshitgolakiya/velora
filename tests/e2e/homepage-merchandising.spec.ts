@@ -18,6 +18,7 @@ async function stabilize(page: Page) {
 }
 
 async function railMetrics(page: Page, railTestId: string) {
+  await expect(page.getByTestId(railTestId)).toBeVisible();
   return page.getByTestId(railTestId).locator(".homepage-product-grid").evaluate((viewport) => {
     const viewportBox = viewport.getBoundingClientRect();
     const slides = Array.from(viewport.querySelectorAll(".homepage-product-slide"));
@@ -103,6 +104,7 @@ test.describe("homepage merchandising", () => {
     await stabilize(page);
 
     await page.goto("/", { waitUntil: "domcontentloaded" });
+    await expect(page.getByTestId("home-spotlight-banner")).toBeVisible();
     const box = await page.getByTestId("home-spotlight-banner").boundingBox();
 
     expect(Math.round(box?.x ?? -1)).toBe(0);
@@ -130,7 +132,7 @@ test.describe("homepage merchandising", () => {
     expect((collectionFrame?.width ?? 0) / (collectionFrame?.height ?? 1)).toBeCloseTo(16 / 10, 1);
   });
 
-  test("product sliders show five cards at desktop and six at wide desktop", async ({ page }, testInfo) => {
+  test("product sliders show four cards at desktop and five at wide desktop", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "desktop-chromium", "Manual viewport coverage only needs the desktop project.");
     await stabilize(page);
 
@@ -138,14 +140,14 @@ test.describe("homepage merchandising", () => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
     let metrics = await railMetrics(page, "home-product-rail-home-new-collection-slider");
     expect(metrics.childCount).toBeGreaterThan(5);
-    expect(metrics.fullyVisible).toBe(5);
+    expect(metrics.fullyVisible).toBe(4);
     expect(metrics.scrollWidth).toBeGreaterThan(metrics.clientWidth);
 
     await page.setViewportSize({ width: 1920, height: 1200 });
     await page.reload({ waitUntil: "domcontentloaded" });
     metrics = await railMetrics(page, "home-product-rail-home-new-collection-slider");
     expect(metrics.childCount).toBeGreaterThan(5);
-    expect(metrics.fullyVisible).toBe(6);
+    expect(metrics.fullyVisible).toBe(5);
     expect(metrics.scrollWidth).toBeGreaterThan(metrics.clientWidth);
   });
 

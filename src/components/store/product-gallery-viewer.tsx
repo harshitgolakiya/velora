@@ -41,7 +41,7 @@ export function ProductGalleryViewer({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="storefront-overlay fixed inset-0 z-[100] bg-[var(--scrim)] backdrop-blur-sm" />
+        <Dialog.Overlay className="storefront-overlay fixed inset-0 z-[100] bg-[var(--scrim)]" />
         <Dialog.Content aria-label="Product media gallery" className="storefront-gallery-viewer fixed inset-0 z-[120] overflow-auto bg-[var(--background)]">
           <Dialog.Title className="sr-only">{productName} full-screen image</Dialog.Title>
           <Dialog.Description className="sr-only">Use the arrow controls or keyboard arrow keys to browse product images.</Dialog.Description>
@@ -53,12 +53,12 @@ export function ProductGalleryViewer({
               }}
               aria-label={canSourceZoom ? (zoomed ? "Zoom out" : "Zoom in") : "Source image is not large enough to zoom"}
               disabled={!canSourceZoom}
-              className="btn btn-soft btn-icon btn-round"
+              className="btn btn-soft btn-icon"
             >
               {zoomed ? <ZoomOut className="size-5" /> : <ZoomIn className="size-5" />}
             </button>
             <Dialog.Close asChild>
-              <button type="button" aria-label="Close full-screen image" className="btn btn-soft btn-icon btn-round">
+              <button type="button" aria-label="Close full-screen image" className="btn btn-soft btn-icon">
                 <X className="size-5" />
               </button>
             </Dialog.Close>
@@ -88,7 +88,7 @@ export function ProductGalleryViewer({
                 previous();
               }}
               aria-label={copy.previousMedia}
-              className="btn btn-soft btn-icon btn-round absolute start-4 top-1/2 z-10 -translate-y-1/2"
+              className="btn btn-soft btn-icon absolute start-4 top-1/2 z-10 -translate-y-1/2"
             >
               <PrevIcon className="size-5" />
             </button>
@@ -99,7 +99,7 @@ export function ProductGalleryViewer({
                 next();
               }}
               aria-label={copy.nextMedia}
-              className="btn btn-soft btn-icon btn-round absolute end-4 top-1/2 z-10 -translate-y-1/2"
+              className="btn btn-soft btn-icon absolute end-4 top-1/2 z-10 -translate-y-1/2"
             >
               <NextIcon className="size-5" />
             </button>

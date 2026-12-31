@@ -21,7 +21,7 @@ export function ShopFilterDrawer({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="storefront-overlay fixed inset-0 z-[110] bg-[var(--scrim)] backdrop-blur-sm" />
+        <Dialog.Overlay className="storefront-overlay fixed inset-0 z-[110] bg-[var(--scrim)]" />
         <Dialog.Content className="storefront-drawer-right storefront-panel fixed inset-y-0 end-0 z-[110] flex w-full max-w-xl flex-col bg-[var(--surface)] text-[var(--foreground)] lg:max-w-md">
           <Dialog.Title className="sr-only">Filter and sort products</Dialog.Title>
           <Dialog.Description className="sr-only">Refine the product grid by sort order, category, size, color, collection, style, gender, and material.</Dialog.Description>
@@ -31,7 +31,7 @@ export function ShopFilterDrawer({
               <p className="mt-1 text-sm text-[var(--muted)]">{matchCount} matching {noun}</p>
             </div>
             <Dialog.Close asChild>
-              <button type="button" aria-label="Close filters" className="btn btn-soft btn-icon btn-sm btn-round">
+              <button type="button" aria-label="Close filters" className="btn btn-soft btn-icon btn-sm">
                 <X className="size-4" />
               </button>
             </Dialog.Close>

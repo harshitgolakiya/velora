@@ -77,7 +77,7 @@ export function ProductReviews({ product }: { product: Product }) {
     <section className="mt-20 border-t border-[var(--border)] pt-12" id="reviews">
       <div className={`grid gap-10 ${canReview || ownReview ? "lg:grid-cols-[minmax(0,1fr)_360px]" : ""}`}>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">Customer reviews</p>
+          <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">Customer reviews</p>
           <h2 className="display-md mt-3">
             {reviews.length ? `${product.rating.toFixed(1)} from ${product.reviews} ${product.reviews === 1 ? "review" : "reviews"}` : "No approved reviews yet"}
           </h2>
@@ -101,7 +101,7 @@ export function ProductReviews({ product }: { product: Product }) {
           <p className="mt-2 text-xs leading-5 text-[var(--muted)]">Sign in with the account used for a delivered purchase. Submissions are moderated before publishing.</p>
           {ownReview ? (
             <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-              <span className="storefront-panel-row border border-[var(--border)] px-2 py-1 font-semibold uppercase tracking-[0.08em]">{ownReview.status}</span>
+              <span className="storefront-panel-row border border-[var(--border)] px-2 py-1 font-medium uppercase tracking-[0.08em]">{ownReview.status}</span>
               <span className="text-[var(--muted)]">
                 {ownReview.canEdit && ownReview.editableUntil
                   ? `Editable until ${new Intl.DateTimeFormat("en-AE", { dateStyle: "medium" }).format(new Date(ownReview.editableUntil))}`
@@ -140,7 +140,7 @@ export function ProductReviews({ product }: { product: Product }) {
               multiple
               disabled={ownReview ? !ownReview.canEdit : false}
               onChange={(event) => setFiles(Array.from(event.target.files ?? []).slice(0, 3))}
-              className="storefront-action block w-full border border-[var(--border)] bg-[var(--background)] p-2 text-xs file:me-3 file:border-0 file:bg-[var(--accent)] file:px-3 file:py-2 file:font-semibold file:text-[var(--on-accent)]"
+              className="storefront-action block w-full border border-[var(--border)] bg-[var(--background)] p-2 text-xs file:me-3 file:border-0 file:bg-[var(--accent)] file:px-3 file:py-2 file:font-medium file:text-[var(--on-accent)]"
             />
             {files.length ? <span className="text-xs font-normal text-[var(--muted)]">{files.map((file) => file.name).join(", ")}</span> : null}
           </label>
@@ -178,7 +178,7 @@ export function ProductReviews({ product }: { product: Product }) {
                 ) : null}
                 {review.adminResponse ? (
                   <div className="storefront-panel-row mt-5 border border-[var(--border)] border-s-[3px] border-s-[var(--accent)] p-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.1em]">Response from the team</p>
+                    <p className="text-xs font-medium uppercase tracking-[0.08em]">Response from the team</p>
                     <p className="mt-1 text-sm leading-6 text-[var(--muted)]">{review.adminResponse}</p>
                   </div>
                 ) : null}

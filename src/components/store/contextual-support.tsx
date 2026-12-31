@@ -29,9 +29,9 @@ export function ContextualSupport({ context, orderNumber, product, compact = fal
       <div className="flex gap-3">
         <CircleHelp className="mt-0.5 size-5 shrink-0 text-[var(--accent-text)]" />
         <div className="min-w-0 flex-1">
-          <h2 className="font-semibold">{content.title}</h2>
+          <h2 className="font-medium">{content.title}</h2>
           <p className="mt-1 text-sm leading-6 text-[var(--muted)]">{content.body}</p>
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold">
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium">
             {content.links.map(([label, href]) => <Link key={href} href={localizedPath(href, locale)} className="underline underline-offset-4">{label}</Link>)}
             <Link href={`${localizedPath("/contact", locale)}?${query}`} className="inline-flex items-center gap-1 text-[var(--accent-text)] underline underline-offset-4">Contact customer care <ExternalLink className="size-3" /></Link>
           </div>

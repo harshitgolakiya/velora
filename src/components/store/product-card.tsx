@@ -79,7 +79,7 @@ export function ProductCard({
     <article className={cn("storefront-product-card group/card relative min-w-0", className)}>
       <div className="storefront-product-card-media storefront-product-media relative">
         <Link href={productHref} className="storefront-product-media-link block" onClick={rememberPosition}>
-          <div className="relative aspect-[3/4]">
+          <div className="relative aspect-[4/5]">
             <Image
               key={`primary-${selectedColor}-${image}`}
               src={image}
@@ -139,7 +139,7 @@ export function ProductCard({
           aria-pressed={liked}
           onClick={() => toggleWishlist(product.slug)}
           className={cn(
-            "btn btn-on-photo btn-icon btn-sm btn-round absolute end-2.5 top-2.5 transition-opacity [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/card:opacity-100 [@media(hover:hover)]:focus-visible:opacity-100",
+            "btn btn-on-photo btn-icon btn-sm absolute end-2.5 top-2.5 transition-opacity [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/card:opacity-100 [@media(hover:hover)]:focus-visible:opacity-100",
             liked && "[@media(hover:hover)]:opacity-100",
           )}
         >
@@ -147,27 +147,26 @@ export function ProductCard({
         </button>
       </div>
 
-      <div className="mt-3 flex items-start justify-between gap-3">
+      <div className="mt-3 pe-2">
         <div className="min-w-0">
-          <Link href={productHref} onClick={rememberPosition} className="line-clamp-2 text-[15px] font-medium leading-5 text-[var(--foreground)]">
+          <Link href={productHref} onClick={rememberPosition} className="line-clamp-2 text-[15px] font-medium leading-5 text-[var(--foreground)] underline-offset-4 hover:underline focus-visible:underline">
             {product.name}
           </Link>
-          <p className="mt-1 text-xs text-[var(--muted)]">{product.category}</p>
         </div>
-        <div className="shrink-0 text-end text-sm">
+        <div className="mt-1 flex flex-wrap gap-x-2 text-[15px] tabular-nums">
           {product.salePrice ? (
             <>
-              <p className="font-medium price-sale">{formatAed(product.salePrice, locale)}</p>
-              <p className="text-xs text-[var(--muted)] line-through">{formatAed(product.price, locale)}</p>
+              <p className="price-sale">{formatAed(product.salePrice, locale)}</p>
+              <p className="text-[var(--muted)] line-through">{formatAed(product.price, locale)}</p>
             </>
           ) : (
-            <p className="font-medium">{formatAed(product.price, locale)}</p>
+            <p className="text-[var(--muted)]">{formatAed(product.price, locale)}</p>
           )}
         </div>
       </div>
 
       {product.colors.length > 1 ? (
-        <div className="mt-2 flex items-center gap-1" role="group" aria-label={`Available colors for ${product.name}`}>
+        <div className="mt-1.5 flex flex-wrap items-center gap-0.5" role="group" aria-label={`Available colors for ${product.name}`}>
           {product.colors.map((color) => (
             <button
               type="button"
@@ -181,7 +180,7 @@ export function ProductCard({
               <span aria-hidden="true" style={{ backgroundColor: product.colorHex?.[color] ?? swatchColors[color] ?? "#B8B2A7" }} />
             </button>
           ))}
-          {product.stock > 0 && product.stock <= 5 ? <span className="ms-auto text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">{product.stock} left</span> : null}
+          {product.stock > 0 && product.stock <= 5 ? <span className="ms-auto pe-2 text-xs text-[var(--muted)]">{product.stock} left</span> : null}
         </div>
       ) : null}
     </article>

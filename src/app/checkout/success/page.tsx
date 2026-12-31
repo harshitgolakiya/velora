@@ -243,7 +243,7 @@ export default async function CheckoutSuccessPage({
               <Clock3 className="size-10 text-[var(--accent-text)]" />
             )}
           </div>
-          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-text)]">
+          <p className="mt-5 text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">
             Order {order.orderNumber}
           </p>
           <h1 className="display-lg mt-2">
@@ -264,7 +264,7 @@ export default async function CheckoutSuccessPage({
 
         {/* ── What happens next ─────────────────────────────────────────── */}
         <div className="mt-12">
-          <h2 className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
+          <h2 className="mb-5 text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">
             What happens next
           </h2>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -277,7 +277,7 @@ export default async function CheckoutSuccessPage({
                   {step.icon}
                 </div>
                 <div>
-                  <p className="text-sm font-semibold">{step.title}</p>
+                  <p className="text-sm font-medium">{step.title}</p>
                   <p className="mt-1 text-xs leading-5 text-[var(--muted)]">{step.desc}</p>
                 </div>
               </div>
@@ -290,7 +290,7 @@ export default async function CheckoutSuccessPage({
           <div className="flex items-center gap-3 border-b border-[var(--border)] px-5 py-4">
             <Package className="size-5 text-[var(--accent-text)]" />
             <div>
-              <p className="text-sm font-semibold">Order summary</p>
+              <p className="text-sm font-medium">Order summary</p>
               <p className="text-xs text-[var(--muted)]">
                 {order.items.reduce((sum, item) => sum + item.quantity, 0)} items
               </p>
@@ -334,7 +334,7 @@ export default async function CheckoutSuccessPage({
                 {Number(order.shippingTotal) === 0 ? "Free" : formatAed(Number(order.shippingTotal))}
               </span>
             </div>
-            <div className="flex justify-between border-t border-[var(--border)] pt-3 text-base font-semibold">
+            <div className="flex justify-between border-t border-[var(--border)] pt-3 text-base font-medium">
               <span>Total</span>
               <span>{formatAed(Number(order.total))}</span>
             </div>
@@ -346,7 +346,7 @@ export default async function CheckoutSuccessPage({
           <div className="card mt-4 flex gap-4 px-5 py-4">
             <MapPin className="mt-0.5 size-5 shrink-0 text-[var(--accent-text)]" />
             <div className="text-sm">
-              <p className="font-semibold">Delivery address</p>
+              <p className="font-medium">Delivery address</p>
               <p className="mt-1.5 leading-6 text-[var(--muted)]">
                 {order.shippingAddress.name}<br />
                 {order.shippingAddress.line1}
@@ -364,7 +364,7 @@ export default async function CheckoutSuccessPage({
             <div className="flex gap-3">
               <Truck className="mt-0.5 size-5 shrink-0 text-[var(--accent-text)]" />
               <div>
-                <p className="text-sm font-semibold">Tracking number</p>
+                <p className="text-sm font-medium">Tracking number</p>
                 <p className="mt-0.5 font-mono text-xs text-[var(--muted)]">
                   {order.shipment.trackingNo}
                 </p>
@@ -372,7 +372,7 @@ export default async function CheckoutSuccessPage({
             </div>
             <Link
               href="/track-order"
-              className="flex shrink-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] underline underline-offset-2"
+              className="flex shrink-0 items-center gap-1.5 text-xs font-medium uppercase tracking-[0.08em] underline underline-offset-2"
             >
               Track <ArrowRight className="size-3.5" />
             </Link>
@@ -384,14 +384,14 @@ export default async function CheckoutSuccessPage({
           <div className="flex items-center gap-3">
             <HeadphonesIcon className="size-5 shrink-0 text-[var(--accent-text)]" />
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold">Need help with your order?</p>
+              <p className="text-sm font-medium">Need help with your order?</p>
               <p className="mt-0.5 text-xs text-[var(--muted)]">
                 Our team is available 9 am-9 pm Gulf time, 7 days a week.
               </p>
             </div>
             <Link
               href="/contact"
-              className="storefront-action shrink-0 border border-[var(--border)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition hover:bg-[var(--hover)] motion-reduce:transition-none"
+              className="storefront-action shrink-0 border border-[var(--border)] px-4 py-2 text-xs font-medium uppercase tracking-[0.08em] transition hover:bg-[var(--hover)] motion-reduce:transition-none"
             >
               Contact us
             </Link>

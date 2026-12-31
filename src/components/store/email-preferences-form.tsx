@@ -101,7 +101,7 @@ export function EmailPreferencesForm({ token }: { token: string }) {
             <Check className="size-3 opacity-0 transition peer-checked:opacity-100" />
           </span>
           <span className="min-w-0">
-            <span className="block font-semibold">{title}</span>
+            <span className="block font-medium">{title}</span>
             <span className="mt-1 block text-sm leading-6 text-[var(--muted)]">{description}</span>
           </span>
         </label>

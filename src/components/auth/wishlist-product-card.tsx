@@ -73,7 +73,7 @@ export function WishlistProductCard({ product }: { product: Product }) {
       />
       <div className="grid gap-2 border border-[var(--border)] bg-[var(--background)] p-3">
         <div className="grid gap-2 min-[360px]:grid-cols-2">
-          <label className="grid gap-1 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">
+          <label className="grid gap-1 text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">
             Color
             <select
               value={color}
@@ -85,7 +85,7 @@ export function WishlistProductCard({ product }: { product: Product }) {
               ))}
             </select>
           </label>
-          <label className="grid gap-1 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">
+          <label className="grid gap-1 text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">
             Size
             <select
               value={size}

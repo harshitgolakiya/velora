@@ -216,7 +216,7 @@ export function ProductActions({
           <span className="font-medium">{copy.color}</span>
           <span className="text-[var(--muted)]">{color}</span>
         </div>
-        <div className="mt-2 flex flex-wrap gap-1" role="group" aria-label={copy.chooseColor}>
+        <div className="-ms-1 mt-2 flex flex-wrap gap-1" role="group" aria-label={copy.chooseColor}>
           {product.colors.map((name) => {
             const hex = product.colorHex?.[name] ?? fallbackColorHex[name] ?? "#B8B2A7";
             return (
@@ -244,31 +244,31 @@ export function ProductActions({
           </span>
           <Dialog.Root>
             <Dialog.Trigger asChild>
-              <button type="button" className="inline-flex min-h-8 items-center gap-1.5 text-xs text-[var(--muted)] underline underline-offset-4 hover:text-[var(--foreground)]">
+              <button type="button" className="inline-flex min-h-9 items-center gap-1.5 text-sm underline underline-offset-4 hover:text-[var(--foreground)]">
                 <Ruler className="size-3.5" />
                 {copy.sizeGuide}
               </button>
             </Dialog.Trigger>
             <Dialog.Portal>
-              <Dialog.Overlay className="storefront-overlay fixed inset-0 z-[110] bg-[var(--scrim)] backdrop-blur-sm" />
+              <Dialog.Overlay className="storefront-overlay fixed inset-0 z-[110] bg-[var(--scrim)] " />
               <Dialog.Content className="storefront-drawer-right storefront-panel fixed inset-y-0 end-0 z-[110] w-full max-w-lg overflow-y-auto bg-[var(--surface)] p-6 text-[var(--foreground)] sm:p-8">
                 <div className="flex items-start justify-between gap-5">
                   <div>
                     <Dialog.Title className="display-md">{product.category} {copy.sizeGuide.toLowerCase()}</Dialog.Title>
                     <Dialog.Description className="mt-3 text-sm leading-6 text-[var(--muted)]">{copy.sizeGuideDescription}</Dialog.Description>
                   </div>
-                  <Dialog.Close aria-label={copy.closeSizeGuide} className="btn btn-soft btn-icon btn-sm btn-round shrink-0">
+                  <Dialog.Close aria-label={copy.closeSizeGuide} className="btn btn-soft btn-icon btn-sm shrink-0">
                     <X className="size-4" />
                   </Dialog.Close>
                 </div>
                 <div className="card mt-8 overflow-x-auto">
                   <table className="w-full border-collapse text-start text-sm">
                     <thead>
-                      <tr className="border-b border-[var(--border)] bg-[var(--card)] text-[11px] uppercase tracking-[0.14em] text-[var(--muted)]">
-                        <th className="px-4 py-3 font-semibold">{copy.size}</th>
-                        <th className="px-4 py-3 font-semibold">{copy.bust}</th>
-                        <th className="px-4 py-3 font-semibold">{copy.waist}</th>
-                        <th className="px-4 py-3 font-semibold">{copy.hip}</th>
+                      <tr className="border-b border-[var(--border)] bg-[var(--card)] text-xs uppercase tracking-[0.08em] text-[var(--muted)]">
+                        <th className="px-4 py-3 font-medium">{copy.size}</th>
+                        <th className="px-4 py-3 font-medium">{copy.bust}</th>
+                        <th className="px-4 py-3 font-medium">{copy.waist}</th>
+                        <th className="px-4 py-3 font-medium">{copy.hip}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -345,7 +345,7 @@ export function ProductActions({
 
       <div>
         <div className="grid grid-cols-[minmax(0,1fr)_3.5rem] gap-3 sm:flex sm:items-stretch">
-          <div className="card col-span-2 flex h-14 w-fit shrink-0 items-center" aria-label={copy.quantity}>
+          <div className="card col-span-2 flex h-13 w-fit shrink-0 items-center !border-[var(--control-border)]" role="group" aria-label={copy.quantity}>
             <button type="button" onClick={() => setQty(Math.max(1, effectiveQty - 1))} aria-label={copy.decreaseQuantity} className="grid h-full w-11 place-items-center hover:bg-[var(--hover)]">
               <Minus className="size-4" />
             </button>
@@ -369,7 +369,7 @@ export function ProductActions({
             onClick={() => toggleWishlist(product.slug, selectedVariant ? { variantId: selectedVariant.id, color, size: effectiveSize } : { color, size: effectiveSize })}
             aria-label={inWishlist ? copy.removeFromWishlist : copy.addToWishlist}
             aria-pressed={inWishlist}
-            className="btn btn-soft btn-icon h-14 w-14 shrink-0"
+            className="btn btn-soft btn-icon h-13 w-13 shrink-0"
           >
             <Heart className={cn("size-5", inWishlist && "fill-[var(--sale)] text-[var(--sale)]")} />
           </button>
@@ -406,7 +406,7 @@ export function ProductActions({
               <div role={alertState === "error" ? "alert" : "status"} className={cn("flex flex-wrap items-center justify-between gap-2 text-xs leading-5", alertState === "error" ? "note-warn" : "note-ok")}>
                 <span>{alertMessage}</span>
                 {alertState === "success" || alertState === "existing" ? (
-                  <button type="button" onClick={() => void removeAlert()} className="font-semibold underline underline-offset-4">{copy.removeAlert}</button>
+                  <button type="button" onClick={() => void removeAlert()} className="font-medium underline underline-offset-4">{copy.removeAlert}</button>
                 ) : null}
               </div>
             ) : null}
@@ -442,7 +442,7 @@ export function ProductActions({
 
       {/* Mobile sticky purchase bar */}
       <div
-        className="storefront-bottom-bar fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border)] bg-[var(--surface)]/96 px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3 backdrop-blur sm:hidden"
+        className="storefront-bottom-bar fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border)] bg-[var(--surface)] px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3 sm:hidden"
         data-visible={stickyBar ? "true" : "false"}
         aria-hidden={!stickyBar}
         inert={!stickyBar}
@@ -462,7 +462,7 @@ export function ProductActions({
 
       {/* Desktop sticky purchase bar */}
       <div
-        className="storefront-bottom-bar fixed inset-x-0 bottom-0 z-30 hidden border-t border-[var(--border)] bg-[var(--surface)]/96 py-3 backdrop-blur sm:block"
+        className="storefront-bottom-bar fixed inset-x-0 bottom-0 z-30 hidden border-t border-[var(--border)] bg-[var(--surface)] py-3 sm:block"
         data-visible={stickyBar ? "true" : "false"}
         aria-hidden={!stickyBar}
         inert={!stickyBar}

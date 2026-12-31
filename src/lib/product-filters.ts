@@ -1,5 +1,5 @@
 import type { Collection, Product } from "./catalog";
-import { uniqueCatalogAttributes } from "./catalog-attributes";
+import { sortSizes, uniqueCatalogAttributes } from "./catalog-attributes";
 
 export type FilterOptions = {
   categories: string[];
@@ -63,7 +63,7 @@ export function deriveFilterOptions({
     categories: categories.filter((category) => productCategories.has(category)),
     collections: currentCollection ? [] : collections.filter((collection) => productCollections.has(collection.slug)),
     colors: uniqueSorted(scoped.flatMap((product) => product.colors)),
-    sizes: uniqueSorted(scoped.flatMap((product) => product.sizes)),
+    sizes: sortSizes(uniqueSorted(scoped.flatMap((product) => product.sizes))),
     genders: genderNames.filter((item) => scoped.some((product) => matchesTag(product, item))),
     materials: materialNames.filter((item) =>
       scoped.some((product) => product.fabric.toLowerCase().includes(item.toLowerCase()) || matchesTag(product, item)),

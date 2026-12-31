@@ -128,7 +128,7 @@ function readableStatus(value: string) {
 }
 
 const formFieldClass = "storefront-action h-11 min-w-0 border border-[var(--border)] bg-[var(--background)] px-3 text-sm outline-none transition focus:border-[var(--accent)] motion-reduce:transition-none";
-const secondaryActionClass = "storefront-action h-11 border border-[var(--border)] text-sm font-semibold transition hover:border-[var(--foreground)] hover:bg-[var(--hover)] motion-reduce:transition-none";
+const secondaryActionClass = "storefront-action h-11 border border-[var(--border)] text-sm font-medium transition hover:border-[var(--foreground)] hover:bg-[var(--hover)] motion-reduce:transition-none";
 
 function returnProgress(status: string, resolution: string, copy: (typeof accountCopy)["en"]) {
   const normalized = status.toUpperCase();
@@ -458,7 +458,7 @@ export function AccountDashboard({
         {section === "overview" ? <><section aria-labelledby="account-next-title" className="card overflow-hidden bg-[var(--surface)]">
           <div className="grid md:grid-cols-[minmax(0,1.4fr)_minmax(240px,0.6fr)]">
             <div className="p-5 sm:p-7">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-text)]">
+              <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">
                 {activeOrder ? copy.inProgress : copy.yourAccount}
               </p>
               <h2 id="account-next-title" className="display-md mt-3">
@@ -488,11 +488,11 @@ export function AccountDashboard({
             </div>
             <div className="grid grid-cols-2 border-t border-[var(--border)] md:grid-cols-1 md:border-l md:border-t-0">
               <Link href={localizedPath("/account/orders", locale)} className="group flex min-h-24 items-center justify-between gap-4 border-r border-[var(--border)] p-4 transition hover:bg-[var(--hover)] md:border-b md:border-r-0 sm:p-5 motion-reduce:transition-none">
-                <span><span className="block text-2xl font-semibold">{initialOrders.length}</span><span className="mt-1 block text-xs text-[var(--muted)]">{copy.orders}</span></span>
+                <span><span className="block text-2xl font-medium">{initialOrders.length}</span><span className="mt-1 block text-xs text-[var(--muted)]">{copy.orders}</span></span>
                 <ShoppingBag className="size-5 text-[var(--accent-text)] transition group-hover:translate-x-0.5 motion-reduce:transition-none" />
               </Link>
               <Link href={localizedPath("/account/addresses", locale)} className="group flex min-h-24 items-center justify-between gap-4 p-4 transition hover:bg-[var(--hover)] sm:p-5 motion-reduce:transition-none">
-                <span><span className="block text-2xl font-semibold">{addresses.length}</span><span className="mt-1 block text-xs text-[var(--muted)]">{copy.savedAddresses}</span></span>
+                <span><span className="block text-2xl font-medium">{addresses.length}</span><span className="mt-1 block text-xs text-[var(--muted)]">{copy.savedAddresses}</span></span>
                 <MapPin className="size-5 text-[var(--accent-text)] transition group-hover:translate-x-0.5 motion-reduce:transition-none" />
               </Link>
             </div>
@@ -507,10 +507,10 @@ export function AccountDashboard({
           ].map(([label, value, href, Icon], index) => (
             <Link key={String(label)} href={String(href)} className={`group min-h-24 card p-4 transition hover:-translate-y-0.5 hover:border-[var(--foreground)]/30 hover:bg-[var(--hover)] motion-reduce:transition-none ${index === 2 ? "col-span-2 sm:col-span-1" : ""}`}>
               <div className="flex items-center justify-between gap-3">
-                <p className="text-[11px] font-semibold uppercase text-[var(--muted)]">{String(label)}</p>
+                <p className="text-xs font-medium uppercase text-[var(--muted)]">{String(label)}</p>
                 <Icon className="size-4 text-[var(--accent-text)]" />
               </div>
-              <p className="mt-2 text-xl font-semibold sm:text-2xl">{String(value)}</p>
+              <p className="mt-2 text-xl font-medium sm:text-2xl">{String(value)}</p>
             </Link>
           ))}
         </div></> : null}
@@ -519,7 +519,7 @@ export function AccountDashboard({
           <div className="flex items-center gap-3 border-b border-[var(--border)] p-4 sm:p-5">
             <Truck className="size-5 text-[var(--accent-text)]" />
             <div>
-              <h2 className="text-xl font-semibold">{copy.orderHistory}</h2>
+              <h2 className="text-xl font-medium">{copy.orderHistory}</h2>
               <p className="mt-1 text-xs text-[var(--muted)]">{copy.orderHistorySubtitle}</p>
             </div>
           </div>
@@ -529,15 +529,15 @@ export function AccountDashboard({
                 <details key={order.id} className="group">
                   <summary className="grid cursor-pointer grid-cols-[1fr_auto] gap-3 p-4 sm:grid-cols-[1fr_auto_auto] sm:items-center sm:p-5">
                     <div>
-                      <p className="font-semibold">{order.orderNumber}</p>
+                      <p className="font-medium">{order.orderNumber}</p>
                       <p className="mt-1 text-xs text-[var(--muted)]">
                         {new Intl.DateTimeFormat(dateLocale, { dateStyle: "medium" }).format(new Date(order.createdAt))} / {order.itemCount} {copy.items}
                       </p>
                     </div>
-                    <span className={`w-fit rounded-full px-2.5 py-1 text-xs font-semibold uppercase ${statusClass(order.status)}`}>
+                    <span className={`w-fit  px-2.5 py-1 text-xs font-medium uppercase ${statusClass(order.status)}`}>
                       {readableStatus(order.status)}
                     </span>
-                    <span className="col-span-2 font-semibold sm:col-span-1">{formatAed(order.total)}</span>
+                    <span className="col-span-2 font-medium sm:col-span-1">{formatAed(order.total)}</span>
                   </summary>
                   <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out group-open:grid-rows-[1fr] motion-reduce:transition-none">
                     <div className="min-h-0 overflow-hidden px-4 sm:px-5">
@@ -588,11 +588,11 @@ export function AccountDashboard({
             <div className="flex items-center gap-3">
               <RotateCcw className="size-5 text-[var(--accent-text)]" />
               <div>
-                <h2 className="text-xl font-semibold">{copy.returnsAndExchanges}</h2>
+                <h2 className="text-xl font-medium">{copy.returnsAndExchanges}</h2>
                 <p className="mt-1 text-xs text-[var(--muted)]">{copy.returnsSubtitle}</p>
               </div>
             </div>
-            <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">{initialReturns.length} {copy.requests}</span>
+            <span className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{initialReturns.length} {copy.requests}</span>
           </div>
 
           {initialReturns.length ? (
@@ -603,11 +603,11 @@ export function AccountDashboard({
                   <article key={request.id} className="p-4 sm:p-5">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent-text)]">{readableStatus(request.resolution)}</p>
-                        <h3 className="mt-1 font-semibold">{copy.order} {request.orderNumber}</h3>
+                        <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">{readableStatus(request.resolution)}</p>
+                        <h3 className="mt-1 font-medium">{copy.order} {request.orderNumber}</h3>
                         <p className="mt-1 text-xs text-[var(--muted)]">{request.reason} / {copy.submitted} {new Intl.DateTimeFormat(dateLocale, { dateStyle: "medium" }).format(new Date(request.createdAt))}</p>
                       </div>
-                      <span className={`rounded-full px-2.5 py-1 text-xs font-semibold uppercase ${request.status === "REJECTED" ? "bg-red-500/10 text-[var(--sale)] ring-1 ring-red-500/20" : "bg-[var(--hover)] text-[var(--foreground)] ring-1 ring-[var(--border)]"}`}>
+                      <span className={`px-2.5 py-1 text-xs font-medium uppercase ${request.status === "REJECTED" ? "bg-red-500/10 text-[var(--sale)] ring-1 ring-red-500/20" : "bg-[var(--hover)] text-[var(--foreground)] ring-1 ring-[var(--border)]"}`}>
                         {readableStatus(request.status)}
                       </span>
                     </div>
@@ -618,7 +618,7 @@ export function AccountDashboard({
                           {index > 0 ? <span className={`absolute start-0 end-1/2 top-2 h-px ${step.complete ? "bg-[var(--accent)]" : "bg-[var(--border)]"}`} /> : null}
                           {index < progress.length - 1 ? <span className={`absolute start-1/2 end-0 top-2 h-px ${progress[index + 1]?.complete ? "bg-[var(--accent)]" : "bg-[var(--border)]"}`} /> : null}
                           <span className={`relative mx-auto block size-4 rounded-full border-2 ${step.rejected ? "border-red-600 bg-red-600" : step.complete ? "border-[var(--accent)] bg-[var(--accent)]" : "border-[var(--border)] bg-[var(--surface)]"}`} />
-                          <span className={`mt-2 block text-[10px] font-semibold uppercase tracking-[0.05em] ${step.rejected ? "text-[var(--sale)]" : step.complete ? "text-[var(--foreground)]" : "text-[var(--muted)]"}`}>{step.label}</span>
+                          <span className={`mt-2 block text-xs font-medium uppercase tracking-[0.05em] ${step.rejected ? "text-[var(--sale)]" : step.complete ? "text-[var(--foreground)]" : "text-[var(--muted)]"}`}>{step.label}</span>
                         </li>
                       ))}
                     </ol>
@@ -654,7 +654,7 @@ export function AccountDashboard({
             <div className="flex items-center gap-3">
               <Heart className="size-5 text-[var(--accent-text)]" />
               <div>
-                <h2 className="text-xl font-semibold">{copy.wishlist}</h2>
+                <h2 className="text-xl font-medium">{copy.wishlist}</h2>
                 <p className="mt-1 text-xs text-[var(--muted)]">
                   {wishlistProducts.length ? `${wishlistProducts.length} ${copy.savedPieces}` : copy.savedPiecesEmpty}
                 </p>
@@ -682,7 +682,7 @@ export function AccountDashboard({
           <div className="flex items-center justify-between gap-4 border-b border-[var(--border)] p-4 sm:p-5">
             <div className="flex items-center gap-3">
               <MapPin className="size-5 text-[var(--accent-text)]" />
-              <h2 className="text-xl font-semibold">{copy.savedAddresses}</h2>
+              <h2 className="text-xl font-medium">{copy.savedAddresses}</h2>
             </div>
             <button
               type="button"
@@ -701,17 +701,17 @@ export function AccountDashboard({
             <div className="space-y-3">
               {addresses.length ? addresses.map((address) => (
                 <article key={address.id} className="border border-[var(--border)] p-4 text-sm">
-                  <p className="font-semibold">{address.name}</p>
+                  <p className="font-medium">{address.name}</p>
                   <p className="mt-2 leading-6 text-[var(--muted)]">
                     {address.line1}{address.line2 ? <><br />{address.line2}</> : null}<br />
                     {address.city}, {address.country}<br />
                     {address.phone}
                   </p>
                   <div className="mt-4 flex gap-3">
-                    <button type="button" onClick={() => setEditingAddress(address)} className="storefront-action flex h-8 items-center gap-1 border border-[var(--border)] px-2 text-xs font-semibold transition hover:border-[var(--foreground)] hover:bg-[var(--hover)] motion-reduce:transition-none">
+                    <button type="button" onClick={() => setEditingAddress(address)} className="storefront-action flex h-8 items-center gap-1 border border-[var(--border)] px-2 text-xs font-medium transition hover:border-[var(--foreground)] hover:bg-[var(--hover)] motion-reduce:transition-none">
                       <Pencil className="size-3.5" /> {copy.edit}
                     </button>
-                    <button type="button" onClick={() => void deleteAddress(address.id)} className="storefront-action flex h-8 items-center gap-1 border border-red-500/30 px-2 text-xs font-semibold text-[var(--sale)] transition hover:bg-red-500/10 motion-reduce:transition-none">
+                    <button type="button" onClick={() => void deleteAddress(address.id)} className="storefront-action flex h-8 items-center gap-1 border border-red-500/30 px-2 text-xs font-medium text-[var(--sale)] transition hover:bg-red-500/10 motion-reduce:transition-none">
                       <Trash2 className="size-3.5" /> {copy.delete}
                     </button>
                   </div>
@@ -722,9 +722,9 @@ export function AccountDashboard({
             </div>
             <form onSubmit={(event) => void saveAddress(event)} className="grid gap-3" aria-labelledby="address-form-title">
               <div className="flex items-center justify-between gap-3">
-                <h3 id="address-form-title" className="font-semibold">{editingAddress.id ? copy.editingAddress : copy.addAddress}</h3>
+                <h3 id="address-form-title" className="font-medium">{editingAddress.id ? copy.editingAddress : copy.addAddress}</h3>
                 {editingAddress.id ? (
-                  <button type="button" onClick={() => { setEditingAddress(emptyAddress); setAddressMessage(null); }} className="storefront-action min-h-10 px-2 text-xs font-semibold underline underline-offset-4">
+                  <button type="button" onClick={() => { setEditingAddress(emptyAddress); setAddressMessage(null); }} className="storefront-action min-h-10 px-2 text-xs font-medium underline underline-offset-4">
                     {copy.cancel}
                   </button>
                 ) : null}
@@ -765,7 +765,7 @@ export function AccountDashboard({
       {section === "settings" ? <aside className="mt-6 grid items-start gap-5 lg:grid-cols-2">
         <section className="card p-4 sm:p-5">
           <UserRound className="size-5 text-[var(--accent-text)]" />
-          <h2 className="mt-4 text-xl font-semibold">{copy.profile}</h2>
+          <h2 className="mt-4 text-xl font-medium">{copy.profile}</h2>
           <p className="mt-1 text-sm text-[var(--muted)]">{initialUser.email}</p>
           <form onSubmit={(event) => void saveProfile(event)} className="mt-5 grid gap-3">
             <label className="grid gap-1.5 text-sm font-medium">
@@ -786,7 +786,7 @@ export function AccountDashboard({
           </form>
         </section>
         <section className="card p-4 sm:p-5">
-          <h2 className="text-xl font-semibold">{copy.communication}</h2>
+          <h2 className="text-xl font-medium">{copy.communication}</h2>
           <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{copy.communicationBody}</p>
           <form onSubmit={(event) => void savePreferences(event)} className="mt-5 grid gap-4">
             {[
@@ -802,7 +802,7 @@ export function AccountDashboard({
                   className="mt-1 size-4 accent-[var(--accent)]"
                 />
                 <span>
-                  <span className="block text-sm font-semibold">{label}</span>
+                  <span className="block text-sm font-medium">{label}</span>
                   <span className="mt-1 block text-xs leading-5 text-[var(--muted)]">{description}</span>
                 </span>
               </label>
@@ -812,7 +812,7 @@ export function AccountDashboard({
           </form>
         </section>
         <section className="card p-4 sm:p-5">
-          <h2 className="text-xl font-semibold">{copy.fitPreferencesTitle}</h2>
+          <h2 className="text-xl font-medium">{copy.fitPreferencesTitle}</h2>
           <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{copy.fitPreferencesBody}</p>
           <form onSubmit={(event) => void saveFitPreferences(event)} className="mt-5 grid gap-3">
             <label className="grid gap-1.5 text-sm font-medium">{copy.preferredSize}
@@ -834,19 +834,19 @@ export function AccountDashboard({
         </section>
         <section className="card p-4 sm:p-5">
           <ShieldAlert className="size-5 text-[var(--accent-text)]" />
-          <h2 className="mt-4 text-xl font-semibold">{copy.privacyAndAccount}</h2>
+          <h2 className="mt-4 text-xl font-medium">{copy.privacyAndAccount}</h2>
           <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{copy.privacyAndAccountBody}</p>
           <div className="mt-5 border border-[var(--border)] bg-[var(--background)] p-3">
             <div className="flex items-center gap-2">
               <MonitorSmartphone className="size-4 text-[var(--accent-text)]" />
-              <h3 className="text-sm font-semibold">{copy.devices}</h3>
+              <h3 className="text-sm font-medium">{copy.devices}</h3>
             </div>
             <div className="mt-3 space-y-3">
               {sessions.length ? sessions.map((item) => (
                 <div key={item.sessionToken} className="border-t border-[var(--border)] pt-3 first:border-t-0 first:pt-0">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-sm font-semibold">
+                      <p className="text-sm font-medium">
                         {item.deviceLabel}{item.current ? ` / ${copy.thisDevice}` : ""}
                       </p>
                       <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
@@ -859,7 +859,7 @@ export function AccountDashboard({
                       type="button"
                       disabled={Boolean(item.revokedAt)}
                       onClick={() => void revokeSession(item.sessionToken)}
-                      className="storefront-action h-8 shrink-0 border border-red-500/30 px-2 text-xs font-semibold uppercase text-[var(--sale)] transition hover:bg-red-500/10 disabled:border-[var(--border)] disabled:text-[var(--muted)] disabled:no-underline motion-reduce:transition-none"
+                      className="storefront-action h-8 shrink-0 border border-red-500/30 px-2 text-xs font-medium uppercase text-[var(--sale)] transition hover:bg-red-500/10 disabled:border-[var(--border)] disabled:text-[var(--muted)] disabled:no-underline motion-reduce:transition-none"
                     >
                       {copy.revoke}
                     </button>
@@ -876,7 +876,7 @@ export function AccountDashboard({
             {copy.downloadMyData}
           </a>
           {initialUser.hasPassword ? <details className="group mt-5 border-t border-[var(--border)] pt-5">
-            <summary className="cursor-pointer list-none text-sm font-semibold text-[var(--sale)]">{copy.deleteAccount}</summary>
+            <summary className="cursor-pointer list-none text-sm font-medium text-[var(--sale)]">{copy.deleteAccount}</summary>
             <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out group-open:grid-rows-[1fr] motion-reduce:transition-none">
               <div className="min-h-0 overflow-hidden">
                 <p className="mt-3 text-xs leading-5 text-[var(--muted)]">{copy.deleteAccountWarning}</p>
@@ -890,7 +890,7 @@ export function AccountDashboard({
                     <input required value={deletionConfirmation} onChange={(event) => setDeletionConfirmation(event.target.value)} className={`${formFieldClass} focus:border-red-600`} />
                   </label>
                   {privacyMessage ? <p role="alert" className="text-xs text-[var(--sale)]">{privacyMessage}</p> : null}
-                  <button disabled={deletingAccount || deletionConfirmation !== "DELETE"} className="storefront-action h-11 bg-red-700 text-sm font-semibold text-[var(--paper)] transition hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-45 motion-reduce:transition-none">
+                  <button disabled={deletingAccount || deletionConfirmation !== "DELETE"} className="storefront-action h-11 bg-red-700 text-sm font-medium text-[var(--paper)] transition hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-45 motion-reduce:transition-none">
                     {deletingAccount ? copy.deletingAccount : copy.permanentlyDeleteAccount}
                   </button>
                 </form>
@@ -898,9 +898,9 @@ export function AccountDashboard({
             </div>
           </details> : (
             <div className="mt-5 border-t border-[var(--border)] pt-5">
-              <p className="text-sm font-semibold text-[var(--sale)]">{copy.deleteAccount}</p>
+              <p className="text-sm font-medium text-[var(--sale)]">{copy.deleteAccount}</p>
               <p className="mt-2 text-xs leading-5 text-[var(--muted)]">{copy.socialDeletionHelp}</p>
-              <Link href={localizedPath("/contact", locale)} className="storefront-action mt-3 inline-flex min-h-10 items-center text-sm font-semibold underline underline-offset-4 hover:text-[var(--accent-text)]">
+              <Link href={localizedPath("/contact", locale)} className="storefront-action mt-3 inline-flex min-h-10 items-center text-sm font-medium underline underline-offset-4 hover:text-[var(--accent-text)]">
                 {copy.contactSupport}
               </Link>
             </div>

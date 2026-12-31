@@ -252,11 +252,8 @@ test.describe("storefront control polish", () => {
 
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto("/track-order", { waitUntil: "domcontentloaded" });
-    const themeToggle = page.getByRole("button", { name: /switch to dark mode/i });
-    await expect(themeToggle).toBeVisible();
-    const themeBox = await themeToggle.boundingBox();
-    expect(themeBox?.width ?? 0).toBeGreaterThanOrEqual(40);
-    expect(themeBox?.height ?? 0).toBeGreaterThanOrEqual(40);
+    // The storefront is white only; dark mode belongs to the admin.
+    await expect(page.getByRole("button", { name: /switch to dark mode/i })).toHaveCount(0);
 
     await page.goto("/checkout", { waitUntil: "domcontentloaded" });
     const cartLink = page.getByRole("link", { name: /cart/i }).first();

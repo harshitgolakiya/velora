@@ -79,7 +79,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     : [];
 
   return (
-    <section className="storefront-container-narrow pb-32 pt-6 sm:pb-28 sm:pt-10">
+    <section className="storefront-container-narrow pb-16 sm:pt-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -107,11 +107,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <DeferredProductReviews product={product} />
 
         {/* People Also Bought */}
-        <div className="mt-10 scroll-mt-28 sm:mt-14 lg:mt-16">
+        <div className="mt-16 scroll-mt-28 lg:mt-24">
         {recommendationSettings.enabled ? (
           <>
-            <p className="eyebrow text-center">Complete the look</p>
-            <h2 className="display-lg mt-3 text-center">You may also like</h2>
+            <h2 className="display-lg">You may also like</h2>
             <DeferredRecommendationRail
               sourceProductId={product.id}
               products={

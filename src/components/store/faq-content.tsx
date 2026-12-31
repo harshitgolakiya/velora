@@ -39,7 +39,7 @@ export function FaqContent({ blocks }: { blocks: ContentBlock[] }) {
       <div className="mt-10 space-y-10 sm:mt-12 sm:space-y-14">
         {groups.map((group) => (
           <section key={group.id} className="grid gap-5 md:grid-cols-[220px_1fr]">
-            <h2 className="text-xl font-semibold leading-tight">{group.category}</h2>
+            <h2 className="text-xl font-medium leading-tight">{group.category}</h2>
             <div className="storefront-railed divide-y divide-[var(--border)]">
               {group.items.map((item) => (
                 <details key={item.question} className="group px-5 sm:px-6">

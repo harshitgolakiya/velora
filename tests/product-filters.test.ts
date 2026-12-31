@@ -59,7 +59,7 @@ describe("product filters", () => {
       categories: ["Accessories", "Leggings"],
       collections,
       colors: ["Black", "Cloud", "Pearl"],
-      sizes: ["One Size", "S", "XS"],
+      sizes: ["XS", "S", "One Size"],
       genders: ["Women", "Unisex"],
       materials: ["Nylon", "Elastane", "Faux Fur"],
       styles: ["Compression"],

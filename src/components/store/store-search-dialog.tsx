@@ -182,7 +182,7 @@ export function StoreSearchDialog({
         </Dialog.Trigger>
       ) : null}
       <Dialog.Portal>
-        <Dialog.Overlay className="storefront-overlay fixed inset-0 z-[110] bg-[var(--scrim)] backdrop-blur-sm" />
+        <Dialog.Overlay className="storefront-overlay fixed inset-0 z-[110] bg-[var(--scrim)]" />
         <Dialog.Content
           onOpenAutoFocus={(event) => {
             event.preventDefault();
@@ -195,7 +195,7 @@ export function StoreSearchDialog({
           <Dialog.Description className="sr-only">
             {copy.description}
           </Dialog.Description>
-          <form onSubmit={submit} className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3 sm:px-5">
+          <form onSubmit={submit} className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3 focus-within:border-[var(--foreground)] sm:px-5">
             <Search className="size-5 shrink-0 text-[var(--muted)]" />
             <input
               ref={inputRef}
@@ -220,7 +220,7 @@ export function StoreSearchDialog({
               aria-activedescendant={activeIndex >= 0 ? `search-product-${results.products[activeIndex]?.id}` : undefined}
               autoComplete="off"
               placeholder={copy.placeholder}
-              className="h-11 min-w-0 flex-1 bg-transparent text-base outline-none sm:text-lg"
+              className="h-11 min-w-0 flex-1 bg-transparent text-base outline-none focus-visible:!outline-none sm:text-lg"
             />
             {loading && query.trim() ? <span className="hidden text-xs uppercase tracking-widest text-[var(--muted)] sm:inline">{copy.searching}</span> : null}
             <Dialog.Close asChild>
@@ -234,14 +234,14 @@ export function StoreSearchDialog({
             <aside className="border-b border-[var(--border)] bg-[var(--card)]/45 p-4 sm:border-b-0 sm:border-r sm:pb-5">
               {!query.trim() ? (
                 <div className="mb-7">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">{copy.popularSearches}</p>
+                  <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{copy.popularSearches}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {localizedPopularSearches.map((term) => (
                       <button
                         type="button"
                         key={term}
                         onClick={() => updateQuery(term)}
-                        className="storefront-action storefront-panel-row inline-flex min-h-10 items-center rounded-full border border-[var(--border)] px-3 text-xs font-medium hover:border-[var(--foreground)]"
+                        className="storefront-action storefront-panel-row inline-flex min-h-10 items-center  border border-[var(--border)] px-3 text-xs font-medium hover:border-[var(--foreground)]"
                       >
                         {term}
                       </button>
@@ -251,7 +251,7 @@ export function StoreSearchDialog({
               ) : null}
               {recent.length ? (
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">{copy.recent}</p>
+                  <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{copy.recent}</p>
                   <div className="mt-3 grid gap-1">
                     {recent.map((term) => (
                       <button
@@ -270,7 +270,7 @@ export function StoreSearchDialog({
 
               {results.categories.length ? (
                 <div className={recent.length ? "mt-7" : ""}>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">{copy.categories}</p>
+                  <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{copy.categories}</p>
                   <div className="mt-3 grid gap-1">
                     {results.categories.map((category, index) => (
                       <Dialog.Close key={category} asChild>
@@ -297,7 +297,7 @@ export function StoreSearchDialog({
 
               {results.collections.length ? (
                 <div className="mt-7">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">{copy.collections}</p>
+                  <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{copy.collections}</p>
                   <div className="mt-3 grid gap-1">
                     {results.collections.map((collection, index) => (
                       <Dialog.Close key={collection.slug} asChild>
@@ -324,7 +324,7 @@ export function StoreSearchDialog({
 
               {results.pages.length ? (
                 <div className="mt-7">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">{copy.helpContent}</p>
+                  <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{copy.helpContent}</p>
                   <div className="mt-3 grid gap-2">
                     {results.pages.map((page, index) => (
                       <Dialog.Close key={page.href} asChild>
@@ -342,7 +342,7 @@ export function StoreSearchDialog({
                           className="storefront-action block min-h-11 rounded-none border border-transparent py-2 text-sm hover:text-[var(--accent-text)]"
                         >
                           <span className="block font-medium">{page.title}</span>
-                          <span className="mt-0.5 block text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
+                          <span className="mt-0.5 block text-xs uppercase tracking-[0.08em] text-[var(--muted)]">
                             {page.category}
                           </span>
                         </Link>
@@ -355,11 +355,11 @@ export function StoreSearchDialog({
 
             <div className="p-4 sm:p-5">
               <div className="mb-4 flex items-center justify-between">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">
                   {query.trim() ? copy.products : copy.popularNow}
                 </p>
                 {query.trim() ? (
-                  <button type="button" onClick={() => submit()} className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider">
+                  <button type="button" onClick={() => submit()} className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider">
                     {copy.viewAll}
                     <ArrowRight className="size-4" />
                   </button>
@@ -431,7 +431,7 @@ export function StoreSearchDialog({
                     <p className="font-medium">{copy.noDirectMatches}</p>
                     <p className="mt-2 text-sm text-[var(--muted)]">{copy.noDirectMatchesBody}</p>
                     {results.suggestedQuery ? (
-                      <button type="button" onClick={() => updateQuery(results.suggestedQuery ?? "")} className="storefront-action mt-3 font-semibold underline underline-offset-4">
+                      <button type="button" onClick={() => updateQuery(results.suggestedQuery ?? "")} className="storefront-action mt-3 font-medium underline underline-offset-4">
                         {copy.didYouMean} “{results.suggestedQuery}”?
                       </button>
                     ) : null}

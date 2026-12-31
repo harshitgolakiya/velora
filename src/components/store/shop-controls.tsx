@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, ChevronDown, ChevronUp, SlidersHorizontal, X } from "lucide-react";
+import { ChevronDown, ChevronUp, SlidersHorizontal, X } from "lucide-react";
 import type { Category, Collection, Product } from "@/lib/catalog";
 import { trackFilterEvent } from "@/lib/filter-analytics-client";
 import { defaultFilterSettings } from "@/lib/filter-settings";
@@ -228,19 +228,9 @@ export function ShopControls({
     style !== "All" ? { key: "style" as const, label: style } : null,
     material !== "All" ? { key: "material" as const, label: material } : null,
   ].filter(Boolean) as { key: FilterKey; label: string }[];
-  const suggestedEdits =
-    locale === "ar"
-      ? []
-      : ([
-          visibleCategories.includes("Sports Bras") ? { label: "Sports bras", body: "Support for training and studio movement", key: "category" as const, value: "Sports Bras" } : null,
-          visibleCategories.includes("Leggings") ? { label: "Leggings", body: "Sculpting comfort from workouts to everyday wear", key: "category" as const, value: "Leggings" } : null,
-          visibleCategories.includes("Jackets") ? { label: "Active layers", body: "Lightweight coverage for warm-ups and active days", key: "category" as const, value: "Jackets" } : null,
-          materials.includes("Cotton") ? { label: "Soft cotton", body: "Breathable comfort for low-impact days", key: "material" as const, value: "Cotton" } : null,
-        ].filter(Boolean).slice(0, 3) as Array<{ label: string; body: string; key: FilterKey; value: string }>);
-
   const chipList = (prefix: string, extraClass?: string) =>
     chips.map((chip) => (
-      <button type="button" key={`${prefix}-${chip.key}-${chip.label}`} onClick={() => updateFilter(chip.key, defaults[chip.key])} aria-pressed className={cn("chip chip-sm chip-pill gap-2", extraClass)}>
+      <button type="button" key={`${prefix}-${chip.key}-${chip.label}`} onClick={() => updateFilter(chip.key, defaults[chip.key])} aria-pressed className={cn("chip chip-sm gap-2", extraClass)}>
         <span className="min-w-0 break-words">{chip.label}</span>
         <X className="size-3.5 shrink-0" />
       </button>
@@ -250,33 +240,15 @@ export function ShopControls({
     <div>
       {activeCategoryDescription ? <p className="mb-6 max-w-2xl text-sm leading-6 text-[var(--muted)]">{activeCategoryDescription}</p> : null}
 
-      {!chips.length && suggestedEdits.length ? (
-        <div className="mb-8 grid gap-px overflow-hidden rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--border)] sm:grid-cols-[repeat(auto-fit,minmax(240px,1fr))]">
-          {suggestedEdits.map((edit) => (
-            <button
-              type="button"
-              key={`${edit.key}-${edit.value}`}
-              onClick={() => updateFilter(edit.key, edit.value)}
-              className="group flex min-h-20 items-center justify-between gap-4 bg-[var(--surface)] px-5 py-4 text-left transition hover:bg-[var(--hover)]"
-            >
-              <span className="min-w-0">
-                <span className="block text-sm font-medium">{edit.label}</span>
-                <span className="mt-1 block text-xs leading-5 text-[var(--muted)]">{edit.body}</span>
-              </span>
-              <ArrowRight className="size-4 shrink-0 text-[var(--muted)] transition group-hover:translate-x-1 group-hover:text-[var(--foreground)] rtl:rotate-180" />
-            </button>
-          ))}
-        </div>
-      ) : null}
-
-      <div className="sticky top-16 z-20 -mx-5 mb-8 border-y border-[var(--border)] bg-[var(--background)]/92 px-5 backdrop-blur sm:-mx-8 sm:px-8 md:top-[72px] lg:-mx-12 lg:px-12">
-        <div className="flex flex-wrap items-center gap-3 py-3">
-          <button type="button" onClick={() => openFilterDrawer("sort")} className="btn btn-soft btn-sm lg:hidden">
+      <div className="storefront-sticky-bar storefront-full-bleed sticky z-20 mb-8 border-y border-[var(--border)] bg-[var(--background)]">
+       <div className="storefront-container">
+        <div className="flex min-h-14 items-center gap-3 py-1.5">
+          <button type="button" onClick={() => openFilterDrawer("sort")} className="btn btn-ghost btn-sm -ms-3 lg:hidden">
             <SlidersHorizontal className="size-4" />
             {copy.filterSort}
             {chips.length ? <span className="storefront-count-badge">{chips.length}</span> : null}
           </button>
-          <div className="hidden min-w-0 flex-1 items-center gap-2 overflow-x-auto lg:flex">
+          <div className="hidden min-w-0 flex-1 items-center gap-6 overflow-x-auto lg:flex">
             {groupLabels.map((group) => (
               <button
                 type="button"
@@ -285,7 +257,7 @@ export function ShopControls({
                 onClick={() => setActiveGroup(activeGroup === group.value ? null : group.value)}
                 aria-expanded={activeGroup === group.value}
                 aria-pressed={activeGroup === group.value}
-                className="chip chip-sm chip-pill gap-1.5"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-[15px] underline-offset-4 hover:underline aria-expanded:underline"
               >
                 {group.label}
                 <ChevronDown className={cn("size-3.5 transition-transform", activeGroup === group.value && "rotate-180")} />
@@ -315,6 +287,7 @@ export function ShopControls({
         ) : null}
 
         {chips.length ? <div className="flex min-w-0 flex-wrap gap-2 border-t border-[var(--border)] py-3">{chipList("bar")}</div> : null}
+       </div>
       </div>
 
       {drawerMounted ? (
@@ -347,13 +320,13 @@ export function ShopControls({
 
       {filtered.length ? (
         <>
-          <div className="storefront-stagger grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="storefront-stagger grid grid-cols-2 gap-x-1 gap-y-6 sm:gap-y-8 lg:grid-cols-3 xl:grid-cols-4">
             {visibleProducts.map((product, index) => (
               <ProductCard key={product.id} product={product} priority={index < 4} imageSizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, 50vw" />
             ))}
           </div>
           {visibleProducts.length < filtered.length ? (
-            <div className="mt-16 flex flex-col items-center gap-4 border-t border-[var(--border)] pt-10">
+            <div className="mt-16 flex flex-col items-center gap-4">
               <p className="text-sm text-[var(--muted)]">
                 {copy.showing} {visibleProducts.length} {copy.of} {filtered.length} {copy.productsFound}
               </p>
@@ -364,7 +337,7 @@ export function ShopControls({
           ) : null}
         </>
       ) : (
-        <div className="card px-6 py-20 text-center">
+        <div className="px-6 py-20 text-center">
           <p className="display-md">{copy.noFilterMatches}</p>
           <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[var(--muted)]">{copy.noFilterMatchesBody}</p>
           {chips.length ? <div className="mx-auto mt-6 flex max-w-2xl flex-wrap justify-center gap-2">{chipList("empty")}</div> : null}

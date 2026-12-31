@@ -27,7 +27,7 @@ export function AccountNavigation({ section }: { section: AccountNavigationSecti
         aria-label={copy.accountSections}
         value={links.find((item) => item.id === section)?.href}
         onChange={(event) => router.push(event.currentTarget.value)}
-        className="h-11 w-full card px-3 text-sm font-semibold outline-none transition focus:border-[var(--accent)] md:hidden motion-reduce:transition-none"
+        className="h-11 w-full card px-3 text-sm font-medium outline-none transition focus:border-[var(--accent)] md:hidden motion-reduce:transition-none"
       >
         {links.map((item) => <option key={item.href} value={item.href}>{item.label}</option>)}
       </select>
@@ -37,7 +37,7 @@ export function AccountNavigation({ section }: { section: AccountNavigationSecti
             key={href}
             href={href}
             aria-current={section === id ? "page" : undefined}
-            className={`inline-flex h-12 items-center justify-center gap-2 border-b-2 px-3 text-xs font-semibold uppercase transition motion-reduce:transition-none ${section === id ? "border-[var(--accent)] bg-[var(--hover)] text-[var(--foreground)]" : "border-transparent text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--foreground)]"}`}
+            className={`inline-flex h-12 items-center justify-center gap-2 border-b-2 px-3 text-xs font-medium uppercase transition motion-reduce:transition-none ${section === id ? "border-[var(--accent)] bg-[var(--hover)] text-[var(--foreground)]" : "border-transparent text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--foreground)]"}`}
           >
             <Icon className="size-4" />
             <span>{label}</span>

@@ -76,7 +76,7 @@ export function NewsletterModal({ initialDelayMs = 8000 }: { initialDelayMs?: nu
   return (
     <Dialog.Root open={open} onOpenChange={(nextOpen) => (nextOpen ? setOpen(true) : dismiss())}>
       <Dialog.Portal>
-        <Dialog.Overlay className="storefront-overlay fixed inset-0 z-[110] bg-[var(--scrim)] backdrop-blur-sm" />
+        <Dialog.Overlay className="storefront-overlay fixed inset-0 z-[110] bg-[var(--scrim)]" />
         <Dialog.Content
           className="storefront-modal storefront-panel fixed left-1/2 top-1/2 z-[110] grid max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-4xl overflow-y-auto bg-[var(--surface)] text-[var(--foreground)] outline-none sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)] sm:grid-cols-[0.9fr_1.1fr]"
           style={{ backgroundColor: "var(--surface)" }}
@@ -97,7 +97,7 @@ export function NewsletterModal({ initialDelayMs = 8000 }: { initialDelayMs?: nu
           <div className="flex flex-col justify-center p-5 pt-16 sm:p-10">
             <Dialog.Close
               aria-label="Close newsletter"
-              className="btn btn-soft btn-icon btn-sm btn-round absolute end-4 top-4"
+              className="btn btn-soft btn-icon btn-sm absolute end-4 top-4"
             >
               <X className="size-5" />
             </Dialog.Close>
@@ -135,7 +135,7 @@ export function NewsletterModal({ initialDelayMs = 8000 }: { initialDelayMs?: nu
                     suppressHydrationWarning
                     className="h-12 min-w-0 flex-1 border-0 bg-transparent px-0 text-sm outline-none placeholder:text-[var(--muted)]"
                   />
-                  <button type="submit" disabled={status === "loading"} className="storefront-action inline-flex min-h-10 items-center gap-2 px-2 text-xs font-semibold uppercase tracking-[0.14em] disabled:opacity-50">
+                  <button type="submit" disabled={status === "loading"} className="storefront-action inline-flex min-h-10 items-center gap-2 px-2 text-xs font-medium uppercase tracking-[0.08em] disabled:opacity-50">
                     {status === "loading" ? "Joining..." : "Join"}
                     <ArrowRight className="size-4" />
                   </button>

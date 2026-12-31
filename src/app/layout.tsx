@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { Fraunces, Manrope } from "next/font/google";
+import { Host_Grotesk, Manrope, Oswald } from "next/font/google";
 import { AppShell } from "@/components/app-shell";
 import { DeferredRootEffects } from "@/components/store/deferred-root-effects";
 import { getPublishedGlobalContent } from "@/lib/global-content-store";
@@ -8,19 +8,26 @@ import { dirForLocale, type Locale } from "@/lib/i18n";
 import { localizedAlternates, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
 
+const hostGrotesk = Host_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-host",
+  display: "swap",
+});
+
+// Campaign headings only (hero, banner, collection titles).
+const oswald = Oswald({
+  subsets: ["latin"],
+  variable: "--font-oswald",
+  display: "swap",
+  weight: "700",
+});
+
+// Admin typeface. Not preloaded, so shoppers never download it.
 const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-  style: ["normal", "italic"],
-  axes: ["opsz", "SOFT", "WONK"],
+  preload: false,
 });
 
 const themeInitScript = `
@@ -71,8 +78,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const globalContent = await getPublishedGlobalContent();
 
   return (
-    <html lang={locale} dir={dirForLocale(locale)} suppressHydrationWarning data-theme="light" data-scroll-behavior="smooth">
-      <body className={`${manrope.variable} ${fraunces.variable} antialiased`}>
+    <html lang={locale} dir={dirForLocale(locale)} suppressHydrationWarning data-theme="light" data-scroll-behavior="smooth" className={`${hostGrotesk.variable} ${oswald.variable} ${manrope.variable}`}>
+      <body className="antialiased">
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"

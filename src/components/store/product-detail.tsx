@@ -70,17 +70,16 @@ export function ProductDetail({
   }
 
   return (
-    <div className="grid gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
-      <div className="min-w-0 lg:col-span-7">
+    <div className="grid gap-6 sm:gap-10 lg:grid-cols-2 lg:gap-0">
+      <div className="min-w-0">
         <ProductGallery key={selectedColor} product={product} selectedColor={selectedColor} />
       </div>
 
-      <div className="min-w-0 lg:col-span-5 lg:sticky lg:top-28 lg:h-fit">
-        <p className="eyebrow eyebrow-muted">{product.category}</p>
-        <h1 className="display-lg mt-3 max-w-xl">{product.name}</h1>
+      <div className="min-w-0 lg:sticky lg:top-24 lg:h-fit lg:ps-16 xl:ps-24">
+        <h1 className="display-lg max-w-xl">{product.name}</h1>
 
-        <div className="mt-5 flex flex-wrap items-end gap-x-4 gap-y-2">
-          <p className="text-2xl font-medium">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <p className="text-lg tabular-nums">
             {formatAed(product.salePrice ?? product.price, locale)}
             {product.salePrice ? <span className="ms-3 text-base font-normal text-[var(--muted)] line-through">{formatAed(product.price, locale)}</span> : null}
           </p>
@@ -104,14 +103,10 @@ export function ProductDetail({
         </p>
 
         {identityTags.length ? (
-          <div className="mt-5 flex flex-wrap gap-2">
-            {identityTags.map((tag) => (
-              <span key={tag} className="badge badge-outline">{tag}</span>
-            ))}
-          </div>
+          <p className="mt-2 text-sm text-[var(--muted)]">{identityTags.join(" · ")}</p>
         ) : null}
 
-        <p data-product-summary className="storefront-body-copy mt-6 max-w-xl text-[var(--muted)]">{copy.summary}</p>
+        <p data-product-summary className="storefront-body-copy mt-5 max-w-xl text-[var(--muted)]">{copy.summary}</p>
 
         <div className="mt-8">
           <ProductActions

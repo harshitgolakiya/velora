@@ -25,7 +25,6 @@ export function AppShell({
   const basePath = stripLocale(pathname);
   const localize = (path: string) => localizedPath(path, locale);
   const showNewsletterModal = basePath === "/" || ["/shop", "/collections/", "/product/", "/search"].some((path) => basePath === path || basePath.startsWith(path));
-  const shellHasAnnouncement = globalContent.announcementEnabled && globalContent.announcements.some((item) => item.enabled);
   const syncCartImmediately = basePath === "/cart";
   const isAdmin =
     basePath === "/admin" ||
@@ -33,8 +32,10 @@ export function AppShell({
     basePath === "/admin-login";
 
   if (isAdmin) {
-    if (basePath === "/admin-login") return <>{children}</>;
-    return <main className="min-h-dvh">{children}</main>;
+    if (basePath === "/admin-login") return <div className="admin-root">{children}</div>;
+    // Product previews show the storefront design, not the admin one.
+    if (basePath.endsWith("/preview")) return <main className="storefront-root min-h-dvh">{children}</main>;
+    return <main className="admin-root min-h-dvh">{children}</main>;
   }
 
   if (basePath.startsWith("/checkout")) {
@@ -51,17 +52,17 @@ export function AppShell({
         <header className="border-b border-[var(--border)] bg-[var(--surface)]">
           <div className="storefront-container flex h-16 items-center justify-between">
             {isSuccess ? (
-              <Link href={localize("/")} className="storefront-action -ms-2 flex min-h-10 items-center gap-2 px-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)] hover:text-[var(--foreground)]">
+              <Link href={localize("/")} className="storefront-action -ms-2 flex min-h-10 items-center gap-2 px-2 text-sm text-[var(--muted)] hover:text-[var(--foreground)]">
                 <ArrowLeft className="size-4" />
                 {copy.shop}
               </Link>
             ) : (
-              <Link href={localize("/cart")} className="storefront-action -ms-2 flex min-h-10 items-center gap-2 px-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)] hover:text-[var(--foreground)]">
+              <Link href={localize("/cart")} className="storefront-action -ms-2 flex min-h-10 items-center gap-2 px-2 text-sm text-[var(--muted)] hover:text-[var(--foreground)]">
                 <ArrowLeft className="size-4" />
                 {copy.cart}
               </Link>
             )}
-            <Link href={localize("/")} className="font-serif text-2xl font-medium tracking-[0.04em] text-[var(--foreground)]">
+            <Link href={localize("/")} className="storefront-wordmark text-[var(--foreground)]">
               Velora
             </Link>
             <span className="flex items-center gap-1.5 text-xs text-[var(--muted)]">
@@ -114,7 +115,7 @@ export function AppShell({
       <LocaleDocument />
       {syncCartImmediately ? <CartReservationSync /> : null}
       <DeferredStorefrontEffects showNewsletterModal={showNewsletterModal} syncCart={!syncCartImmediately} />
-      <main className={basePath === "/" ? "min-h-dvh" : `min-h-dvh pt-16 ${shellHasAnnouncement ? "md:pt-24" : "md:pt-[72px]"}`}>
+      <main className={basePath === "/" ? "min-h-dvh" : "min-h-dvh pb-12 lg:pb-20"}>
         <PageTransition>{children}</PageTransition>
       </main>
       <Footer globalContent={globalContent} />

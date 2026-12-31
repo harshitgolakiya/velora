@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, Plus } from "lucide-react";
 import { useState } from "react";
 import { LanguageSwitcher } from "@/components/store/language-switcher";
-import { ThemeToggle } from "@/components/store/theme-toggle";
 import { enabledSorted, localText, type GlobalContent } from "@/lib/global-content";
 import { localeFromPathname, localizedPath, shellCopy } from "@/lib/i18n-shell";
 
@@ -44,20 +43,19 @@ export function Footer({ globalContent }: { globalContent: GlobalContent }) {
   };
 
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+    <footer className="storefront-footer">
       {globalContent.newsletter.enabled ? (
-        <div id="newsletter" className="storefront-container border-b border-[var(--border)] py-12 lg:py-16">
-          <div className="grid gap-8 lg:grid-cols-[0.8fr_1fr] lg:items-end">
+        <div id="newsletter" className="storefront-container pb-12 pt-16 lg:pb-16 lg:pt-24">
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-end">
             <div>
-              <p className="eyebrow">{localText(globalContent.newsletter.eyebrow, locale)}</p>
-              <p className="display-lg mt-3 max-w-xl">{localText(globalContent.newsletter.headline, locale)}</p>
+              <p className="display-lg max-w-xl">{localText(globalContent.newsletter.headline, locale)}</p>
             </div>
             {status === "success" ? (
-              <p className="rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-base">{feedback}</p>
+              <p className="border border-[var(--control-border)] px-4 py-3 text-base">{feedback}</p>
             ) : (
-              <form className="rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--surface)] p-1.5 transition focus-within:border-[var(--accent)] motion-reduce:transition-none" onSubmit={handleSubmit}>
+              <form onSubmit={handleSubmit}>
                 <label htmlFor="footer-email" className="sr-only">{localText(globalContent.newsletter.placeholder, locale)}</label>
-                <div className="flex items-center gap-3 sm:gap-4">
+                <div className="flex items-center border border-[var(--control-border)] focus-within:border-[var(--foreground)]">
                   <input
                     id="footer-email"
                     required
@@ -66,13 +64,13 @@ export function Footer({ globalContent }: { globalContent: GlobalContent }) {
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder={localText(globalContent.newsletter.placeholder, locale)}
                     suppressHydrationWarning
-                    className="h-11 min-w-0 flex-1 border-0 bg-transparent px-3 text-sm outline-none placeholder:text-[var(--muted)]"
+                    className="h-13 min-w-0 flex-1 border-0 bg-transparent px-4 text-base outline-none placeholder:text-[var(--muted)]"
                   />
                   <button
                     type="submit"
                     disabled={status === "loading"}
                     aria-label={String(copy.joinNewsletter)}
-                    className="btn btn-primary btn-icon"
+                    className="btn btn-ghost btn-icon h-13 w-13"
                   >
                     <ArrowRight className="size-5" />
                   </button>
@@ -84,9 +82,9 @@ export function Footer({ globalContent }: { globalContent: GlobalContent }) {
         </div>
       ) : null}
 
-      <div className="storefront-container grid gap-10 py-12 lg:grid-cols-[1.25fr_0.75fr_0.75fr] lg:gap-12 lg:py-16">
+      <div className="storefront-container grid gap-10 border-t border-[var(--border)] py-12 lg:grid-cols-[2fr_1fr_1fr] lg:gap-12 lg:py-16">
         <div>
-          <Link href={localize("/")} className="font-serif text-[2.75rem] leading-none tracking-[0.02em] text-[var(--foreground)]">Velora</Link>
+          <Link href={localize("/")} className="storefront-wordmark inline-block">Velora</Link>
           <p className="mt-5 max-w-sm text-sm leading-6 text-[var(--muted)]">
             {localText(globalContent.footer.body, locale)}
           </p>
@@ -95,9 +93,9 @@ export function Footer({ globalContent }: { globalContent: GlobalContent }) {
         {/* Desktop: static columns */}
         {footerGroups.slice(0, 2).map((group) => (
           <div key={group.id} className="hidden lg:block">
-            <p className="eyebrow eyebrow-muted">{group.titleText}</p>
-            <div className="mt-5 grid gap-3 text-sm text-[var(--foreground)]/80">
-              {group.links.map((link) => <Link key={link.href} href={localize(link.href)} className="hover:text-[var(--accent-text)]">{link.label}</Link>)}
+            <p className="font-medium">{group.titleText}</p>
+            <div className="mt-4 grid justify-items-start gap-3 text-[15px]">
+              {group.links.map((link) => <Link key={link.href} href={localize(link.href)}>{link.label}</Link>)}
             </div>
           </div>
         ))}
@@ -106,13 +104,13 @@ export function Footer({ globalContent }: { globalContent: GlobalContent }) {
         <Accordion.Root type="multiple" className="divide-y divide-[var(--border)] border-y border-[var(--border)] lg:hidden">
           {footerGroups.map((group) => (
             <Accordion.Item key={group.id} value={group.id}>
-              <Accordion.Trigger className="eyebrow eyebrow-muted group flex min-h-12 w-full items-center justify-between text-left">
+              <Accordion.Trigger className="group flex min-h-14 text-base font-medium w-full items-center justify-between text-left">
                 {group.titleText}
                 <Plus className="size-4 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-45" />
               </Accordion.Trigger>
               <Accordion.Content>
-                <div className="grid gap-3 pb-5 text-sm text-[var(--foreground)]/80">
-                  {group.links.map((link) => <Link key={link.href} href={localize(link.href)} className="hover:text-[var(--accent-text)]">{link.label}</Link>)}
+                <div className="grid gap-3 pb-5 text-[15px]">
+                  {group.links.map((link) => <Link key={link.href} href={localize(link.href)}>{link.label}</Link>)}
                 </div>
               </Accordion.Content>
             </Accordion.Item>
@@ -120,12 +118,11 @@ export function Footer({ globalContent }: { globalContent: GlobalContent }) {
         </Accordion.Root>
       </div>
 
-      <div className="border-t border-[var(--border)]">
-        <div className="storefront-container flex flex-col gap-4 py-5 text-[10px] uppercase tracking-[0.14em] text-[var(--muted)] md:flex-row md:items-center md:justify-between">
+      <div>
+        <div className="storefront-container flex flex-col gap-4 border-t border-[var(--border)] py-6 text-sm text-[var(--muted)] md:flex-row md:items-center md:justify-between">
           <p>{localText(globalContent.footer.location, locale)}</p>
           <div className="flex items-center gap-5 md:hidden">
             <LanguageSwitcher />
-            <ThemeToggle className="!size-9 text-[var(--foreground)]" />
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href={localize("/privacy")} className="hover:text-[var(--foreground)]">{copy.privacy}</Link>

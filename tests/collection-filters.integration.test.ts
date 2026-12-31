@@ -108,7 +108,7 @@ describe("collection filters with imported catalog rows", () => {
       categories: [category.name],
       collections: [],
       colors: ["Black", "One Color"],
-      sizes: ["One Size", "S"],
+      sizes: ["S", "One Size"],
     });
     expect(options.colors).not.toContain("Default");
     expect(options.colors).not.toContain(cloud.name);

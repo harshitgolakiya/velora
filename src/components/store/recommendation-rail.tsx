@@ -79,17 +79,17 @@ export function RecommendationRail({
   if (!products.length) return null;
 
   return (
-    <div className="mt-10">
-      <div className="mb-4 flex justify-end gap-2">
-        <button type="button" aria-label="Previous recommendations" disabled={!canPrevious} onClick={() => carousel?.scrollPrev()} className="btn btn-soft btn-icon btn-round"><ChevronLeft className="size-4" /></button>
-        <button type="button" aria-label="Next recommendations" disabled={!canNext} onClick={() => carousel?.scrollNext()} className="btn btn-soft btn-icon btn-round"><ChevronRight className="size-4" /></button>
+    <div className="mt-4">
+      <div className="mb-4 flex justify-end lg:-mt-14 lg:mb-6">
+        <button type="button" aria-label="Previous recommendations" disabled={!canPrevious} onClick={() => carousel?.scrollPrev()} className="btn btn-ghost btn-icon"><ChevronLeft className="size-4" /></button>
+        <button type="button" aria-label="Next recommendations" disabled={!canNext} onClick={() => carousel?.scrollNext()} className="btn btn-ghost btn-icon"><ChevronRight className="size-4" /></button>
       </div>
       <div ref={viewportRef} className="overflow-hidden">
-        <div className="flex gap-4">
+        <div className="flex gap-1">
           {products.map((product, index) => (
           <div
             key={product.id}
-            className="relative min-w-0 shrink-0 basis-[78vw] sm:basis-[calc((100%_-_16px)/2)] lg:basis-[calc((100%_-_64px)/5)]"
+            className="relative min-w-0 shrink-0 basis-[62vw] sm:basis-[calc((100%_-_4px)/2)] lg:basis-[calc((100%_-_12px)/4)]"
             onClick={(event) => {
               if ((event.target as HTMLElement).closest('a[href^="/product/"]')) {
                 recordRecommendationEvent(sourceProductId, product.id, "CLICK", strategy);

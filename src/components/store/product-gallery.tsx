@@ -119,36 +119,13 @@ export function ProductGallery({ product, selectedColor }: { product: Product; s
   const NextIcon = rtl ? ChevronLeft : ChevronRight;
 
   return (
-    <div className="min-w-0 lg:grid lg:grid-cols-[72px_minmax(0,1fr)] lg:gap-4">
-      {media.length > 1 ? (
-        <div className="order-2 mt-3 flex gap-2 overflow-x-auto lg:order-1 lg:mt-0 lg:max-h-[min(80vh,760px)] lg:flex-col lg:overflow-y-auto lg:pe-1" role="tablist" aria-label="Product media">
-          {media.map((item, index) => (
-            <button
-              type="button"
-              key={`${item.url}-${index}`}
-              role="tab"
-              aria-selected={index === active}
-              aria-current={index === active}
-              aria-label={`View media ${index + 1}`}
-              onClick={() => embla?.scrollTo(index)}
-              className="gallery-thumb aspect-[3/4] w-16 shrink-0 lg:w-full"
-            >
-              {item.type === "VIDEO" ? (
-                <span className="absolute inset-0 grid place-items-center bg-[var(--card)] text-[var(--foreground)]"><Play className="size-4 fill-current" /></span>
-              ) : (
-                <Image src={item.url} alt="" fill sizes="72px" quality={60} className="object-cover" style={{ objectPosition: focalObjectPosition(item) }} />
-              )}
-            </button>
-          ))}
-        </div>
-      ) : null}
-
-      <div className="group/gallery relative order-1 lg:order-2">
+    <div className="min-w-0">
+      <div className="group/gallery relative -mx-5 sm:mx-0">
         <div ref={viewportRef} className="storefront-product-media relative overflow-hidden" dir={rtl ? "rtl" : "ltr"}>
           <div className="flex touch-pan-y">
             {media.map((item, index) => (
               <div key={`${item.url}-${index}`} className="relative min-w-0 shrink-0 grow-0 basis-full">
-                <div className="relative aspect-[4/5] sm:aspect-[3/4]">
+                <div className="relative aspect-square">
                   {item.type === "VIDEO" ? (
                     <video
                       ref={index === active ? videoRef : undefined}
@@ -169,7 +146,7 @@ export function ProductGallery({ product, selectedColor }: { product: Product; s
                       src={item.url}
                       alt={item.altText ?? `${product.name}${selectedColor ? ` in ${selectedColor}` : ""}`}
                       fill
-                      sizes="(min-width: 1440px) 680px, (min-width: 1024px) 52vw, 100vw"
+                      sizes="(min-width: 1440px) 660px, (min-width: 1024px) 50vw, 100vw"
                       quality={80}
                       priority={index === 0}
                       fetchPriority={index === 0 ? "high" : "low"}
@@ -187,36 +164,31 @@ export function ProductGallery({ product, selectedColor }: { product: Product; s
 
         {media.length > 1 ? (
           <>
-            <button
-              type="button"
-              onClick={previous}
-              aria-label={copy.previousMedia}
-              className="btn btn-on-photo btn-icon btn-round absolute start-3 top-1/2 z-10 hidden -translate-y-1/2 opacity-0 transition-opacity group-hover/gallery:opacity-100 focus-visible:opacity-100 sm:grid"
-            >
-              <PrevIcon className="size-5" />
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              aria-label={copy.nextMedia}
-              className="btn btn-on-photo btn-icon btn-round absolute end-3 top-1/2 z-10 hidden -translate-y-1/2 opacity-0 transition-opacity group-hover/gallery:opacity-100 focus-visible:opacity-100 sm:grid"
-            >
-              <NextIcon className="size-5" />
-            </button>
-            <div className="pointer-events-none absolute inset-x-0 bottom-3 z-10 flex justify-center gap-1.5 sm:hidden">
+            <div className="absolute bottom-4 end-4 z-10 hidden items-center bg-[var(--paper)] text-[var(--ink)] sm:flex">
+              <button type="button" onClick={previous} aria-label={copy.previousMedia} className="grid size-11 place-items-center hover:bg-[var(--card)]">
+                <PrevIcon className="size-5 stroke-[1.5]" />
+              </button>
+              <span className="min-w-12 text-center text-sm tabular-nums" aria-live="polite">{active + 1} / {media.length}</span>
+              <button type="button" onClick={next} aria-label={copy.nextMedia} className="grid size-11 place-items-center hover:bg-[var(--card)]">
+                <NextIcon className="size-5 stroke-[1.5]" />
+              </button>
+            </div>
+            <div className="mt-1 flex justify-center sm:hidden">
               {media.map((item, index) => (
-                <span key={`${item.url}-dot-${index}`} aria-current={index === active} className="gallery-dot" />
+                <button type="button" key={`${item.url}-dot-${index}`} onClick={() => embla?.scrollTo(index)} aria-label={`View media ${index + 1}`} aria-current={index === active} className="group/dot grid h-10 w-7 place-items-center">
+                  <span className="gallery-dot group-aria-[current=true]/dot:bg-[var(--foreground)]" />
+                </button>
               ))}
             </div>
           </>
         ) : null}
 
         <div className="absolute end-3 top-3 z-10 flex gap-2">
-          <button type="button" onClick={shareProduct} aria-label={copied ? `Product link copied for ${product.name}` : `Share ${product.name}`} className="btn btn-on-photo btn-icon btn-sm btn-round">
+          <button type="button" onClick={shareProduct} aria-label={copied ? `Product link copied for ${product.name}` : `Share ${product.name}`} className="btn btn-on-photo btn-icon btn-sm">
             {copied ? <Check className="size-4" /> : <Share2 className="size-4" />}
           </button>
           {activeMedia?.type === "IMAGE" ? (
-            <button type="button" onClick={() => setViewerOpen(true)} aria-label={`Open media gallery for ${product.name}`} className="btn btn-on-photo btn-icon btn-sm btn-round">
+            <button type="button" onClick={() => setViewerOpen(true)} aria-label={`Open media gallery for ${product.name}`} className="btn btn-on-photo btn-icon btn-sm">
               <Expand className="size-4" />
             </button>
           ) : null}

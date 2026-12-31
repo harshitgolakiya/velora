@@ -237,12 +237,12 @@ export function ReturnRequestForm({
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h2 className="text-xl font-semibold">{copy.requestSubmitted}</h2>
+                <h2 className="text-xl font-medium">{copy.requestSubmitted}</h2>
                 <p className="mt-1 text-sm text-[var(--muted)]">
                   {requestRecord.resolution.toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase())} / {requestRecord.reason}
                 </p>
               </div>
-              <span className="rounded-full border border-[var(--accent)] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--accent-text)]">
+              <span className="border border-[var(--accent)] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">
                 {requestRecord.status.replaceAll("_", " ")}
               </span>
             </div>
@@ -254,16 +254,16 @@ export function ReturnRequestForm({
 
         <div className="grid gap-5 p-5 sm:p-6">
           <div>
-            <h3 className="text-sm font-semibold">{copy.items}</h3>
+            <h3 className="text-sm font-medium">{copy.items}</h3>
             <div className="mt-3 divide-y divide-[var(--border)] border-y border-[var(--border)]">
               {requestRecord.items.map((item, index) => (
                 <div key={`${item.title}-${item.originalSize}-${index}`} className="flex flex-wrap items-center justify-between gap-3 py-4 text-sm">
                   <div>
-                    <p className="font-semibold">{item.title}</p>
+                    <p className="font-medium">{item.title}</p>
                     <p className="mt-1 text-xs text-[var(--muted)]">{item.color} / {copy.size} {item.originalSize} / {copy.qty} {item.quantity}</p>
                   </div>
                   {item.requestedSize ? (
-                    <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--accent-text)]">
+                    <span className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">
                       {copy.replacement}: {item.requestedSize}
                     </span>
                   ) : null}
@@ -274,14 +274,14 @@ export function ReturnRequestForm({
 
           {requestRecord.notes ? (
             <div>
-              <h3 className="text-sm font-semibold">{copy.yourNote}</h3>
+              <h3 className="text-sm font-medium">{copy.yourNote}</h3>
               <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{requestRecord.notes}</p>
             </div>
           ) : null}
 
           {requestRecord.adminNote ? (
             <div className="border border-[var(--border)] bg-[var(--card)] p-4">
-              <h3 className="text-sm font-semibold">{copy.updateFromSupport}</h3>
+              <h3 className="text-sm font-medium">{copy.updateFromSupport}</h3>
               <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{requestRecord.adminNote}</p>
             </div>
           ) : null}
@@ -290,7 +290,7 @@ export function ReturnRequestForm({
             <div className="border border-[var(--border)] bg-[var(--card)] p-4">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-semibold">{copy.returnPickup}</h3>
+                  <h3 className="text-sm font-medium">{copy.returnPickup}</h3>
                   <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
                     {requestRecord.returnShipment.pickupStart && requestRecord.returnShipment.pickupEnd
                       ? `${new Date(requestRecord.returnShipment.pickupStart).toLocaleString("en-AE")} - ${new Date(requestRecord.returnShipment.pickupEnd).toLocaleTimeString("en-AE", { hour: "2-digit", minute: "2-digit" })}`
@@ -311,7 +311,7 @@ export function ReturnRequestForm({
 
           {requestRecord.inspection ? (
             <div className="border border-[var(--border)] bg-[var(--card)] p-4">
-              <h3 className="text-sm font-semibold">{copy.warehouseInspectionComplete}</h3>
+              <h3 className="text-sm font-medium">{copy.warehouseInspectionComplete}</h3>
               <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
                 {copy.condition}: {requestRecord.inspection.condition.toLowerCase()} / {copy.nextHandling}: {requestRecord.inspection.disposition.replaceAll("_", " ").toLowerCase()}
               </p>
@@ -323,10 +323,10 @@ export function ReturnRequestForm({
             <div className="border border-[var(--accent)] bg-[var(--card)] p-4">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-semibold">{copy.refundProgress}</h3>
+                  <h3 className="text-sm font-medium">{copy.refundProgress}</h3>
                   <p className="mt-1 text-xs leading-5 text-[var(--muted)]">AED {requestRecord.refund.amount.toFixed(2)} / {requestRecord.refund.provider.replaceAll("_", " ")} / {requestRecord.refund.status.replaceAll("_", " ").toLowerCase()}</p>
                 </div>
-                <span className="rounded-full border border-[var(--accent)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--accent-text)]">{requestRecord.refund.status.replaceAll("_", " ")}</span>
+                <span className="border border-[var(--accent)] px-3 py-1 text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">{requestRecord.refund.status.replaceAll("_", " ")}</span>
               </div>
               {requestRecord.refund.note ? <p className="mt-3 text-xs leading-5 text-[var(--muted)]">{requestRecord.refund.note}</p> : null}
             </div>
@@ -335,7 +335,7 @@ export function ReturnRequestForm({
           {requestRecord.replacementOrder ? (
             <div className="border border-[var(--accent)] bg-[var(--card)] p-4 sm:flex sm:items-center sm:justify-between sm:gap-5">
               <div>
-                <h3 className="text-sm font-semibold">{copy.replacementOrder} {requestRecord.replacementOrder.orderNumber}</h3>
+                <h3 className="text-sm font-medium">{copy.replacementOrder} {requestRecord.replacementOrder.orderNumber}</h3>
                 <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
                   {requestRecord.replacementOrder.fulfillmentStatus.replaceAll("_", " ")} / {requestRecord.replacementOrder.shipmentStatus?.replaceAll("_", " ") ?? copy.shipmentPending}
                   {requestRecord.replacementOrder.trackingNo ? ` / ${requestRecord.replacementOrder.trackingNo}` : ""}
@@ -349,13 +349,13 @@ export function ReturnRequestForm({
 
           {requestRecord.events.length ? (
             <div>
-              <h3 className="text-sm font-semibold">{copy.requestTimeline}</h3>
+              <h3 className="text-sm font-medium">{copy.requestTimeline}</h3>
               <ol className="mt-3 space-y-3">
                 {requestRecord.events.map((event) => (
                   <li key={event.id} className="grid grid-cols-[12px_minmax(0,1fr)] gap-3 text-sm">
                     <span className="mt-1.5 size-2 rounded-full bg-[var(--accent)]" />
                     <span>
-                      <span className="font-semibold">{event.status.replaceAll("_", " ").toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase())}</span>
+                      <span className="font-medium">{event.status.replaceAll("_", " ").toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase())}</span>
                       <span className="ms-2 text-xs text-[var(--muted)]">{new Date(event.createdAt).toLocaleString("en-AE")}</span>
                       {event.message ? <span className="mt-1 block text-xs leading-5 text-[var(--muted)]">{event.message}</span> : null}
                     </span>
@@ -367,12 +367,12 @@ export function ReturnRequestForm({
 
           {requestRecord.evidence.length ? (
             <div>
-              <h3 className="text-sm font-semibold">{copy.evidence}</h3>
+              <h3 className="text-sm font-medium">{copy.evidence}</h3>
               <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {requestRecord.evidence.map((item) => (
                   <a key={item.id} href={item.url} target="_blank" rel="noreferrer" className="group border border-[var(--border)] p-2">
                     <div className="relative aspect-square overflow-hidden bg-[var(--card)]">
-                      <Image src={item.url} alt={item.originalName} fill unoptimized className="object-cover transition group-hover:scale-[1.02]" />
+                      <Image src={item.url} alt={item.originalName} fill unoptimized className="object-cover transition " />
                     </div>
                     <p className="mt-2 truncate text-xs font-medium">{item.originalName}</p>
                   </a>
@@ -383,7 +383,7 @@ export function ReturnRequestForm({
 
           {requestRecord.status === "AWAITING_CUSTOMER" ? (
             <form onSubmit={(event) => void sendFollowUp(event)} className="border border-[var(--accent)] p-4">
-              <h3 className="text-sm font-semibold">{copy.supportNeedsInfo}</h3>
+              <h3 className="text-sm font-medium">{copy.supportNeedsInfo}</h3>
               <p className="mt-1 text-xs leading-5 text-[var(--muted)]">{copy.supportNeedsInfoBody}</p>
               <textarea required minLength={3} maxLength={1000} value={followUp} onChange={(event) => setFollowUp(event.target.value)} className="mt-3 min-h-24 w-full resize-y border border-[var(--border)] bg-[var(--background)] p-3 text-sm outline-none focus:border-[var(--accent)]" placeholder={copy.addRequestedDetails} />
               {followUpMessage ? <p className="mt-2 text-xs text-[var(--muted)]">{followUpMessage}</p> : null}
@@ -395,9 +395,9 @@ export function ReturnRequestForm({
 
           {["PENDING", "AWAITING_CUSTOMER"].includes(requestRecord.status) && requestRecord.evidence.length < 5 ? (
             <label className="block border border-[var(--border)] bg-[var(--card)] p-4 text-sm transition hover:border-[var(--accent)] motion-reduce:transition-none">
-              <span className="font-semibold">{copy.addEvidenceImages}</span>
+              <span className="font-medium">{copy.addEvidenceImages}</span>
               <span className="mt-1 block text-xs leading-5 text-[var(--muted)]">{copy.evidenceHint}</span>
-              <input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={uploadingEvidence} onChange={(event) => void uploadEvidence(Array.from(event.target.files ?? []).slice(0, 5 - requestRecord.evidence.length))} className="mt-3 block w-full text-xs file:me-3 file:h-9 file:border file:border-[var(--border)] file:bg-[var(--surface)] file:px-3 file:text-xs file:font-semibold file:text-[var(--foreground)]" />
+              <input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={uploadingEvidence} onChange={(event) => void uploadEvidence(Array.from(event.target.files ?? []).slice(0, 5 - requestRecord.evidence.length))} className="mt-3 block w-full text-xs file:me-3 file:h-9 file:border file:border-[var(--border)] file:bg-[var(--surface)] file:px-3 file:text-xs file:font-medium file:text-[var(--foreground)]" />
               {evidenceMessage ? <span className="mt-2 block text-xs text-[var(--muted)]">{evidenceMessage}</span> : null}
             </label>
           ) : null}
@@ -405,7 +405,7 @@ export function ReturnRequestForm({
           {["PENDING", "AWAITING_CUSTOMER", "APPROVED"].includes(requestRecord.status) ? (
             <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="max-w-xl text-xs leading-5 text-[var(--muted)]">{copy.cancelOnlineHint}</p>
-              <button type="button" onClick={() => void cancelRequest()} disabled={cancelling} className="storefront-action h-10 shrink-0 border border-red-500 px-4 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--sale)] transition hover:bg-red-500/10 disabled:opacity-50 motion-reduce:transition-none">
+              <button type="button" onClick={() => void cancelRequest()} disabled={cancelling} className="storefront-action h-10 shrink-0 border border-red-500 px-4 text-xs font-medium uppercase tracking-[0.08em] text-[var(--sale)] transition hover:bg-red-500/10 disabled:opacity-50 motion-reduce:transition-none">
                 {cancelling ? copy.cancelling : copy.cancelRequest}
               </button>
             </div>
@@ -504,7 +504,7 @@ export function ReturnRequestForm({
             <PackageCheck className="size-5" />
           </span>
           <div>
-            <h2 className="text-xl font-semibold">{copy.returnOrExchange}</h2>
+            <h2 className="text-xl font-medium">{copy.returnOrExchange}</h2>
             <p className="mt-1 text-sm leading-6 text-[var(--muted)]">
               {copy.returnOrExchangeBody}
             </p>
@@ -514,7 +514,7 @@ export function ReturnRequestForm({
 
       <form onSubmit={(event) => void submit(event)} className="grid gap-6 p-5 sm:p-6">
         <fieldset disabled={submitted}>
-          <legend className="mb-3 text-sm font-semibold">{copy.whatWouldYouLikeToDo}</legend>
+          <legend className="mb-3 text-sm font-medium">{copy.whatWouldYouLikeToDo}</legend>
           <div className="grid gap-2 sm:grid-cols-3">
             {resolutionOptions.filter((option) => availableResolutions.includes(option.value)).map((option) => {
               const Icon = option.icon;
@@ -532,7 +532,7 @@ export function ReturnRequestForm({
                   aria-pressed={active}
                 >
                   <span className="flex items-center justify-between gap-2">
-                    <span className="font-semibold">{option.label}</span>
+                    <span className="font-medium">{option.label}</span>
                     {active ? <Check className="size-4 text-[var(--accent-text)]" /> : <Icon className="size-4 text-[var(--muted)]" />}
                   </span>
                   <span className="mt-1 block text-xs text-[var(--muted)]">{option.description}</span>
@@ -543,13 +543,13 @@ export function ReturnRequestForm({
         </fieldset>
 
         <label className="card block bg-[var(--card)] p-4 text-sm transition hover:border-[var(--accent)] motion-reduce:transition-none">
-          <span className="font-semibold">{copy.evidenceImages} <span className="font-normal text-[var(--muted)]">({copy.optional})</span></span>
+          <span className="font-medium">{copy.evidenceImages} <span className="font-normal text-[var(--muted)]">({copy.optional})</span></span>
           <span className="mt-1 block text-xs leading-5 text-[var(--muted)]">{copy.evidenceImagesBody}</span>
-          <input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={submitted || loading} onChange={(event) => setEvidenceFiles(Array.from(event.target.files ?? []).slice(0, 5))} className="storefront-action mt-3 block w-full text-xs file:me-3 file:h-9 file:border file:border-[var(--border)] file:bg-[var(--surface)] file:px-3 file:text-xs file:font-semibold file:text-[var(--foreground)]" />
+          <input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={submitted || loading} onChange={(event) => setEvidenceFiles(Array.from(event.target.files ?? []).slice(0, 5))} className="storefront-action mt-3 block w-full text-xs file:me-3 file:h-9 file:border file:border-[var(--border)] file:bg-[var(--surface)] file:px-3 file:text-xs file:font-medium file:text-[var(--foreground)]" />
           {evidenceFiles.length ? <span className="mt-2 block text-xs text-[var(--muted)]">{evidenceFiles.length} {evidenceFiles.length === 1 ? copy.image : copy.imagesPlural} {copy.selected}</span> : null}
         </label>
 
-        <label className="grid gap-2 text-sm font-semibold">
+        <label className="grid gap-2 text-sm font-medium">
           {resolution === "refund" ? copy.whyRequestingRefund : resolution === "exchange" ? copy.whyRequestingExchange : copy.whyRequestingReturn}
           <select
             value={reason}
@@ -567,7 +567,7 @@ export function ReturnRequestForm({
 
         <fieldset disabled={submitted} className="disabled:opacity-60">
           <div className="mb-3 flex items-center justify-between gap-4">
-            <legend className="text-sm font-semibold">{copy.selectItems}</legend>
+            <legend className="text-sm font-medium">{copy.selectItems}</legend>
             <span className="text-xs text-[var(--muted)]">{selectedCount} {copy.selected}</span>
           </div>
           <div className="grid gap-3">
@@ -581,7 +581,7 @@ export function ReturnRequestForm({
                   className={`storefront-action border p-4 transition motion-reduce:transition-none ${selected ? "border-[var(--accent)]" : "border-[var(--border)]"}`}
                 >
                   <label className="flex cursor-pointer items-start gap-3">
-                    <span className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border ${selected ? "border-[var(--accent)] bg-[var(--accent)] text-stone-950" : "border-[var(--muted)]"}`}>
+                    <span className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border ${selected ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]" : "border-[var(--muted)]"}`}>
                       <input
                         type="checkbox"
                         checked={selected}
@@ -592,7 +592,7 @@ export function ReturnRequestForm({
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <span className="font-semibold">{item.title}</span>
+                        <span className="font-medium">{item.title}</span>
                         <span className="text-xs text-[var(--muted)]">{copy.purchased} {item.quantity}</span>
                       </span>
                       <span className="mt-1 block text-xs text-[var(--muted)]">{item.color} / {copy.currentSize} {item.size}</span>
@@ -601,10 +601,10 @@ export function ReturnRequestForm({
 
                   {selected && item.quantity > 1 ? (
                     <div className="mt-4 flex items-center justify-between gap-4 border-t border-[var(--border)] pt-4">
-                      <span className="text-xs font-semibold uppercase tracking-[0.08em]">{copy.quantityTo} {resolution === "refund" ? copy.refundLabel.toLowerCase() : resolution === "exchange" ? copy.exchangeLabel.toLowerCase() : copy.returnLabel.toLowerCase()}</span>
+                      <span className="text-xs font-medium uppercase tracking-[0.08em]">{copy.quantityTo} {resolution === "refund" ? copy.refundLabel.toLowerCase() : resolution === "exchange" ? copy.exchangeLabel.toLowerCase() : copy.returnLabel.toLowerCase()}</span>
                       <div className="flex h-9 items-center border border-[var(--border)]">
                         <button type="button" aria-label={`${copy.decrease} ${item.title} ${copy.quantity}`} onClick={() => setItemQuantities((current) => ({ ...current, [item.id]: Math.max(1, (current[item.id] ?? item.quantity) - 1) }))} className="storefront-action grid size-9 place-items-center text-lg hover:bg-[var(--hover)]">-</button>
-                        <span className="grid h-9 min-w-10 place-items-center border-x border-[var(--border)] text-sm font-semibold">{itemQuantities[item.id] ?? item.quantity}</span>
+                        <span className="grid h-9 min-w-10 place-items-center border-x border-[var(--border)] text-sm font-medium">{itemQuantities[item.id] ?? item.quantity}</span>
                         <button type="button" aria-label={`${copy.increase} ${item.title} ${copy.quantity}`} onClick={() => setItemQuantities((current) => ({ ...current, [item.id]: Math.min(item.quantity, (current[item.id] ?? item.quantity) + 1) }))} className="storefront-action grid size-9 place-items-center text-lg hover:bg-[var(--hover)]">+</button>
                       </div>
                     </div>
@@ -612,7 +612,7 @@ export function ReturnRequestForm({
 
                   {selected && needsSizeSelection ? (
                     <div className="mt-4 border-t border-[var(--border)] pt-4">
-                      <p className="text-xs font-semibold uppercase tracking-[0.1em]">{copy.chooseReplacementSize}</p>
+                      <p className="text-xs font-medium uppercase tracking-[0.08em]">{copy.chooseReplacementSize}</p>
                       {availableAlternatives.length ? (
                         <div className="mt-3 flex flex-wrap gap-2">
                           {alternatives.map((size) => {
@@ -648,7 +648,7 @@ export function ReturnRequestForm({
           </div>
         </fieldset>
 
-        <label className="grid gap-2 text-sm font-semibold">
+        <label className="grid gap-2 text-sm font-medium">
           {copy.additionalDetails} <span className="font-normal text-[var(--muted)]">({copy.optional})</span>
           <textarea
             value={notes}

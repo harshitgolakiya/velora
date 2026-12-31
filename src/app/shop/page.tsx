@@ -35,7 +35,6 @@ export default async function ShopPage() {
     <section className="storefront-container pb-12 pt-7 sm:pt-8">
       <Breadcrumbs items={[{ label: copy.shop }]} />
       <PageHeader
-        eyebrow={copy.shop}
         title={copy.shopTitle}
         description={copy.shopDescription}
       />

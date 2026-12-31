@@ -16,8 +16,8 @@ export default function ErrorBoundary({
 
   return (
     <section className="storefront-container flex min-h-[60dvh] flex-col items-center justify-center py-20 text-center">
-      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--muted)]">Something went wrong</p>
-      <h1 className="mt-4 font-serif text-5xl sm:text-6xl">We hit a snag.</h1>
+      <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">Something went wrong</p>
+      <h1 className="mt-4 display-xl">We hit a snag.</h1>
       <p className="mt-4 max-w-md text-[var(--muted)]">
         This page failed to load. You can try again, or head back to the homepage and continue browsing.
       </p>

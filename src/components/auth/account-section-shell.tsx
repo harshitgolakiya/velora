@@ -27,7 +27,7 @@ export async function AccountSectionShell({
   return (
     <section className="storefront-container py-10 sm:py-12">
       <div className="max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--muted)]">{copy.myAccount}</p>
+        <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{copy.myAccount}</p>
         <h1 className="display-lg mt-3">{copy.welcomeBack}{session.user.name ? `, ${session.user.name}` : ""}</h1>
         <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--muted)] sm:text-base">{copy.signedInDescription}</p>
       </div>

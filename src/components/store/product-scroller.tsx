@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
@@ -10,15 +10,11 @@ import { useLocalizedHref } from "@/lib/use-localized-href";
 
 export function ProductScroller({
   title,
-  subtitle,
-  body,
   ctaHref,
   ctaLabel,
   children,
 }: {
   title: string;
-  subtitle?: string;
-  body?: string;
   ctaHref: string;
   ctaLabel: string;
   children: ReactNode;
@@ -70,25 +66,21 @@ export function ProductScroller({
   return (
     <div>
       <div className="section-head">
-        <div className="max-w-2xl">
-          {subtitle ? <p className="eyebrow">{subtitle}</p> : null}
-          <h2 className="display-lg mt-3">{title}</h2>
-          {body ? <p className="mt-4 max-w-xl text-[15px] leading-7 text-[var(--muted)]">{body}</p> : null}
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <Link href={localize(ctaHref)} className="btn btn-link btn-sm me-2">
-            {ctaLabel} <ArrowRight className="size-4 rtl:rotate-180" />
+        <h2 className="display-lg max-w-2xl">{title}</h2>
+        <div className="flex flex-wrap items-center">
+          <Link href={localize(ctaHref)} className="btn btn-link btn-sm me-auto lg:me-4">
+            {ctaLabel}
           </Link>
-          <button type="button" aria-label={copy.previousProducts} onClick={() => emblaApi?.scrollPrev()} disabled={!canScrollPrev} className="btn btn-soft btn-icon btn-round">
-            <PrevIcon className="size-4" />
+          <button type="button" aria-label={copy.previousProducts} onClick={() => emblaApi?.scrollPrev()} disabled={!canScrollPrev} className="btn btn-ghost btn-icon">
+            <PrevIcon className="size-5 stroke-[1.5]" />
           </button>
-          <button type="button" aria-label={copy.nextProducts} onClick={() => emblaApi?.scrollNext()} disabled={!canScrollNext} className="btn btn-soft btn-icon btn-round">
-            <NextIcon className="size-4" />
+          <button type="button" aria-label={copy.nextProducts} onClick={() => emblaApi?.scrollNext()} disabled={!canScrollNext} className="btn btn-ghost btn-icon">
+            <NextIcon className="size-5 stroke-[1.5]" />
           </button>
         </div>
       </div>
       <div ref={emblaRef} className="homepage-product-grid overflow-hidden" data-testid="product-carousel-viewport">
-        <div className="homepage-product-track flex cursor-grab gap-4 active:cursor-grabbing">{children}</div>
+        <div className="homepage-product-track flex cursor-grab gap-1 active:cursor-grabbing">{children}</div>
       </div>
       <div className="mt-6 h-px bg-[var(--border)]" aria-hidden="true">
         <div className="h-px bg-[var(--foreground)] transition-[width] duration-300" style={{ width: `${Math.max(0.18, progress) * 100}%` }} />

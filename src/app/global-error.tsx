@@ -18,8 +18,8 @@ export default function GlobalError({
     <html lang="en">
       <body className="antialiased">
         <section className="storefront-container flex min-h-dvh flex-col items-center justify-center py-20 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--muted)]">Unexpected error</p>
-          <h1 className="mt-4 font-serif text-5xl sm:text-6xl">Velora hit a snag.</h1>
+          <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">Unexpected error</p>
+          <h1 className="mt-4 display-xl">Velora hit a snag.</h1>
           <p className="mt-4 max-w-md text-[var(--muted)]">
             Something went wrong while loading the site. Please try again.
           </p>

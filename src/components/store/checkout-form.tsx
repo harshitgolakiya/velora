@@ -125,7 +125,7 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={htmlFor} className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">
+      <label htmlFor={htmlFor} className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">
         {label}
       </label>
       {children}
@@ -168,10 +168,10 @@ function StageSummary({ title, summary, editLabel, onEdit }: { title: string; su
   return (
     <section className="card flex items-center justify-between gap-4 p-4 sm:p-5">
       <div className="min-w-0">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">{title}</p>
+        <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{title}</p>
         <p className="mt-1 truncate text-sm font-medium">{summary}</p>
       </div>
-      <button type="button" onClick={onEdit} className="storefront-action shrink-0 text-xs font-semibold underline underline-offset-4">{editLabel}</button>
+      <button type="button" onClick={onEdit} className="storefront-action shrink-0 text-xs font-medium underline underline-offset-4">{editLabel}</button>
     </section>
   );
 }
@@ -536,7 +536,7 @@ export function CheckoutForm({
           <span className="mx-auto grid size-14 place-items-center rounded-full card">
             <PackageCheck className="size-6 text-[var(--accent-text)]" />
           </span>
-          <h1 className="mt-5 text-2xl font-semibold">Loading checkout</h1>
+          <h1 className="mt-5 text-2xl font-medium">Loading checkout</h1>
         </div>
       </div>
     );
@@ -588,9 +588,9 @@ export function CheckoutForm({
                     disabled={index > stageIndex}
                     onClick={() => setStage(item)}
                     aria-current={current ? "step" : undefined}
-                    className={`storefront-action flex min-h-12 w-full flex-col items-center justify-center gap-1 border px-1 text-[10px] font-semibold uppercase tracking-[0.08em] sm:flex-row sm:text-xs ${current ? "border-[var(--foreground)] bg-[var(--accent)] text-[var(--on-accent)]" : completed ? "border-[var(--accent)] bg-[var(--hover)]" : "border-[var(--border)] text-[var(--muted)]"}`}
+                    className={`storefront-action flex min-h-12 w-full flex-col items-center justify-center gap-1 border px-1 text-xs font-medium uppercase tracking-[0.08em] sm:flex-row sm:text-xs ${current ? "border-[var(--foreground)] bg-[var(--accent)] text-[var(--on-accent)]" : completed ? "border-[var(--accent)] bg-[var(--hover)]" : "border-[var(--border)] text-[var(--muted)]"}`}
                   >
-                    <span className="grid size-5 place-items-center rounded-full border border-current text-[10px]">{completed ? <Check className="size-3" /> : index + 1}</span>
+                    <span className="grid size-5 place-items-center rounded-full border border-current text-xs">{completed ? <Check className="size-3" /> : index + 1}</span>
                     {stageLabels[item]}
                   </button>
                 </li>
@@ -656,7 +656,7 @@ export function CheckoutForm({
                         : "border-[var(--border)] hover:border-[var(--foreground)]/40"
                     }`}
                   >
-                    <span className="block text-sm font-semibold">{address.name}</span>
+                    <span className="block text-sm font-medium">{address.name}</span>
                     <span className="mt-1 block text-xs leading-5 text-[var(--muted)]">
                       {address.line1}
                       {address.line2 ? `, ${address.line2}` : ""}
@@ -809,7 +809,7 @@ export function CheckoutForm({
                     <span className="block text-sm font-medium">{option.label}</span>
                     <span className="block text-xs text-[var(--muted)]">{option.estimate}</span>
                   </span>
-                  <span className="text-sm font-semibold">
+                  <span className="text-sm font-medium">
                     {quote?.total === 0 ? copy.free : formatAed(quote?.total ?? option.price, locale)}
                   </span>
                 </label>
@@ -857,7 +857,7 @@ export function CheckoutForm({
           {expressWallets.length ? (
             <div className="mt-4 border-t border-[var(--border)] pt-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">{copy.expressCheckout}</p>
+                <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{copy.expressCheckout}</p>
                 <p className="mt-1 text-xs leading-5 text-[var(--muted)]">{copy.expressCheckoutSubtitle}</p>
               </div>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -897,7 +897,7 @@ export function CheckoutForm({
               {reservationErrorLabel?.detail ? (
                 <p className="mt-1">{reservationErrorLabel.detail}</p>
               ) : null}
-              <Link href={localizedPath("/cart", locale)} className="mt-2 inline-block font-semibold underline">
+              <Link href={localizedPath("/cart", locale)} className="mt-2 inline-block font-medium underline">
                 {copy.returnToCart}
               </Link>
             </div>
@@ -911,7 +911,7 @@ export function CheckoutForm({
             <RefreshCcw className="mt-0.5 size-4 shrink-0" />
             <div>
               <p>{copy.paymentCancelledAlert}</p>
-              <button type="submit" className="mt-2 font-semibold underline">
+              <button type="submit" className="mt-2 font-medium underline">
                 Retry payment
               </button>
             </div>
@@ -927,7 +927,7 @@ export function CheckoutForm({
               <p>{checkoutError}</p>
               <div className="mt-3 flex flex-wrap gap-3">
                 {["RESERVATION_EXPIRED", "EMPTY_CART", "CHECKOUT_EMAIL_CONFLICT"].includes(checkoutErrorCode ?? "") ? (
-                  <Link href={localizedPath("/cart", locale)} className="font-semibold underline">
+                  <Link href={localizedPath("/cart", locale)} className="font-medium underline">
                     {copy.returnToCart}
                   </Link>
                 ) : null}
@@ -939,13 +939,13 @@ export function CheckoutForm({
                       setCheckoutErrorCode(null);
                       setStage(checkoutErrorCode === "PAYMENT_METHOD_UNAVAILABLE" ? "payment" : "delivery");
                     }}
-                    className="font-semibold underline"
+                    className="font-medium underline"
                   >
                     Review checkout options
                   </button>
                 ) : null}
                 {!checkoutErrorCode || checkoutErrorCode === "ORDER_PREPARE_FAILED" ? (
-                  <button type="submit" className="font-semibold underline">
+                  <button type="submit" className="font-medium underline">
                     Try again
                   </button>
                 ) : null}
@@ -960,7 +960,7 @@ export function CheckoutForm({
         {/* Submit CTA */}
         <div className="space-y-3 pt-2">
           <Button
-            className="h-14 w-full text-sm font-semibold uppercase tracking-[0.1em]"
+            className="h-14 w-full text-sm font-medium uppercase tracking-[0.08em]"
             disabled={!sessionKey || checkoutBlocked || submitting || form.formState.isSubmitting}
           >
             <LockKeyhole className="size-4" />
@@ -994,7 +994,7 @@ export function CheckoutForm({
 
       {/* ── Right column: order summary ───────────────────────── */}
       <aside className="order-first space-y-4 lg:order-none lg:sticky lg:top-28">
-        <button type="button" onClick={() => setOrderSummaryOpen((open) => !open)} aria-expanded={orderSummaryOpen} className="card flex min-h-12 w-full items-center justify-between px-4 text-sm font-semibold lg:hidden">
+        <button type="button" onClick={() => setOrderSummaryOpen((open) => !open)} aria-expanded={orderSummaryOpen} className="card flex min-h-12 w-full items-center justify-between px-4 text-sm font-medium lg:hidden">
           <span>{copy.orderSummary}</span>
           <span>{formatAed(total, locale)} · {orderSummaryOpen ? stageActions.hide : stageActions.show}</span>
         </button>
@@ -1021,7 +1021,7 @@ export function CheckoutForm({
                     sizes="64px"
                     className="object-cover"
                   />
-                  <span className="absolute right-1 top-1 grid size-5 place-items-center rounded-full bg-[var(--accent)] text-[10px] font-semibold text-[var(--on-accent)] shadow-sm">
+                  <span className="absolute right-1 top-1 grid size-5 place-items-center rounded-full bg-[var(--accent)] text-xs font-medium text-[var(--on-accent)]">
                     {line.quantity}
                   </span>
                 </div>
@@ -1041,7 +1041,7 @@ export function CheckoutForm({
 
         {/* Coupon */}
         <details className="card p-5">
-          <summary className="storefront-action cursor-pointer text-xs font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">{copy.couponCode}</summary>
+          <summary className="storefront-action cursor-pointer text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{copy.couponCode}</summary>
           <label
             htmlFor="checkout-coupon"
             className="sr-only"
@@ -1060,7 +1060,7 @@ export function CheckoutForm({
               type="button"
               disabled={!couponCode.trim() || applyingCoupon}
               onClick={applyCoupon}
-              className="storefront-action h-11 border border-[var(--foreground)] px-4 text-xs font-semibold uppercase tracking-[0.1em] transition hover:bg-[var(--accent-strong)] hover:text-[var(--on-accent)] disabled:opacity-40 motion-reduce:transition-none"
+              className="storefront-action h-11 border border-[var(--foreground)] px-4 text-xs font-medium uppercase tracking-[0.08em] transition hover:bg-[var(--accent-strong)] hover:text-[var(--on-accent)] disabled:opacity-40 motion-reduce:transition-none"
             >
               {applyingCoupon ? "..." : copy.apply}
             </button>
@@ -1084,7 +1084,7 @@ export function CheckoutForm({
 
         {/* Gift card */}
         <details className="card p-5">
-          <summary className="storefront-action cursor-pointer text-xs font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">{copy.giftCardCode}</summary>
+          <summary className="storefront-action cursor-pointer text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{copy.giftCardCode}</summary>
           <label
             htmlFor="checkout-gift-card"
             className="sr-only"
@@ -1106,7 +1106,7 @@ export function CheckoutForm({
               type="button"
               disabled={!giftCardCode.trim() || applyingGiftCard || payableBeforeGiftCard <= 0}
               onClick={applyGiftCard}
-              className="storefront-action h-11 border border-[var(--foreground)] px-4 text-xs font-semibold uppercase tracking-[0.1em] transition hover:bg-[var(--accent-strong)] hover:text-[var(--on-accent)] disabled:opacity-40 motion-reduce:transition-none"
+              className="storefront-action h-11 border border-[var(--foreground)] px-4 text-xs font-medium uppercase tracking-[0.08em] transition hover:bg-[var(--accent-strong)] hover:text-[var(--on-accent)] disabled:opacity-40 motion-reduce:transition-none"
             >
               {applyingGiftCard ? "..." : copy.apply}
             </button>
@@ -1152,11 +1152,11 @@ export function CheckoutForm({
               {shipping === 0 ? copy.free : formatAed(shipping, locale)}
             </span>
           </div>
-          <div className="flex justify-between border-t border-[var(--border)] pt-3 text-base font-semibold">
+          <div className="flex justify-between border-t border-[var(--border)] pt-3 text-base font-medium">
             <span>{copy.total}</span>
             <span>{formatAed(total, locale)}</span>
           </div>
-          <p className="text-[10px] text-[var(--muted)]">
+          <p className="text-xs text-[var(--muted)]">
             {copy.vatNote}
           </p>
         </div>

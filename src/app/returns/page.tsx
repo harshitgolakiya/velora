@@ -42,7 +42,7 @@ export default async function ReturnsPage() {
       />
       <section className="storefront-container-narrow -mt-8 mb-16">
         <div className="storefront-railed px-5 py-6 sm:px-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em]">Current return policy</p>
+          <p className="text-xs font-medium uppercase tracking-[0.08em]">Current return policy</p>
           <p className="storefront-body-copy mt-2 max-w-3xl text-[var(--muted)]">
             Eligible requests use a {settings.returnWindowDays}-day window after delivery. {settings.policySummary}
           </p>

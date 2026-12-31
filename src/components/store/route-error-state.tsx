@@ -46,7 +46,7 @@ export function RouteErrorState({
         <span className="mx-auto grid size-12 place-items-center rounded-full bg-[var(--card)] text-[var(--accent-text)]">
           <AlertCircle className="size-5" aria-hidden />
         </span>
-        <p className="mt-5 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--muted)]">{content.eyebrow}</p>
+        <p className="mt-5 text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{content.eyebrow}</p>
         <h1 className="display-lg mt-3">{content.title}</h1>
         <p className="mx-auto mt-4 max-w-lg text-sm leading-6 text-[var(--muted)]">{content.body}</p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">

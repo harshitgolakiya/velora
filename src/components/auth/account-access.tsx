@@ -49,7 +49,7 @@ export function AccountAccess({
               <span className="grid size-10 place-items-center rounded-full bg-[var(--card)] text-[var(--accent-text)]">
                 <Icon className="size-5" />
               </span>
-              <h2 className="mt-4 text-lg font-semibold">{title as string}</h2>
+              <h2 className="mt-4 text-lg font-medium">{title as string}</h2>
               <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{body as string}</p>
             </section>
           ))}
@@ -174,7 +174,7 @@ export function AccountAccess({
               setError(null);
               setMessage(null);
             }}
-            className={`storefront-action h-10 text-sm font-semibold transition motion-reduce:transition-none ${mode === value ? "bg-[var(--accent)] text-[var(--on-accent)]" : "hover:bg-[var(--hover)]"}`}
+            className={`storefront-action h-10 text-sm font-medium transition motion-reduce:transition-none ${mode === value ? "bg-[var(--accent)] text-[var(--on-accent)]" : "hover:bg-[var(--hover)]"}`}
           >
             {value === "signin" ? copy.signIn : copy.createAccount}
           </button>

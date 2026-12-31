@@ -34,7 +34,7 @@ export default async function FaqsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faqItems)) }}
       />
       <Breadcrumbs items={[{ label: "FAQs" }]} />
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">Help centre</p><h1 className="mt-3 text-5xl font-medium sm:text-6xl">How can we help?</h1><p className="mt-5 max-w-2xl text-base leading-7 text-[var(--muted)]">Clear answers about ordering, delivery, fit, payments, returns, and product care.</p>
+      <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">Help centre</p><h1 className="mt-3 text-5xl font-medium sm:text-6xl">How can we help?</h1><p className="mt-5 max-w-2xl text-base leading-7 text-[var(--muted)]">Clear answers about ordering, delivery, fit, payments, returns, and product care.</p>
       <FaqContent blocks={blocks} />
     </section>
   );

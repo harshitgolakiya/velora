@@ -120,7 +120,7 @@ export function Analytics() {
         <div className="storefront-bottom-bar fixed inset-x-0 bottom-0 z-[90] border-t border-[var(--border)] bg-[#151922] shadow-[0_-18px_70px_rgba(0,0,0,0.42)]">
           <div className="storefront-container flex flex-col gap-3 py-3 md:flex-row md:items-center md:justify-between md:py-4">
             <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-text)]">Privacy choices</p>
+              <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">Privacy choices</p>
               <p className="mt-1.5 text-sm leading-6 text-[var(--muted)] md:hidden">
                 Essential storage stays on. Choose whether to allow optional analytics and marketing.
               </p>
@@ -143,11 +143,11 @@ export function Analytics() {
         </div>
       ) : null}
       {customizing ? (
-        <div className="storefront-overlay fixed inset-0 z-[100] bg-[var(--scrim)] px-4 py-6 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Privacy preferences" data-state="open">
-          <div className="mx-auto max-w-xl card p-5 shadow-2xl [animation:drawer-full-in_0.3s_var(--motion-ease-emphasized)_both]">
+        <div className="storefront-overlay fixed inset-0 z-[100] bg-[var(--scrim)] px-4 py-6" role="dialog" aria-modal="true" aria-label="Privacy preferences" data-state="open">
+          <div className="mx-auto max-w-xl card p-5 [animation:drawer-full-in_0.3s_var(--motion-ease-emphasized)_both]">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-text)]">Privacy preferences</p>
+                <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">Privacy preferences</p>
                 <h2 className="display-md mt-2">Control optional tracking</h2>
               </div>
               <button type="button" onClick={() => setCustomizing(false)} className="storefront-action grid size-10 place-items-center border border-[var(--border)] hover:bg-[var(--hover)]" aria-label="Close privacy preferences">
@@ -163,7 +163,7 @@ export function Analytics() {
               ] satisfies Array<[ConsentToggleKey, string, string, boolean]>).map(([key, label, copy, locked]) => (
                 <label key={String(key)} className="flex cursor-pointer items-center justify-between gap-4 py-4">
                   <span>
-                    <span className="block text-sm font-semibold">{label}</span>
+                    <span className="block text-sm font-medium">{label}</span>
                     <span className="mt-1 block text-xs leading-5 text-[var(--muted)]">{copy}</span>
                   </span>
                   <input

@@ -89,7 +89,7 @@ function CartItemRow({ line }: { line: CartLine }) {
                 >
                   <Minus className="size-3" />
                 </button>
-                <span className="min-w-6 text-center text-sm font-semibold">{line.quantity}</span>
+                <span className="min-w-6 text-center text-sm font-medium">{line.quantity}</span>
                 <button
                   type="button"
                   disabled={!availability.canIncrease}
@@ -113,7 +113,7 @@ function CartItemRow({ line }: { line: CartLine }) {
                 </button>
               ) : null}
             </div>
-            <p className="shrink-0 whitespace-nowrap text-base font-semibold">
+            <p className="shrink-0 whitespace-nowrap text-base font-medium">
               {formatAed((line.product.salePrice ?? line.product.price) * line.quantity)}
             </p>
           </div>
@@ -136,7 +136,7 @@ function CartItemRow({ line }: { line: CartLine }) {
                   onClick={() => handleVariantChange(line.size, c)}
                   style={{ backgroundColor: product.colorHex?.[c] ?? "#888888" }}
                   className={`storefront-action size-7 border-2 hover:scale-105 ${
-                    line.color === c ? "border-[var(--foreground)] ring-1 ring-[var(--foreground)]" : "border-[var(--paper)] shadow-sm"
+                    line.color === c ? "border-[var(--foreground)] ring-1 ring-[var(--foreground)]" : "border-[var(--paper)]"
                   }`}
                   title={c}
                 />
@@ -156,7 +156,7 @@ function CartItemRow({ line }: { line: CartLine }) {
                     key={s}
                     disabled={disabled}
                     onClick={() => handleVariantChange(s, line.color)}
-                    className={`storefront-action h-9 px-3 text-xs border font-semibold ${
+                    className={`storefront-action h-9 px-3 text-xs border font-medium ${
                       line.size === s
                         ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]"
                         : "border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)]"
@@ -228,7 +228,7 @@ function PageRecommendations() {
             <div className="flex flex-1 flex-col justify-between pt-3">
               <div>
                 <p className="text-xs uppercase tracking-wider text-[var(--muted)]">{prod.category}</p>
-                <h3 className="mt-1 truncate font-semibold text-[var(--foreground)]">{prod.name}</h3>
+                <h3 className="mt-1 truncate font-medium text-[var(--foreground)]">{prod.name}</h3>
                 <p className="mt-1 text-sm text-[var(--muted)]">{formatAed(prod.price)}</p>
               </div>
               <Link
@@ -335,7 +335,7 @@ export default function CartPage() {
           ) : (
             <div className="card space-y-6 p-4 sm:p-6">
               <div className="border-b border-[var(--border)] pb-4">
-                <div className="flex justify-between text-sm font-semibold uppercase tracking-wider text-[var(--muted)]">
+                <div className="flex justify-between text-sm font-medium uppercase tracking-wider text-[var(--muted)]">
                   <span>
                     {isFreeShippingUnlocked
                       ? copy.freeUaeShippingUnlocked
@@ -343,7 +343,7 @@ export default function CartPage() {
                   </span>
                   <span>{Math.round(progress)}%</span>
                 </div>
-                <div className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--card)]">
+                <div className="mt-3 h-2 overflow-hidden bg-[var(--card)]">
                   <div
                     className="h-full bg-[var(--accent)] transition-[width] duration-500 ease-out motion-reduce:transition-none"
                     style={{ width: `${progress}%` }}
@@ -388,7 +388,7 @@ export default function CartPage() {
                 <h2 className="mb-3 text-base font-medium">{copy.promoCouponCode}</h2>
                 {coupon ? (
                   <div role="status" className="storefront-action flex items-center justify-between border border-[var(--accent-soft)] bg-[var(--accent-soft)] px-4 py-2.5 text-sm text-[var(--accent-text)]">
-                    <span className="font-semibold">{coupon.code} {copy.applied} (-{formatAed(coupon.discount)})</span>
+                    <span className="font-medium">{coupon.code} {copy.applied} (-{formatAed(coupon.discount)})</span>
                     <button onClick={removeCoupon} className="font-bold text-[var(--accent-text)] underline transition hover:text-[var(--foreground)] motion-reduce:transition-none">
                       {copy.remove}
                     </button>
@@ -442,7 +442,7 @@ export default function CartPage() {
             </div>
 
             <div className="mt-4 space-y-4">
-              <div className="flex justify-between text-lg font-semibold">
+              <div className="flex justify-between text-lg font-medium">
                 <span>{copy.estimatedTotal}</span>
                 <span>{formatAed(total)}</span>
               </div>

@@ -43,7 +43,7 @@ function CartItemRow({ line }: { line: CartLine }) {
               </Link>
               <p className="mt-1 text-xs text-[var(--muted)]">{line.color} / {line.size}</p>
             </div>
-            <button onClick={() => removeFromCart(product.slug, line.size, line.color)} aria-label={copy.removeItem} className="btn btn-ghost btn-icon btn-sm btn-round -me-2 -mt-1 text-[var(--muted)]">
+            <button onClick={() => removeFromCart(product.slug, line.size, line.color)} aria-label={copy.removeItem} className="btn btn-ghost btn-icon btn-sm -me-2 -mt-1 text-[var(--muted)]">
               <X className="size-4" />
             </button>
           </div>
@@ -68,9 +68,9 @@ function CartItemRow({ line }: { line: CartLine }) {
             <p className="text-sm font-medium">{formatAed((product.salePrice ?? product.price) * line.quantity)}</p>
           </div>
           {availability.allowsBackorder ? (
-            <p className="mt-1 text-[11px] note-warn">{copy.availableOnBackorder}</p>
+            <p className="mt-1 text-xs note-warn">{copy.availableOnBackorder}</p>
           ) : availability.isLowStock ? (
-            <p className="mt-1 text-[11px] note-warn">{copy.onlyLeft} {availability.stock} {copy.left}</p>
+            <p className="mt-1 text-xs note-warn">{copy.onlyLeft} {availability.stock} {copy.left}</p>
           ) : null}
         </div>
       </div>
@@ -141,7 +141,7 @@ function CartRecommendations({ onAdd }: { onAdd?: () => void }) {
         {products.slice(0, 2).map((prod, index) => (
           <Link key={prod.id} href={localize(`/product/${prod.slug}`)} onClick={onAdd} className="group/rec block min-w-0">
             <div className="storefront-product-media relative aspect-[3/4] overflow-hidden">
-              <Image src={prod.image || "/images/campaign/accessories-still.webp"} alt={prod.name} fill sizes="200px" priority={index === 0} className="object-cover transition duration-500 group-hover/rec:scale-[1.02]" />
+              <Image src={prod.image || "/images/campaign/accessories-still.webp"} alt={prod.name} fill sizes="200px" priority={index === 0} className="object-cover transition duration-500 " />
             </div>
             <p className="mt-2 truncate text-xs font-medium">{prod.name}</p>
             <p className="text-xs text-[var(--muted)]">{formatAed(prod.price)}</p>
@@ -175,7 +175,7 @@ export function CartDrawer() {
   return (
     <Dialog.Root open={cartOpen} onOpenChange={setCartOpen}>
       <Dialog.Portal>
-        <Dialog.Overlay className="storefront-overlay fixed inset-0 z-[110] bg-[var(--scrim)] backdrop-blur-sm motion-reduce:transition-none" />
+        <Dialog.Overlay className="storefront-overlay fixed inset-0 z-[110] bg-[var(--scrim)] motion-reduce:transition-none" />
         <Dialog.Content className="storefront-drawer-right storefront-panel fixed end-0 top-0 z-[110] flex h-dvh w-full max-w-md flex-col bg-[var(--surface)] text-[var(--foreground)] focus-visible:outline-none">
           <Dialog.Description className="sr-only">{copy.reviewCartDescription}</Dialog.Description>
 
@@ -184,7 +184,7 @@ export function CartDrawer() {
               <Dialog.Title className="display-md">{copy.yourBag}</Dialog.Title>
               {count > 0 ? <p className="mt-1 text-xs text-[var(--muted)]">{count} {count === 1 ? "piece" : "pieces"}</p> : null}
             </div>
-            <Dialog.Close aria-label="Close cart" className="btn btn-soft btn-icon btn-sm btn-round">
+            <Dialog.Close aria-label="Close cart" className="btn btn-soft btn-icon btn-sm">
               <X className="size-4" />
             </Dialog.Close>
           </div>
@@ -198,8 +198,8 @@ export function CartDrawer() {
                 <span className="inline-flex items-center gap-2"><Truck className="size-3.5 text-[var(--accent-text)]" />{isFreeShippingUnlocked ? copy.freeUaeShippingUnlocked : `${formatAed(FREE_SHIPPING_THRESHOLD - subtotal)} ${copy.toFreeUaeShipping}`}</span>
                 <span>{Math.round(progress)}%</span>
               </div>
-              <div className="mt-2 h-1 overflow-hidden rounded-full bg-[var(--card)]">
-                <div className="h-full rounded-full bg-[var(--accent)] transition-[width] duration-500 ease-out motion-reduce:transition-none" style={{ width: `${progress}%` }} />
+              <div className="mt-2 h-1 overflow-hidden bg-[var(--card)]">
+                <div className="h-full bg-[var(--accent)] transition-[width] duration-500 ease-out motion-reduce:transition-none" style={{ width: `${progress}%` }} />
               </div>
             </div>
           ) : null}
@@ -208,7 +208,7 @@ export function CartDrawer() {
             {lastRemovedLine ? (
               <div role="status" className="card mb-4 flex items-center justify-between gap-3 px-4 py-3 text-xs">
                 <span className="min-w-0 truncate">{copy.removed} {lastRemovedLine.product.name} ({lastRemovedLine.color} / {lastRemovedLine.size})</span>
-                <button onClick={undoRemove} className="inline-flex shrink-0 items-center gap-1 font-semibold text-[var(--accent-text)] underline underline-offset-4">
+                <button onClick={undoRemove} className="inline-flex shrink-0 items-center gap-1 font-medium text-[var(--accent-text)] underline underline-offset-4">
                   <RotateCcw className="size-3" />
                   {copy.undo}
                 </button>
@@ -264,7 +264,7 @@ export function CartDrawer() {
                   </Link>
                 </Dialog.Close>
               </div>
-              <p className="mt-3 inline-flex items-center gap-1.5 text-[11px] text-[var(--muted)]"><ShieldCheck className="size-3.5 text-[var(--accent-text)]" />Secure checkout · Card, Apple Pay, split payments</p>
+              <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-[var(--muted)]"><ShieldCheck className="size-3.5 text-[var(--accent-text)]" />Secure checkout · Card, Apple Pay, split payments</p>
             </div>
           ) : null}
         </Dialog.Content>

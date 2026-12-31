@@ -76,8 +76,8 @@ export function RecentlyViewedProducts({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" aria-label="Previous recently viewed products" disabled={!canPrevious} onClick={() => carousel?.scrollPrev()} className="btn btn-soft btn-icon btn-round"><ChevronLeft className="size-4" /></button>
-          <button type="button" aria-label="Next recently viewed products" disabled={!canNext} onClick={() => carousel?.scrollNext()} className="btn btn-soft btn-icon btn-round"><ChevronRight className="size-4" /></button>
+          <button type="button" aria-label="Previous recently viewed products" disabled={!canPrevious} onClick={() => carousel?.scrollPrev()} className="btn btn-soft btn-icon"><ChevronLeft className="size-4" /></button>
+          <button type="button" aria-label="Next recently viewed products" disabled={!canNext} onClick={() => carousel?.scrollNext()} className="btn btn-soft btn-icon"><ChevronRight className="size-4" /></button>
           <Link href={localize("/shop")} className="btn btn-secondary btn-sm ms-2">
             Continue shopping
             <ArrowRight className="size-4" />

@@ -111,7 +111,7 @@ export default async function SearchPage({
             {copy.noProductsBody}
           </p>
           {suggestedQuery ? (
-            <Link href={localize(`/search?q=${encodeURIComponent(suggestedQuery)}`)} className="storefront-action mt-5 inline-flex min-h-10 items-center font-semibold underline underline-offset-4">
+            <Link href={localize(`/search?q=${encodeURIComponent(suggestedQuery)}`)} className="storefront-action mt-5 inline-flex min-h-10 items-center font-medium underline underline-offset-4">
               {copy.didYouMean} “{suggestedQuery}”?
             </Link>
           ) : null}

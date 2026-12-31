@@ -112,7 +112,7 @@ export function OrderTracker({
         {initialOrders.length ? (
           <section className="card">
             <div className="border-b border-[var(--border)] px-5 py-4">
-              <h2 className="font-semibold">{copy.ordersInProgress}</h2>
+              <h2 className="font-medium">{copy.ordersInProgress}</h2>
               <p className="mt-1 text-xs text-[var(--muted)]">{copy.selectOrderHint}</p>
             </div>
             <div className="divide-y divide-[var(--border)]">
@@ -133,7 +133,7 @@ export function OrderTracker({
                       <Package className="size-4" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block font-semibold">{candidate.orderNumber}</span>
+                      <span className="block font-medium">{candidate.orderNumber}</span>
                       <span className="mt-1 block text-xs text-[var(--muted)]">
                         {candidate.itemCount} {candidate.itemCount === 1 ? copy.item : copy.items} / {statusLabel(candidate.shipmentStatus ?? candidate.fulfillmentStatus)}
                       </span>
@@ -148,7 +148,7 @@ export function OrderTracker({
 
         {initialOrders.length ? (
           <details className="card group">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-medium">
               {copy.trackAnotherOrder}
               <ChevronDown className="size-4 transition group-open:rotate-180 motion-reduce:transition-none" />
             </summary>
@@ -162,7 +162,7 @@ export function OrderTracker({
           </details>
         ) : (
           <section className="card p-5">
-            <h2 className="mb-5 font-semibold">{copy.findAnOrder}</h2>
+            <h2 className="mb-5 font-medium">{copy.findAnOrder}</h2>
             <LookupForm customerEmail={customerEmail} loading={loading} error={error} onSubmit={submit} />
           </section>
         )}
@@ -172,11 +172,11 @@ export function OrderTracker({
         <section className="card p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
             <div>
-              <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">{copy.order}</p>
+              <p className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">{copy.order}</p>
               <h2 className="display-md mt-1">{order.orderNumber}</h2>
               <p className="mt-2 text-xs text-[var(--muted)]">{copy.updated} {new Date(order.updatedAt).toLocaleString("en-AE")}</p>
             </div>
-            <span className="rounded-full bg-[var(--accent)] px-3 py-2 text-xs font-semibold uppercase text-[var(--on-accent)]">{statusLabel(order.status)}</span>
+            <span className="bg-[var(--accent)] px-3 py-2 text-xs font-medium uppercase text-[var(--on-accent)]">{statusLabel(order.status)}</span>
           </div>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
@@ -187,8 +187,8 @@ export function OrderTracker({
             ].map(([Icon, label, value]) => (
               <div key={label as string} className="card bg-[var(--card)] p-4">
                 <Icon className="size-5 text-[var(--accent-text)]" />
-                <p className="mt-3 text-xs uppercase tracking-[0.12em] text-[var(--muted)]">{label as string}</p>
-                <p className="mt-1 font-semibold">{value as string}</p>
+                <p className="mt-3 text-xs uppercase tracking-[0.08em] text-[var(--muted)]">{label as string}</p>
+                <p className="mt-1 font-medium">{value as string}</p>
               </div>
             ))}
           </div>
@@ -203,9 +203,9 @@ export function OrderTracker({
             <ol className="mt-6 border-t border-[var(--border)] pt-5">
               {order.shipmentEvents.map((event, index) => (
                 <li key={event.id} className="grid grid-cols-[24px_minmax(0,1fr)] gap-3 pb-5 last:pb-0">
-                  <span className="mt-1 grid size-5 place-items-center rounded-full bg-[var(--accent)] text-[10px] font-semibold text-[var(--on-accent)]">{index + 1}</span>
+                  <span className="mt-1 grid size-5 place-items-center rounded-full bg-[var(--accent)] text-xs font-medium text-[var(--on-accent)]">{index + 1}</span>
                   <span>
-                    <span className="block text-sm font-semibold">{event.message ?? statusLabel(event.status)}</span>
+                    <span className="block text-sm font-medium">{event.message ?? statusLabel(event.status)}</span>
                     <span className="mt-1 block text-xs text-[var(--muted)]">{[event.carrier, event.trackingNo, new Date(event.createdAt).toLocaleString("en-AE")].filter(Boolean).join(" / ")}</span>
                   </span>
                 </li>

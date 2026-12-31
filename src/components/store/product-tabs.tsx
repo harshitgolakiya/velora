@@ -25,7 +25,7 @@ export function ProductTabs({ product }: { product: Product }) {
             aria-selected={active === tab}
             key={tab}
             onClick={() => setActive(tab)}
-            className={`eyebrow shrink-0 border-b-2 px-3 py-4 transition-colors sm:px-5 ${
+            className={`shrink-0 text-[15px] font-medium border-b-2 px-3 py-4 transition-colors sm:px-5 ${
               active === tab
                 ? "border-[var(--foreground)] !text-[var(--foreground)]"
                 : "border-transparent !text-[var(--muted)] hover:!text-[var(--foreground)]"
