@@ -27,7 +27,7 @@ const themeInitScript = `
 (() => {
   try {
     const savedTheme = window.localStorage.getItem("velora-theme");
-    const preferredTheme = savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const preferredTheme = savedTheme === "dark" ? "dark" : "light";
     document.documentElement.dataset.theme = preferredTheme;
   } catch {
     document.documentElement.dataset.theme = "light";
@@ -71,7 +71,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const globalContent = await getPublishedGlobalContent();
 
   return (
-    <html lang={locale} dir={dirForLocale(locale)} suppressHydrationWarning data-scroll-behavior="smooth">
+    <html lang={locale} dir={dirForLocale(locale)} suppressHydrationWarning data-theme="light" data-scroll-behavior="smooth">
       <body className={`${manrope.variable} ${fraunces.variable} antialiased`}>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script

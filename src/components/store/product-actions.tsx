@@ -344,8 +344,8 @@ export function ProductActions({
       ) : null}
 
       <div>
-        <div className="flex items-stretch gap-3">
-          <div className="card flex h-14 items-center" aria-label={copy.quantity}>
+        <div className="grid grid-cols-[minmax(0,1fr)_3.5rem] gap-3 sm:flex sm:items-stretch">
+          <div className="card col-span-2 flex h-14 w-fit shrink-0 items-center" aria-label={copy.quantity}>
             <button type="button" onClick={() => setQty(Math.max(1, effectiveQty - 1))} aria-label={copy.decreaseQuantity} className="grid h-full w-11 place-items-center hover:bg-[var(--hover)]">
               <Minus className="size-4" />
             </button>

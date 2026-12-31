@@ -527,8 +527,8 @@ export function HomepageCollectionStory({ collections, section, copy, products }
 export function HomepageEditorialStory({ section, copy }: { section: StorefrontHomepageSection; copy: HomeCopy }) {
   return (
     <section data-home-editorial-story className="section border-y border-[var(--border)] bg-[var(--surface)]">
-      <div className="storefront-container grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
-        <div className="homepage-crop-frame storefront-product-media relative min-h-[460px] overflow-hidden lg:min-h-0" style={cropStyle(section, { mobile: "4 / 5", desktop: "16 / 10" })}>
+      <div className="storefront-container grid grid-cols-1 gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
+        <div className="homepage-crop-frame storefront-product-media relative min-w-0 overflow-hidden lg:min-h-0" style={cropStyle(section, { mobile: "4 / 5", desktop: "16 / 10" })}>
           <Image src={section.imageUrl ?? `${C}campaign-sage-portrait.webp`} alt={section.title} fill loading="lazy" fetchPriority="low" sizes="(min-width: 1024px) 64vw, 100vw" quality={74} style={{ objectPosition: focalPoint(section, "desktop") }} className="object-cover" />
         </div>
         <div className="flex flex-col justify-end">

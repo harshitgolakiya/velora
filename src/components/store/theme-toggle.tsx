@@ -6,13 +6,13 @@ import { useEffect, useState } from "react";
 type Theme = "light" | "dark";
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     window.queueMicrotask(() => {
-      const saved = window.localStorage.getItem("velora-theme") as Theme | null;
-      const preferred: Theme = saved ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const saved = window.localStorage.getItem("velora-theme");
+      const preferred: Theme = saved === "dark" ? "dark" : "light";
       setTheme(preferred);
       setMounted(true);
       document.documentElement.dataset.theme = preferred;
@@ -33,7 +33,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
       className={`storefront-action storefront-icon-button grid size-10 place-items-center transition hover:bg-current/10 motion-reduce:transition-none ${className}`}
     >
-      {mounted && theme === "light" ? <Moon className="size-4" /> : <Sun className="size-4" />}
+      {mounted && theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
     </button>
   );
 }

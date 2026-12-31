@@ -75,7 +75,7 @@ export function ProductScroller({
           <h2 className="display-lg mt-3">{title}</h2>
           {body ? <p className="mt-4 max-w-xl text-[15px] leading-7 text-[var(--muted)]">{body}</p> : null}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <Link href={localize(ctaHref)} className="btn btn-link btn-sm me-2">
             {ctaLabel} <ArrowRight className="size-4 rtl:rotate-180" />
           </Link>
