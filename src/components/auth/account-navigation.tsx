@@ -37,7 +37,7 @@ export function AccountNavigation({ section }: { section: AccountNavigationSecti
             key={href}
             href={href}
             aria-current={section === id ? "page" : undefined}
-            className={`inline-flex h-12 items-center justify-center gap-2 border-b-2 px-3 text-xs font-medium uppercase transition motion-reduce:transition-none ${section === id ? "border-[var(--accent)] bg-[var(--hover)] text-[var(--foreground)]" : "border-transparent text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--foreground)]"}`}
+            className={`inline-flex h-12 items-center justify-center gap-2 border-b-2 px-3 text-xs font-medium uppercase transition motion-reduce:transition-none ${section === id ? "border-[var(--accent)] tone-black" : "border-transparent text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--foreground)]"}`}
           >
             <Icon className="size-4" />
             <span>{label}</span>

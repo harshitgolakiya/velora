@@ -61,7 +61,7 @@ export function EmailPreferencesForm({ token }: { token: string }) {
 
   if (!state) {
     return (
-      <div role="alert" className="storefront-railed border-red-500/30 bg-red-500/5 px-5 py-8 text-sm leading-6 text-[var(--sale)]">
+      <div role="alert" className="storefront-railed px-5 py-8 text-sm leading-6 text-[var(--sale)]">
         {message || "This preference link is invalid or has expired."}
       </div>
     );
@@ -85,7 +85,7 @@ export function EmailPreferencesForm({ token }: { token: string }) {
       {options.map(([key, title, description]) => (
         <label
           key={key}
-          className="storefront-action flex cursor-pointer items-start gap-4 border-b border-[var(--border)] px-5 py-5 hover:bg-[var(--hover)] sm:px-6"
+          className="storefront-action flex cursor-pointer items-start gap-4 border-b border-[var(--border)] px-5 py-5 tone-black-hover sm:px-6"
         >
           <span className="relative mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-[var(--foreground)] transition peer-disabled:opacity-40">
             <input

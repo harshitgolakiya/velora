@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 /*
- * Storefront: pure white canvas, deep ink, neutral greys, square corners.
- * Follows the Seamline design decisions (OD2, OD3, OD10, OD11).
+ * Storefront: pure black on pure white, nothing else. No greys, no status colours.
+ * Emphasis comes from inversion (.tone-black), line weight and type. Layout follows Seamline.
+ * Only photos, videos and product colour swatches carry colour.
  */
 :root {
   --background: #ffffff;
   --surface: #ffffff;
-  --card: #f4f4f4;
+  --card: #ffffff;
   --paper: #ffffff;
-  --ink: #261012;
-  --foreground: #261012;
-  --muted: #5a5a5a;
-  --accent: #261012;
+  --ink: #000000;
+  --foreground: #000000;
+  --muted: #000000;
+  --accent: #000000;
   --accent-strong: #000000;
-  --accent-soft: #f4f4f4;
-  --accent-text: #261012;
+  --accent-soft: #ffffff;
+  --accent-text: #000000;
   --on-accent: #ffffff;
-  --sale: #a3201d;
+  --sale: #000000;
   --scrim: rgba(0, 0, 0, 0.4);
-  --border: #d4d4d4;
-  --control-border: #7a7a7a;
-  --hover: #f4f4f4;
-  --shadow: rgba(0, 0, 0, 0.08);
-  --footer: #190a0c;
+  --border: #000000;
+  --control-border: #000000;
+  --hover: #ffffff;
+  --shadow: transparent;
   --radius-control: 0px;
   --radius-panel: 0px;
   --radius-media: 0px;
@@ -183,8 +183,8 @@ body {
     color: var(--on-accent);
   }
   .btn-primary:not(:disabled):hover {
-    background: var(--accent-strong);
-    border-color: var(--accent-strong);
+    background: var(--on-accent);
+    color: var(--accent);
   }
   .btn-secondary {
     background: transparent;
@@ -201,7 +201,8 @@ body {
     color: var(--foreground);
   }
   .btn-soft:not(:disabled):hover {
-    border-color: var(--foreground);
+    background: var(--foreground);
+    color: var(--background);
   }
   .btn-ghost {
     background: transparent;
@@ -209,7 +210,8 @@ body {
     padding-inline: 0.75rem;
   }
   .btn-ghost:not(:disabled):hover {
-    background: var(--hover);
+    background: var(--foreground);
+    color: var(--background);
   }
   .btn-link {
     height: auto;
@@ -231,7 +233,8 @@ body {
     border-color: transparent;
   }
   .btn-on-photo:not(:disabled):hover {
-    background: var(--card);
+    background: var(--ink);
+    color: var(--paper);
   }
   .btn-sm {
     height: 2.75rem;
@@ -279,7 +282,7 @@ body {
       color 0.16s var(--motion-ease);
   }
   .chip:not(:disabled):hover {
-    border-color: var(--foreground);
+    box-shadow: inset 0 0 0 1px var(--foreground);
   }
   .chip[aria-pressed="true"],
   .chip[data-selected="true"] {
@@ -288,7 +291,7 @@ body {
     color: var(--on-accent);
   }
   .chip:disabled {
-    color: color-mix(in srgb, var(--muted) 60%, transparent);
+    color: var(--muted);
     cursor: not-allowed;
     background: linear-gradient(to top right, transparent calc(50% - 0.5px), var(--border) calc(50% - 0.5px), var(--border) calc(50% + 0.5px), transparent calc(50% + 0.5px));
   }
@@ -434,6 +437,7 @@ body {
   }
   .note-warn {
     color: var(--sale);
+    font-weight: 500;
   }
   .note-ok {
     color: var(--accent-text);
@@ -522,8 +526,9 @@ body {
   .gallery-dot {
     width: 0.375rem;
     height: 0.375rem;
+    border: 1px solid var(--foreground);
     border-radius: 999px;
-    background: var(--border);
+    background: transparent;
     transition: width 0.22s var(--motion-ease), background-color 0.22s var(--motion-ease);
   }
 }
@@ -741,7 +746,8 @@ textarea {
 
 .storefront-icon-button:hover,
 .storefront-icon-button:focus-visible {
-  background: color-mix(in srgb, var(--foreground) 9%, transparent);
+  background: var(--foreground);
+  color: var(--background);
 }
 
 :root[data-theme="dark"] .storefront-icon-button:hover,
@@ -1133,21 +1139,59 @@ textarea::placeholder {
   }
 }
 
-/* Dark footer band: re-declares the tokens so every control inside adapts. */
-.storefront-footer {
-  --background: var(--footer);
+/*
+ * White on black. Re-declares the tokens so everything inside adapts.
+ * .tone-black is always on; .tone-black-hover switches on under the pointer.
+ */
+.storefront-footer,
+.tone-black {
+  --background: #000000;
   --surface: transparent;
+  --card: #000000;
   --foreground: #ffffff;
-  --muted: rgba(255, 255, 255, 0.72);
+  --muted: #ffffff;
   --accent: #ffffff;
   --accent-text: #ffffff;
-  --on-accent: var(--ink);
-  --sale: #ffb4ab;
-  --border: rgba(255, 255, 255, 0.18);
-  --control-border: rgba(255, 255, 255, 0.5);
-  --hover: rgba(255, 255, 255, 0.1);
-  background: var(--footer);
+  --on-accent: #000000;
+  --sale: #ffffff;
+  --border: #ffffff;
+  --control-border: #ffffff;
+  --hover: #000000;
+  background: var(--background);
   color: var(--foreground);
+}
+@media (hover: hover) {
+  .tone-black-hover:not(:disabled):hover {
+    --background: #000000;
+    --surface: transparent;
+    --card: #000000;
+    --foreground: #ffffff;
+    --muted: #ffffff;
+    --accent: #ffffff;
+    --accent-text: #ffffff;
+    --on-accent: #000000;
+    --sale: #ffffff;
+    --border: #ffffff;
+    background: var(--background);
+    color: var(--foreground);
+    border-color: #000000;
+    outline-color: #000000;
+  }
+}
+/* Hints are slanted and disabled buttons dashed, since neither can be grey. */
+:root:not(:has(.admin-root)) :is(input, textarea)::placeholder {
+  font-style: italic;
+}
+.btn:is(:disabled, [aria-disabled="true"]) {
+  background: transparent;
+  border: 1px dashed var(--foreground);
+  color: var(--foreground);
+  opacity: 1;
+}
+
+/* Loading placeholders: outlined boxes rather than grey blocks. */
+.skeleton {
+  border: 1px solid var(--border);
 }
 .storefront-footer a:hover {
   text-decoration: underline;

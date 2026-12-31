@@ -117,7 +117,7 @@ export function Analytics() {
     <>
       <AnalyticsScripts preferences={preferences} />
       {!preferences && showConsentPrompt ? (
-        <div className="storefront-bottom-bar fixed inset-x-0 bottom-0 z-[90] border-t border-[var(--border)] bg-[#151922] shadow-[0_-18px_70px_rgba(0,0,0,0.42)]">
+        <div className="storefront-bottom-bar fixed inset-x-0 bottom-0 z-[90] border-t border-[var(--border)] bg-[var(--background)]">
           <div className="storefront-container flex flex-col gap-3 py-3 md:flex-row md:items-center md:justify-between md:py-4">
             <div className="max-w-3xl">
               <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">Privacy choices</p>
@@ -150,7 +150,7 @@ export function Analytics() {
                 <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">Privacy preferences</p>
                 <h2 className="display-md mt-2">Control optional tracking</h2>
               </div>
-              <button type="button" onClick={() => setCustomizing(false)} className="storefront-action grid size-10 place-items-center border border-[var(--border)] hover:bg-[var(--hover)]" aria-label="Close privacy preferences">
+              <button type="button" onClick={() => setCustomizing(false)} className="storefront-action grid size-10 place-items-center border border-[var(--border)] tone-black-hover" aria-label="Close privacy preferences">
                 <X className="size-4" />
               </button>
             </div>

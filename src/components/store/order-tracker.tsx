@@ -126,10 +126,10 @@ export function OrderTracker({
                       setOrder(candidate);
                       setError(null);
                     }}
-                    className={`flex w-full items-center gap-4 px-5 py-4 text-start transition motion-reduce:transition-none ${active ? "bg-[var(--card)]" : "hover:bg-[var(--hover)]"}`}
+                    className={`flex w-full items-center gap-4 px-5 py-4 text-start transition motion-reduce:transition-none ${active ? "tone-black" : "tone-black-hover"}`}
                     aria-pressed={active}
                   >
-                    <span className={`grid size-10 shrink-0 place-items-center rounded-full ${active ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--card)] text-[var(--muted)]"}`}>
+                    <span className={`grid size-10 shrink-0 place-items-center rounded-full ${active ? "bg-[var(--accent)] text-[var(--on-accent)]" : "border border-[var(--border)]"}`}>
                       <Package className="size-4" />
                     </span>
                     <span className="min-w-0 flex-1">

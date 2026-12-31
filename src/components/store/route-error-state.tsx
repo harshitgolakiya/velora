@@ -43,7 +43,7 @@ export function RouteErrorState({
   return (
     <section className="storefront-container flex min-h-[58dvh] items-center justify-center py-16 sm:py-24">
       <div className="card w-full max-w-2xl p-6 text-center sm:p-10">
-        <span className="mx-auto grid size-12 place-items-center rounded-full bg-[var(--card)] text-[var(--accent-text)]">
+        <span className="mx-auto grid size-12 place-items-center rounded-full tone-black">
           <AlertCircle className="size-5" aria-hidden />
         </span>
         <p className="mt-5 text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{content.eyebrow}</p>

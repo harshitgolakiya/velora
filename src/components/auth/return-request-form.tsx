@@ -231,7 +231,7 @@ export function ReturnRequestForm({
     return (
       <section className="border border-[var(--border)] bg-[var(--surface)]">
         <div className="flex items-start gap-3 border-b border-[var(--border)] px-5 py-5 sm:px-6">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--card)] text-[var(--accent-text)]">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full tone-black">
             <CheckCircle2 className="size-5" />
           </span>
           <div className="min-w-0 flex-1">
@@ -405,7 +405,7 @@ export function ReturnRequestForm({
           {["PENDING", "AWAITING_CUSTOMER", "APPROVED"].includes(requestRecord.status) ? (
             <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="max-w-xl text-xs leading-5 text-[var(--muted)]">{copy.cancelOnlineHint}</p>
-              <button type="button" onClick={() => void cancelRequest()} disabled={cancelling} className="storefront-action h-10 shrink-0 border border-red-500 px-4 text-xs font-medium uppercase tracking-[0.08em] text-[var(--sale)] transition hover:bg-red-500/10 disabled:opacity-50 motion-reduce:transition-none">
+              <button type="button" onClick={() => void cancelRequest()} disabled={cancelling} className="storefront-action h-10 shrink-0 border border-[var(--foreground)] px-4 text-xs font-medium uppercase tracking-[0.08em] text-[var(--sale)] transition tone-black-hover disabled:opacity-50 motion-reduce:transition-none">
                 {cancelling ? copy.cancelling : copy.cancelRequest}
               </button>
             </div>
@@ -500,7 +500,7 @@ export function ReturnRequestForm({
     <section className="border border-[var(--border)] bg-[var(--surface)]">
       <div className="border-b border-[var(--border)] px-5 py-5 sm:px-6">
         <div className="flex items-start gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--card)] text-[var(--accent-text)]">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full tone-black">
             <PackageCheck className="size-5" />
           </span>
           <div>
@@ -603,9 +603,9 @@ export function ReturnRequestForm({
                     <div className="mt-4 flex items-center justify-between gap-4 border-t border-[var(--border)] pt-4">
                       <span className="text-xs font-medium uppercase tracking-[0.08em]">{copy.quantityTo} {resolution === "refund" ? copy.refundLabel.toLowerCase() : resolution === "exchange" ? copy.exchangeLabel.toLowerCase() : copy.returnLabel.toLowerCase()}</span>
                       <div className="flex h-9 items-center border border-[var(--border)]">
-                        <button type="button" aria-label={`${copy.decrease} ${item.title} ${copy.quantity}`} onClick={() => setItemQuantities((current) => ({ ...current, [item.id]: Math.max(1, (current[item.id] ?? item.quantity) - 1) }))} className="storefront-action grid size-9 place-items-center text-lg hover:bg-[var(--hover)]">-</button>
+                        <button type="button" aria-label={`${copy.decrease} ${item.title} ${copy.quantity}`} onClick={() => setItemQuantities((current) => ({ ...current, [item.id]: Math.max(1, (current[item.id] ?? item.quantity) - 1) }))} className="storefront-action grid size-9 place-items-center text-lg tone-black-hover">-</button>
                         <span className="grid h-9 min-w-10 place-items-center border-x border-[var(--border)] text-sm font-medium">{itemQuantities[item.id] ?? item.quantity}</span>
-                        <button type="button" aria-label={`${copy.increase} ${item.title} ${copy.quantity}`} onClick={() => setItemQuantities((current) => ({ ...current, [item.id]: Math.min(item.quantity, (current[item.id] ?? item.quantity) + 1) }))} className="storefront-action grid size-9 place-items-center text-lg hover:bg-[var(--hover)]">+</button>
+                        <button type="button" aria-label={`${copy.increase} ${item.title} ${copy.quantity}`} onClick={() => setItemQuantities((current) => ({ ...current, [item.id]: Math.min(item.quantity, (current[item.id] ?? item.quantity) + 1) }))} className="storefront-action grid size-9 place-items-center text-lg tone-black-hover">+</button>
                       </div>
                     </div>
                   ) : null}
@@ -661,7 +661,7 @@ export function ReturnRequestForm({
         </label>
 
         {message ? (
-          <p role={isError ? "alert" : "status"} className={`border px-3 py-2 text-sm leading-5 ${isError ? "border-red-500/40 bg-red-500/10 text-[var(--sale)]" : "border-[var(--border)] text-[var(--muted)]"}`}>
+          <p role={isError ? "alert" : "status"} className={`border px-3 py-2 text-sm leading-5 ${isError ? "border-[var(--foreground)] text-[var(--sale)]" : "border-[var(--border)] text-[var(--muted)]"}`}>
             {message}
           </p>
         ) : null}

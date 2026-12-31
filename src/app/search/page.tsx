@@ -67,7 +67,7 @@ export default async function SearchPage({
                 resultType="category"
                 resultId={category}
                 position={index}
-                className="storefront-action inline-flex min-h-10 items-center border border-[var(--border)] px-3 text-sm hover:bg-[var(--hover)]"
+                className="storefront-action inline-flex min-h-10 items-center border border-[var(--border)] px-3 text-sm tone-black-hover"
               >
                 {category}
               </SearchResultLink>
@@ -80,7 +80,7 @@ export default async function SearchPage({
                 resultType="collection"
                 resultId={collection.slug}
                 position={index}
-                className="storefront-action inline-flex min-h-10 items-center border border-[var(--border)] px-3 text-sm hover:bg-[var(--hover)]"
+                className="storefront-action inline-flex min-h-10 items-center border border-[var(--border)] px-3 text-sm tone-black-hover"
               >
                 {collection.name}
               </SearchResultLink>
@@ -93,7 +93,7 @@ export default async function SearchPage({
                 resultType="page"
                 resultId={page.href}
                 position={index}
-                className="storefront-action inline-flex min-h-10 items-center border border-[var(--border)] px-3 text-sm hover:bg-[var(--hover)]"
+                className="storefront-action inline-flex min-h-10 items-center border border-[var(--border)] px-3 text-sm tone-black-hover"
               >
                 {page.title}
               </SearchResultLink>
@@ -124,7 +124,7 @@ export default async function SearchPage({
                 resultType="category"
                 resultId={category}
                 position={index}
-                className="storefront-action inline-flex min-h-10 items-center border border-[var(--border)] px-4 text-sm hover:bg-[var(--hover)]"
+                className="storefront-action inline-flex min-h-10 items-center border border-[var(--border)] px-4 text-sm tone-black-hover"
               >
                 {category}
               </SearchResultLink>
@@ -140,7 +140,7 @@ export default async function SearchPage({
                 resultType="page"
                 resultId={page.href}
                 position={index}
-                className="storefront-action inline-flex min-h-10 items-center border border-[var(--border)] px-4 text-sm hover:bg-[var(--hover)]"
+                className="storefront-action inline-flex min-h-10 items-center border border-[var(--border)] px-4 text-sm tone-black-hover"
               >
                 {page.title}
               </SearchResultLink>

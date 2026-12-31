@@ -70,7 +70,7 @@ function CartItemRow({ line }: { line: CartLine }) {
             <button
               onClick={() => removeFromCart(line.product.slug, line.size, line.color)}
               aria-label={copy.removeItem}
-              className="storefront-action grid size-9 shrink-0 place-items-center text-[var(--muted)] hover:bg-[var(--hover)] hover:text-[var(--foreground)] motion-reduce:transition-none"
+              className="storefront-action grid size-9 shrink-0 place-items-center text-[var(--muted)] tone-black-hover motion-reduce:transition-none"
             >
               <X className="size-4" />
             </button>
@@ -81,7 +81,7 @@ function CartItemRow({ line }: { line: CartLine }) {
               <div className="storefront-action flex h-9 items-center border border-[var(--border)]">
                 <button
                   type="button"
-                  className="storefront-action grid h-9 w-9 place-items-center text-[var(--muted)] hover:bg-[var(--hover)] hover:text-[var(--foreground)]"
+                  className="storefront-action grid h-9 w-9 place-items-center text-[var(--muted)] tone-black-hover"
                   onClick={() =>
                     updateQuantity(line.product.slug, line.quantity - 1, line.size, line.color)
                   }
@@ -93,7 +93,7 @@ function CartItemRow({ line }: { line: CartLine }) {
                 <button
                   type="button"
                   disabled={!availability.canIncrease}
-                  className="storefront-action grid h-9 w-9 place-items-center text-[var(--muted)] hover:bg-[var(--hover)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-30"
+                  className="storefront-action grid h-9 w-9 place-items-center text-[var(--muted)] tone-black-hover disabled:cursor-not-allowed disabled:opacity-30"
                   onClick={() =>
                     updateQuantity(line.product.slug, line.quantity + 1, line.size, line.color)
                   }
@@ -215,7 +215,7 @@ function PageRecommendations() {
       
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {products.slice(0, 4).map((prod) => (
-          <div key={prod.id} className="card storefront-action group flex flex-col hover:shadow-md">
+          <div key={prod.id} className="storefront-action group flex flex-col">
             <div className="storefront-product-media relative aspect-[3/4] w-full overflow-hidden">
               <Image
                 src={prod.image}
@@ -343,7 +343,7 @@ export default function CartPage() {
                   </span>
                   <span>{Math.round(progress)}%</span>
                 </div>
-                <div className="mt-3 h-2 overflow-hidden bg-[var(--card)]">
+                <div className="mt-3 h-2 overflow-hidden border border-[var(--border)]">
                   <div
                     className="h-full bg-[var(--accent)] transition-[width] duration-500 ease-out motion-reduce:transition-none"
                     style={{ width: `${progress}%` }}
@@ -387,7 +387,7 @@ export default function CartPage() {
               <div className="card h-fit p-5">
                 <h2 className="mb-3 text-base font-medium">{copy.promoCouponCode}</h2>
                 {coupon ? (
-                  <div role="status" className="storefront-action flex items-center justify-between border border-[var(--accent-soft)] bg-[var(--accent-soft)] px-4 py-2.5 text-sm text-[var(--accent-text)]">
+                  <div role="status" className="storefront-action flex items-center justify-between border border-[var(--border)] px-4 py-2.5 text-sm text-[var(--accent-text)]">
                     <span className="font-medium">{coupon.code} {copy.applied} (-{formatAed(coupon.discount)})</span>
                     <button onClick={removeCoupon} className="font-bold text-[var(--accent-text)] underline transition hover:text-[var(--foreground)] motion-reduce:transition-none">
                       {copy.remove}

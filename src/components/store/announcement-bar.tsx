@@ -26,7 +26,7 @@ export function AnnouncementBar({ globalContent }: { globalContent: GlobalConten
   if (!messages.length) return null;
 
   return (
-    <div className="relative z-40 h-9 bg-[var(--card)] text-sm text-[var(--foreground)]">
+    <div className="relative z-40 h-9 tone-black text-sm">
       <div className="storefront-container grid h-full grid-cols-1 md:grid-cols-[96px_1fr_96px] items-center">
         <span aria-hidden="true" className="hidden md:block" />
         <div className="relative h-full overflow-hidden">

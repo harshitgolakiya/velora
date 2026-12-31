@@ -165,11 +165,11 @@ export function ProductGallery({ product, selectedColor }: { product: Product; s
         {media.length > 1 ? (
           <>
             <div className="absolute bottom-4 end-4 z-10 hidden items-center bg-[var(--paper)] text-[var(--ink)] sm:flex">
-              <button type="button" onClick={previous} aria-label={copy.previousMedia} className="grid size-11 place-items-center hover:bg-[var(--card)]">
+              <button type="button" onClick={previous} aria-label={copy.previousMedia} className="grid size-11 place-items-center tone-black-hover">
                 <PrevIcon className="size-5 stroke-[1.5]" />
               </button>
               <span className="min-w-12 text-center text-sm tabular-nums" aria-live="polite">{active + 1} / {media.length}</span>
-              <button type="button" onClick={next} aria-label={copy.nextMedia} className="grid size-11 place-items-center hover:bg-[var(--card)]">
+              <button type="button" onClick={next} aria-label={copy.nextMedia} className="grid size-11 place-items-center tone-black-hover">
                 <NextIcon className="size-5 stroke-[1.5]" />
               </button>
             </div>

@@ -45,8 +45,8 @@ export function AccountAccess({
             [Heart, copy.wishlist, copy.wishlistSyncSoon],
             [MapPin, copy.addresses, copy.addressesAppearSoon],
           ].map(([Icon, title, body]) => (
-            <section key={title as string} className="card p-5 transition hover:-translate-y-0.5 hover:border-[var(--foreground)]/35 motion-reduce:transition-none">
-              <span className="grid size-10 place-items-center rounded-full bg-[var(--card)] text-[var(--accent-text)]">
+            <section key={title as string} className="card p-5 transition hover:-translate-y-0.5 hover:border-[var(--foreground)] motion-reduce:transition-none">
+              <span className="grid size-10 place-items-center rounded-full tone-black">
                 <Icon className="size-5" />
               </span>
               <h2 className="mt-4 text-lg font-medium">{title as string}</h2>
@@ -56,7 +56,7 @@ export function AccountAccess({
         </div>
         <button
           onClick={() => signOut({ callbackUrl: localizedPath("/", locale) })}
-          className="storefront-action mt-7 inline-flex h-11 items-center gap-2 border border-[var(--border)] px-5 text-sm font-medium hover:border-[var(--foreground)]/40 hover:bg-[var(--hover)] motion-reduce:transition-none"
+          className="storefront-action mt-7 inline-flex h-11 items-center gap-2 border border-[var(--border)] px-5 text-sm font-medium tone-black-hover motion-reduce:transition-none"
         >
           <LogOut className="size-4" />
           {copy.signOut}
@@ -174,7 +174,7 @@ export function AccountAccess({
               setError(null);
               setMessage(null);
             }}
-            className={`storefront-action h-10 text-sm font-medium transition motion-reduce:transition-none ${mode === value ? "bg-[var(--accent)] text-[var(--on-accent)]" : "hover:bg-[var(--hover)]"}`}
+            className={`storefront-action h-10 text-sm font-medium transition motion-reduce:transition-none ${mode === value ? "bg-[var(--accent)] text-[var(--on-accent)]" : "tone-black-hover"}`}
           >
             {value === "signin" ? copy.signIn : copy.createAccount}
           </button>

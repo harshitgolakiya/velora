@@ -652,8 +652,8 @@ export function CheckoutForm({
                     onClick={() => applySavedAddress(address)}
                     className={`border p-4 text-start transition motion-reduce:transition-none ${
                       selected
-                        ? "border-[var(--foreground)] bg-[var(--hover)]"
-                        : "border-[var(--border)] hover:border-[var(--foreground)]/40"
+                        ? "border-[var(--foreground)] ring-1 ring-inset ring-[var(--foreground)]"
+                        : "border-[var(--border)] hover:underline"
                     }`}
                   >
                     <span className="block text-sm font-medium">{address.name}</span>
@@ -790,8 +790,8 @@ export function CheckoutForm({
                   key={option.id}
                   className={`flex cursor-pointer items-center gap-3 border p-4 transition-colors motion-reduce:transition-none ${
                     selected
-                      ? "border-[var(--foreground)] bg-[var(--hover)]"
-                      : "border-[var(--border)] hover:border-[var(--foreground)]/40"
+                      ? "border-[var(--foreground)] ring-1 ring-inset ring-[var(--foreground)]"
+                      : "border-[var(--border)] hover:underline"
                   }`}
                 >
                   <input
@@ -830,8 +830,8 @@ export function CheckoutForm({
                 key={method.id}
                 className={`flex cursor-pointer items-center gap-3 border p-4 transition-colors motion-reduce:transition-none ${
                   paymentMethod === method.id
-                    ? "border-[var(--foreground)] bg-[var(--hover)]"
-                    : "border-[var(--border)] hover:border-[var(--foreground)]/40"
+                    ? "border-[var(--foreground)] ring-1 ring-inset ring-[var(--foreground)]"
+                    : "border-[var(--border)] hover:underline"
                 }`}
               >
                 <input
@@ -886,8 +886,8 @@ export function CheckoutForm({
           <div
             className={`flex items-start gap-3 border p-4 text-sm ${
               reservationErrorLabel?.tone === "warning"
-                ? "border-[var(--sale)]/25 bg-amber-500/8 text-[var(--sale)]"
-                : "border-red-500/20 bg-red-500/8 text-[var(--sale)]"
+                ? "border-[var(--border)] text-[var(--sale)]"
+                : "border-[var(--foreground)] text-[var(--sale)]"
             }`}
             role="alert"
           >
@@ -905,7 +905,7 @@ export function CheckoutForm({
         ) : null}
         {cancelled ? (
           <div
-            className="flex items-start gap-3 border border-[var(--sale)]/25 bg-amber-500/8 p-4 text-sm text-[var(--sale)]"
+            className="flex items-start gap-3 border border-[var(--border)] p-4 text-sm text-[var(--sale)]"
             role="status"
           >
             <RefreshCcw className="mt-0.5 size-4 shrink-0" />
@@ -919,7 +919,7 @@ export function CheckoutForm({
         ) : null}
         {checkoutError ? (
           <div
-            className="flex items-start gap-3 border border-red-500/20 bg-red-500/8 p-4 text-sm text-[var(--sale)]"
+            className="flex items-start gap-3 border border-[var(--foreground)] p-4 text-sm text-[var(--sale)]"
             role="alert"
           >
             <AlertCircle className="mt-0.5 size-4 shrink-0" />

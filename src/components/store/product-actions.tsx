@@ -346,7 +346,7 @@ export function ProductActions({
       <div>
         <div className="grid grid-cols-[minmax(0,1fr)_3.5rem] gap-3 sm:flex sm:items-stretch">
           <div className="card col-span-2 flex h-13 w-fit shrink-0 items-center !border-[var(--control-border)]" role="group" aria-label={copy.quantity}>
-            <button type="button" onClick={() => setQty(Math.max(1, effectiveQty - 1))} aria-label={copy.decreaseQuantity} className="grid h-full w-11 place-items-center hover:bg-[var(--hover)]">
+            <button type="button" onClick={() => setQty(Math.max(1, effectiveQty - 1))} aria-label={copy.decreaseQuantity} className="grid h-full w-11 place-items-center tone-black-hover">
               <Minus className="size-4" />
             </button>
             <span className="w-8 text-center text-sm font-medium tabular-nums">{effectiveQty}</span>
@@ -355,7 +355,7 @@ export function ProductActions({
               onClick={() => setQty(effectiveQty + 1)}
               disabled={Number.isFinite(maxSelectableQty) && effectiveQty >= maxSelectableQty}
               aria-label={copy.increaseQuantity}
-              className="grid h-full w-11 place-items-center hover:bg-[var(--hover)] disabled:opacity-35"
+              className="grid h-full w-11 place-items-center tone-black-hover disabled:opacity-35"
             >
               <Plus className="size-4" />
             </button>

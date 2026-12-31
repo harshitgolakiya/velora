@@ -53,7 +53,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
   const parts = text.split(new RegExp(`(${escaped})`, "ig"));
   return parts.map((part, index) =>
     part.toLowerCase() === term.toLowerCase()
-      ? <mark key={`${part}-${index}`} className="bg-[var(--accent)]/35 text-inherit">{part}</mark>
+      ? <mark key={`${part}-${index}`} className="bg-transparent font-bold text-inherit underline">{part}</mark>
       : part,
   );
 }
@@ -231,7 +231,7 @@ export function StoreSearchDialog({
           </form>
 
           <div className="grid min-h-72 flex-1 overflow-y-auto sm:grid-cols-[240px_minmax(0,1fr)]">
-            <aside className="border-b border-[var(--border)] bg-[var(--card)]/45 p-4 sm:border-b-0 sm:border-r sm:pb-5">
+            <aside className="border-b border-[var(--border)] bg-[var(--card)] p-4 sm:border-b-0 sm:border-r sm:pb-5">
               {!query.trim() ? (
                 <div className="mb-7">
                   <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{copy.popularSearches}</p>
@@ -401,7 +401,7 @@ export function StoreSearchDialog({
                         });
                       }}
                     className={`storefront-action grid grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-3 border-b border-[var(--border)] px-2 py-2.5 outline-none sm:grid-cols-[64px_minmax(0,1fr)_auto] ${
-                        activeIndex === index ? "bg-[var(--hover)]" : ""
+                        activeIndex === index ? "tone-black" : ""
                       }`}
                     >
                       <div className="storefront-product-media relative aspect-square overflow-hidden">

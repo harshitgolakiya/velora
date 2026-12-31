@@ -308,7 +308,7 @@ export function ShopControls({
         >
           {drawerSections.map((section) => (
             <div key={section} className="border-b border-[var(--border)]">
-              <button type="button" onClick={() => setActiveGroup(activeGroup === section ? null : section)} aria-expanded={activeGroup === section} className="flex w-full items-center justify-between px-5 py-5 text-start text-base font-medium hover:bg-[var(--hover)]">
+              <button type="button" onClick={() => setActiveGroup(activeGroup === section ? null : section)} aria-expanded={activeGroup === section} className="flex w-full items-center justify-between px-5 py-5 text-start text-base font-medium tone-black-hover">
                 {groupLabels.find((group) => group.value === section)?.label ?? section}
                 {activeGroup === section ? <ChevronUp className="size-5" /> : <ChevronDown className="size-5" />}
               </button>

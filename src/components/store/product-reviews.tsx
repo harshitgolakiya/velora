@@ -86,7 +86,7 @@ export function ProductReviews({ product }: { product: Product }) {
               {distribution.map((item) => (
                 <div key={item.value} className="grid grid-cols-[24px_1fr_30px] items-center gap-3 text-xs text-[var(--muted)]">
                   <span>{item.value}</span>
-                  <span className="h-1.5 bg-[var(--card)]"><span className="block h-full bg-[var(--accent)]" style={{ width: `${reviews.length ? (item.count / reviews.length) * 100 : 0}%` }} /></span>
+                  <span className="h-1.5 border border-[var(--border)]"><span className="block h-full bg-[var(--accent)]" style={{ width: `${reviews.length ? (item.count / reviews.length) * 100 : 0}%` }} /></span>
                   <span>{item.count}</span>
                 </div>
               ))}
@@ -119,7 +119,7 @@ export function ProductReviews({ product }: { product: Product }) {
                   onClick={() => setRating(value)}
                   aria-label={`${value} stars`}
                   aria-pressed={rating === value}
-                  className="storefront-action grid size-10 place-items-center text-[var(--accent-text)] outline-none hover:bg-[var(--hover)] focus-visible:ring-2 focus-visible:ring-[var(--foreground)] focus-visible:ring-offset-2 motion-reduce:transition-none"
+                  className="storefront-action grid size-10 place-items-center text-[var(--accent-text)] outline-none tone-black-hover focus-visible:ring-2 focus-visible:ring-[var(--foreground)] focus-visible:ring-offset-2 motion-reduce:transition-none"
                 >
                   <Star className={`size-5 ${value <= rating ? "fill-current" : "opacity-25"}`} />
                 </button>

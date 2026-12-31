@@ -235,10 +235,10 @@ export default async function CheckoutSuccessPage({
         {/* ── Hero ──────────────────────────────────────────────────────── */}
         <div className="text-center">
           <div className={`storefront-action mx-auto grid size-20 place-items-center border-2 ${
-            isConfirmed ? "border-emerald-500/40 bg-emerald-500/8" : "border-[var(--border)]"
+            isConfirmed ? "border-[var(--foreground)]" : "border-[var(--border)]"
           }`}>
             {isConfirmed ? (
-              <CheckCircle2 className="size-10 text-emerald-500" />
+              <CheckCircle2 className="size-10 text-[var(--foreground)]" />
             ) : (
               <Clock3 className="size-10 text-[var(--accent-text)]" />
             )}
@@ -273,7 +273,7 @@ export default async function CheckoutSuccessPage({
                 key={i}
                 className="card flex gap-4 p-5"
               >
-                <div className="storefront-action mt-0.5 grid size-9 shrink-0 place-items-center bg-[var(--card)] text-[var(--accent-text)]">
+                <div className="storefront-action mt-0.5 grid size-9 shrink-0 place-items-center tone-black">
                   {step.icon}
                 </div>
                 <div>
@@ -391,7 +391,7 @@ export default async function CheckoutSuccessPage({
             </div>
             <Link
               href="/contact"
-              className="storefront-action shrink-0 border border-[var(--border)] px-4 py-2 text-xs font-medium uppercase tracking-[0.08em] transition hover:bg-[var(--hover)] motion-reduce:transition-none"
+              className="storefront-action shrink-0 border border-[var(--border)] px-4 py-2 text-xs font-medium uppercase tracking-[0.08em] transition tone-black-hover motion-reduce:transition-none"
             >
               Contact us
             </Link>

@@ -51,7 +51,7 @@ export default async function AccountPage() {
               <p className="display-md">{copy.orderTracking}</p>
               <p className="mt-2 text-sm text-[var(--muted)]">{copy.orderTrackingBody}</p>
             </div>
-            <Link href={locale === "ar" ? "/ar/track-order" : "/track-order"} className="storefront-action inline-flex h-11 shrink-0 items-center justify-center border border-[var(--border)] bg-[var(--background)] px-5 text-sm font-medium text-[var(--foreground)] hover:border-[var(--foreground)] hover:bg-[var(--hover)] motion-reduce:transition-none">{copy.trackOrder}</Link>
+            <Link href={locale === "ar" ? "/ar/track-order" : "/track-order"} className="storefront-action inline-flex h-11 shrink-0 items-center justify-center border border-[var(--border)] bg-[var(--background)] px-5 text-sm font-medium text-[var(--foreground)] tone-black-hover motion-reduce:transition-none">{copy.trackOrder}</Link>
           </div>
         </>
       )}

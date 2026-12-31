@@ -1,5 +1,5 @@
 function Pulse({ className }: { className: string }) {
-  return <div aria-hidden className={`animate-pulse bg-[var(--card)] ${className}`} />;
+  return <div aria-hidden className={`skeleton animate-pulse ${className}`} />;
 }
 
 export function CheckoutRouteLoading() {

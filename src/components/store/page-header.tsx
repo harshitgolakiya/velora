@@ -20,7 +20,7 @@ export function PageHeader({
         <div className="storefront-container relative flex h-full items-end pb-8 text-[var(--paper)] sm:pb-10">
           <div className="max-w-2xl">
             <h1 className="display-xl text-[var(--paper)]">{title}</h1>
-            {description ? <p className="storefront-body-copy mt-3 max-w-xl text-[var(--paper)]/85">{description}</p> : null}
+            {description ? <p className="storefront-body-copy mt-3 max-w-xl text-[var(--paper)]">{description}</p> : null}
           </div>
         </div>
       </section>

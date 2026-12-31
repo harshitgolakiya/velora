@@ -198,7 +198,7 @@ export function CartDrawer() {
                 <span className="inline-flex items-center gap-2"><Truck className="size-3.5 text-[var(--accent-text)]" />{isFreeShippingUnlocked ? copy.freeUaeShippingUnlocked : `${formatAed(FREE_SHIPPING_THRESHOLD - subtotal)} ${copy.toFreeUaeShipping}`}</span>
                 <span>{Math.round(progress)}%</span>
               </div>
-              <div className="mt-2 h-1 overflow-hidden bg-[var(--card)]">
+              <div className="mt-2 h-1.5 overflow-hidden border border-[var(--border)]">
                 <div className="h-full bg-[var(--accent)] transition-[width] duration-500 ease-out motion-reduce:transition-none" style={{ width: `${progress}%` }} />
               </div>
             </div>

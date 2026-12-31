@@ -199,7 +199,7 @@ export default async function AccountOrderDetailPage({
           <section className="grid gap-3">
             <a
               href={`/api/account/orders/${order.orderNumber}/invoice`}
-              className="storefront-action inline-flex h-11 items-center justify-center gap-2 border border-[var(--border)] text-sm font-medium transition hover:border-[var(--foreground)] hover:bg-[var(--hover)] motion-reduce:transition-none"
+              className="storefront-action inline-flex h-11 items-center justify-center gap-2 border border-[var(--border)] text-sm font-medium transition tone-black-hover motion-reduce:transition-none"
             >
               <Download className="size-4" />
               Download invoice
@@ -210,7 +210,7 @@ export default async function AccountOrderDetailPage({
             </ReorderButton>
             <Link
               href={localizedPath(`/account/orders/${order.orderNumber}/return`, locale)}
-              className="storefront-action inline-flex h-11 items-center justify-center gap-2 border border-[var(--border)] px-4 text-sm font-medium transition hover:border-[var(--foreground)] hover:bg-[var(--hover)] motion-reduce:transition-none"
+              className="storefront-action inline-flex h-11 items-center justify-center gap-2 border border-[var(--border)] px-4 text-sm font-medium transition tone-black-hover motion-reduce:transition-none"
             >
               <RefreshCw className="size-4" />
               {returnRequested ? "View return request" : "Return or exchange"}
