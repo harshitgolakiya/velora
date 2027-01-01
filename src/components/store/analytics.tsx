@@ -1,5 +1,6 @@
 "use client";
 
+import * as Dialog from "@radix-ui/react-dialog";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
@@ -10,12 +11,56 @@ import {
   consentCookieValue,
   consentStorageKey,
   defaultConsentPreferences,
+  openPrivacyChoicesEvent,
   parseConsentPreferences,
   rejectedConsentPreferences,
+  withdrawsTracking,
   type ConsentPreferences,
 } from "@/lib/consent-preferences";
+import { localeFromPathname } from "@/lib/i18n-shell";
 
-type ConsentToggleKey = "necessary" | "analytics" | "marketing" | "preferences";
+const consentKeys = ["necessary", "analytics", "marketing", "preferences"] as const;
+
+const consentCopy = {
+  en: {
+    barTitle: "Privacy choices",
+    barShort: "Essential storage stays on. Choose whether to allow optional analytics and marketing.",
+    barLong: "We use essential storage for checkout and optional analytics or marketing pixels to improve the store. You can accept all, reject optional tracking, or choose each category.",
+    customize: "Customize",
+    reject: "Reject",
+    accept: "Accept",
+    dialogTitle: "Privacy preferences",
+    dialogHeading: "Control optional tracking",
+    close: "Close privacy preferences",
+    rejectOptional: "Reject optional",
+    save: "Save choices",
+    categories: {
+      necessary: ["Necessary", "Required for cart, checkout, account security, and preference storage."],
+      analytics: ["Analytics", "Helps us understand product discovery, checkout friction, and store performance."],
+      marketing: ["Marketing", "Allows Meta and TikTok pixels for campaign measurement and retargeting."],
+      preferences: ["Preferences", "Remembers non-essential store preferences between visits."],
+    },
+  },
+  ar: {
+    barTitle: "خيارات الخصوصية",
+    barShort: "يبقى التخزين الأساسي مفعّلاً. اختر ما إذا كنت تسمح بالتحليلات والتسويق الاختياريين.",
+    barLong: "نستخدم التخزين الأساسي لإتمام الشراء، وأدوات اختيارية للتحليلات والتسويق لتحسين المتجر. يمكنك قبول الكل، أو رفض التتبع الاختياري، أو اختيار كل فئة على حدة.",
+    customize: "تخصيص",
+    reject: "رفض",
+    accept: "قبول",
+    dialogTitle: "تفضيلات الخصوصية",
+    dialogHeading: "التحكم في التتبع الاختياري",
+    close: "إغلاق تفضيلات الخصوصية",
+    rejectOptional: "رفض الاختياري",
+    save: "حفظ الخيارات",
+    categories: {
+      necessary: ["ضروري", "مطلوب للسلة والدفع وأمان الحساب وحفظ خياراتك."],
+      analytics: ["التحليلات", "تساعدنا على فهم كيفية اكتشاف المنتجات وصعوبات الدفع وأداء المتجر."],
+      marketing: ["التسويق", "يسمح لأدوات Meta وTikTok بقياس الحملات وإعادة الاستهداف."],
+      preferences: ["التفضيلات", "يحفظ تفضيلات المتجر غير الأساسية بين الزيارات."],
+    },
+  },
+} as const;
 
 function readStoredConsentRaw() {
   if (typeof window === "undefined") return null;
@@ -98,7 +143,9 @@ function AnalyticsScripts({ preferences }: { preferences: ConsentPreferences | n
 
 export function Analytics() {
   // The prompt is for shoppers; /admin and /admin-login never show it.
-  const isAdmin = usePathname().startsWith("/admin");
+  const pathname = usePathname();
+  const isAdmin = pathname.startsWith("/admin");
+  const copy = consentCopy[localeFromPathname(pathname)];
   const consentRaw = useSyncExternalStore(subscribeToConsent, readStoredConsentRaw, () => null);
   const preferences = useMemo(() => parseConsentPreferences(consentRaw), [consentRaw]);
   const [customizing, setCustomizing] = useState(false);
@@ -110,86 +157,93 @@ export function Analytics() {
     return () => window.clearTimeout(timeout);
   }, [preferences]);
 
+  useEffect(() => {
+    const open = () => {
+      setDraft(preferences ?? defaultConsentPreferences());
+      setCustomizing(true);
+    };
+    window.addEventListener(openPrivacyChoicesEvent, open);
+    return () => window.removeEventListener(openPrivacyChoicesEvent, open);
+  }, [preferences]);
+
   const save = (next: ConsentPreferences) => {
+    const withdrawn = withdrawsTracking(preferences, next);
     persistConsent(next);
     setDraft(next);
     setCustomizing(false);
+    // Tracking scripts cannot be unloaded, so only a fresh page really stops them.
+    if (withdrawn) window.location.reload();
   };
 
   return (
     <>
       <AnalyticsScripts preferences={preferences} />
       {!preferences && showConsentPrompt && !isAdmin ? (
-        <div role="region" aria-label="Privacy choices" data-visible="true" className="storefront-bottom-bar fixed inset-x-0 bottom-0 z-[90] border-t border-[var(--border)] bg-[var(--background)]">
+        <div role="region" aria-label={copy.barTitle} data-visible="true" className="storefront-bottom-bar fixed inset-x-0 bottom-0 z-[90] border-t border-[var(--border)] bg-[var(--background)]">
           <div className="storefront-container flex flex-col gap-3 py-3 md:flex-row md:items-center md:justify-between md:py-4">
             <div className="max-w-3xl">
-              <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">Privacy choices</p>
+              <p className="eyebrow">{copy.barTitle}</p>
               <p className="mt-1.5 text-sm leading-6 text-[var(--muted)] md:hidden">
-                Essential storage stays on. Choose whether to allow optional analytics and marketing.
+                {copy.barShort}
               </p>
               <p className="mt-2 hidden text-sm leading-6 text-[var(--muted)] md:block">
-                We use essential storage for checkout and optional analytics or marketing pixels to improve the store. You can accept all, reject optional tracking, or choose each category.
+                {copy.barLong}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap md:shrink-0 md:flex-nowrap">
               <button type="button" onClick={() => { setDraft(preferences ?? defaultConsentPreferences()); setCustomizing(true); }} className="btn btn-secondary">
-                <SlidersHorizontal className="size-4" /> Customize
+                <SlidersHorizontal className="size-4" /> {copy.customize}
               </button>
               <button type="button" onClick={() => save(rejectedConsentPreferences())} className="btn btn-secondary">
-                <X className="size-4" /> Reject
+                <X className="size-4" /> {copy.reject}
               </button>
               <button type="button" onClick={() => save(acceptedConsentPreferences())} className="btn btn-primary col-span-2 sm:col-span-1">
-                <Check className="size-4" /> Accept
+                <Check className="size-4" /> {copy.accept}
               </button>
             </div>
           </div>
         </div>
       ) : null}
-      {customizing ? (
-        <div className="storefront-overlay fixed inset-0 z-[100] bg-[var(--scrim)] px-4 py-6" role="dialog" aria-modal="true" aria-label="Privacy preferences" data-state="open">
-          <div className="mx-auto max-w-xl card p-5 [animation:drawer-full-in_0.3s_var(--motion-ease-emphasized)_both]">
+      <Dialog.Root open={customizing && !isAdmin} onOpenChange={setCustomizing}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="storefront-overlay fixed inset-0 z-[110] bg-[var(--scrim)]" />
+          <Dialog.Content aria-describedby={undefined} className="storefront-modal card fixed left-1/2 top-1/2 z-[111] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto p-5 outline-none">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">Privacy preferences</p>
-                <h2 className="display-md mt-2">Control optional tracking</h2>
+                <Dialog.Title className="eyebrow">{copy.dialogTitle}</Dialog.Title>
+                <p className="display-md mt-2">{copy.dialogHeading}</p>
               </div>
-              <button type="button" onClick={() => setCustomizing(false)} className="storefront-action grid size-10 place-items-center border border-[var(--border)] tone-black-hover" aria-label="Close privacy preferences">
+              <Dialog.Close className="storefront-action grid size-10 shrink-0 place-items-center border border-[var(--border)] tone-black-hover" aria-label={copy.close}>
                 <X className="size-4" />
-              </button>
+              </Dialog.Close>
             </div>
             <div className="mt-5 divide-y divide-[var(--border)] storefront-railed">
-              {([
-                ["necessary", "Necessary", "Required for cart, checkout, account security, and preference storage.", true],
-                ["analytics", "Analytics", "Helps us understand product discovery, checkout friction, and store performance.", false],
-                ["marketing", "Marketing", "Allows Meta and TikTok pixels for campaign measurement and retargeting.", false],
-                ["preferences", "Preferences", "Remembers non-essential store preferences between visits.", false],
-              ] satisfies Array<[ConsentToggleKey, string, string, boolean]>).map(([key, label, copy, locked]) => (
-                <label key={String(key)} className="flex cursor-pointer items-center justify-between gap-4 py-4">
-                  <span>
-                    <span className="block text-sm font-medium">{label}</span>
-                    <span className="mt-1 block text-xs leading-5 text-[var(--muted)]">{copy}</span>
-                  </span>
-                  <input
-                    type="checkbox"
-                    checked={key === "necessary" ? true : Boolean(draft[key])}
-                    disabled={Boolean(locked)}
-                    onChange={(event) => setDraft((current) => ({
-                      ...current,
-                      [key]: event.target.checked,
-                      updatedAt: new Date().toISOString(),
-                    }))}
-                    className="size-5 accent-[var(--accent)]"
-                  />
-                </label>
-              ))}
+              {consentKeys.map((key) => {
+                const [label, description] = copy.categories[key];
+                return (
+                  <label key={key} className="flex cursor-pointer items-center justify-between gap-4 py-4">
+                    <span>
+                      <span className="block text-sm font-medium">{label}</span>
+                      <span className="mt-1 block text-xs leading-5 text-[var(--muted)]">{description}</span>
+                    </span>
+                    <input
+                      type="checkbox"
+                      checked={key === "necessary" ? true : draft[key]}
+                      disabled={key === "necessary"}
+                      onChange={(event) => setDraft((current) => ({ ...current, [key]: event.target.checked }))}
+                      className="size-5 shrink-0 accent-[var(--accent)]"
+                    />
+                  </label>
+                );
+              })}
             </div>
             <div className="mt-5 flex flex-wrap justify-end gap-2">
-              <button type="button" onClick={() => save(rejectedConsentPreferences())} className="btn btn-secondary">Reject optional</button>
-              <button type="button" onClick={() => save({ ...draft, necessary: true, updatedAt: new Date().toISOString() })} className="btn btn-primary">Save choices</button>
+              <button type="button" onClick={() => save(rejectedConsentPreferences())} className="btn btn-secondary">{copy.rejectOptional}</button>
+              <button type="button" onClick={() => save({ ...draft, necessary: true, updatedAt: new Date().toISOString() })} className="btn btn-primary">{copy.save}</button>
             </div>
-          </div>
-        </div>
-      ) : null}
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </>
   );
 }

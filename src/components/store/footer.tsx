@@ -7,6 +7,7 @@ import { ArrowRight, Plus } from "lucide-react";
 import { useState } from "react";
 import { LanguageSwitcher } from "@/components/store/language-switcher";
 import { enabledSorted, localText, type GlobalContent } from "@/lib/global-content";
+import { openPrivacyChoicesEvent } from "@/lib/consent-preferences";
 import { localeFromPathname, localizedPath, shellCopy } from "@/lib/i18n-shell";
 
 export function Footer({ globalContent }: { globalContent: GlobalContent }) {
@@ -126,6 +127,7 @@ export function Footer({ globalContent }: { globalContent: GlobalContent }) {
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href={localize("/privacy")} className="hover:text-[var(--foreground)]">{copy.privacy}</Link>
+            <button type="button" aria-haspopup="dialog" onClick={() => window.dispatchEvent(new Event(openPrivacyChoicesEvent))} className="hover:underline">{copy.privacyChoices}</button>
             <Link href={localize("/terms")} className="hover:text-[var(--foreground)]">{copy.terms}</Link>
             <span>{localText(globalContent.footer.copyright, locale)}</span>
           </div>

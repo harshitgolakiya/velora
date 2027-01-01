@@ -8,6 +8,13 @@ export type ConsentPreferences = {
 
 export const consentStorageKey = "velora-consent-v1";
 export const consentCookieName = "velora_consent";
+/** Window event that reopens the privacy preferences dialog. */
+export const openPrivacyChoicesEvent = "velora:open-privacy-choices";
+
+/** True when a tracking category that was on is being switched off. */
+export function withdrawsTracking(previous: ConsentPreferences | null, next: ConsentPreferences) {
+  return Boolean((previous?.analytics && !next.analytics) || (previous?.marketing && !next.marketing));
+}
 
 export function defaultConsentPreferences(): ConsentPreferences {
   return {

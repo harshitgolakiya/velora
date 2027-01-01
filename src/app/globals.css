@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Storefront: pure black on pure white, nothing else. No greys, no status colours.
+ * Storefront: pure black on pure white. No greys, no status colours, except the charcoal footer.
  * Emphasis comes from inversion (.tone-black), line weight and type. Layout follows Seamline.
  * Only photos, videos and product colour swatches carry colour.
  */
@@ -1192,6 +1192,15 @@ textarea::placeholder {
 /* Loading placeholders: outlined boxes rather than grey blocks. */
 .skeleton {
   border: 1px solid var(--border);
+}
+/* Owner's exception to pure black: a softer charcoal footer with quiet lines. */
+.storefront-footer {
+  --background: #222222;
+  --card: #222222;
+  --on-accent: #222222;
+  --muted: #cfcfcf;
+  --border: #484848;
+  --control-border: #8c8c8c;
 }
 .storefront-footer a:hover {
   text-decoration: underline;
