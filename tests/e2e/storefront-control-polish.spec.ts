@@ -4,7 +4,7 @@ async function stabilize(page: Page) {
   await page.addInitScript(() => {
     localStorage.setItem("velora-theme", "light");
     localStorage.setItem(
-      "velora-consent",
+      "velora-consent-v1",
       JSON.stringify({
         necessary: true,
         analytics: false,

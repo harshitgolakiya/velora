@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { Check, SlidersHorizontal, X } from "lucide-react";
@@ -96,6 +97,8 @@ function AnalyticsScripts({ preferences }: { preferences: ConsentPreferences | n
 }
 
 export function Analytics() {
+  // The prompt is for shoppers; /admin and /admin-login never show it.
+  const isAdmin = usePathname().startsWith("/admin");
   const consentRaw = useSyncExternalStore(subscribeToConsent, readStoredConsentRaw, () => null);
   const preferences = useMemo(() => parseConsentPreferences(consentRaw), [consentRaw]);
   const [customizing, setCustomizing] = useState(false);
@@ -116,8 +119,8 @@ export function Analytics() {
   return (
     <>
       <AnalyticsScripts preferences={preferences} />
-      {!preferences && showConsentPrompt ? (
-        <div className="storefront-bottom-bar fixed inset-x-0 bottom-0 z-[90] border-t border-[var(--border)] bg-[var(--background)]">
+      {!preferences && showConsentPrompt && !isAdmin ? (
+        <div role="region" aria-label="Privacy choices" data-visible="true" className="storefront-bottom-bar fixed inset-x-0 bottom-0 z-[90] border-t border-[var(--border)] bg-[var(--background)]">
           <div className="storefront-container flex flex-col gap-3 py-3 md:flex-row md:items-center md:justify-between md:py-4">
             <div className="max-w-3xl">
               <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">Privacy choices</p>
@@ -128,14 +131,14 @@ export function Analytics() {
                 We use essential storage for checkout and optional analytics or marketing pixels to improve the store. You can accept all, reject optional tracking, or choose each category.
               </p>
             </div>
-            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap md:shrink-0 md:flex-nowrap">
               <button type="button" onClick={() => { setDraft(preferences ?? defaultConsentPreferences()); setCustomizing(true); }} className="btn btn-secondary">
                 <SlidersHorizontal className="size-4" /> Customize
               </button>
               <button type="button" onClick={() => save(rejectedConsentPreferences())} className="btn btn-secondary">
                 <X className="size-4" /> Reject
               </button>
-              <button type="button" onClick={() => save(acceptedConsentPreferences())} className="btn btn-primary col-span-2 col-span-1">
+              <button type="button" onClick={() => save(acceptedConsentPreferences())} className="btn btn-primary col-span-2 sm:col-span-1">
                 <Check className="size-4" /> Accept
               </button>
             </div>
