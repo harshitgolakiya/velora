@@ -11,6 +11,7 @@ import { trackSearchClick } from "@/lib/search-click-client";
 import { useStore } from "@/lib/store";
 import { cn, formatAed } from "@/lib/utils";
 import { localeFromPathname, localizedPath } from "@/lib/i18n-shell";
+import { useUiText } from "@/lib/use-ui-text";
 
 const swatchColors: Record<string, string> = {
   Black: "#2C2824",
@@ -47,6 +48,7 @@ export function ProductCard({
   const wishlist = useStore((state) => state.wishlist);
   const pathname = usePathname();
   const locale = localeFromPathname(pathname);
+  const { t, tm } = useUiText();
   const productHref = localizedPath(`/product/${product.slug}`, locale);
   const toggleWishlist = useStore((state) => state.toggleWishlist);
   const liked = wishlist.includes(product.slug);
@@ -83,7 +85,7 @@ export function ProductCard({
             <Image
               key={`primary-${selectedColor}-${image}`}
               src={image}
-              alt={`${product.name} in ${selectedColor || "selected color"}`}
+              alt={t("{product} in {color}", { product: product.name, color: selectedColor ? tm(selectedColor) : t("selected color") })}
               fill
               priority={priority}
               fetchPriority={priority ? "high" : "low"}
@@ -126,7 +128,7 @@ export function ProductCard({
               <div className="absolute start-3 top-3 flex max-w-[calc(100%-4rem)] flex-wrap gap-1.5">
                 {badges.map((badge) => (
                   <span key={badge.label} className={cn("badge", badge.tone === "sale" && "badge-sale", badge.tone === "dark" && "badge-accent")}>
-                    {badge.label}
+                    {tm(badge.label)}
                   </span>
                 ))}
               </div>
@@ -135,7 +137,7 @@ export function ProductCard({
         </Link>
         <button
           type="button"
-          aria-label={liked ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
+          aria-label={t(liked ? "Remove {product} from wishlist" : "Add {product} to wishlist", { product: product.name })}
           aria-pressed={liked}
           onClick={() => toggleWishlist(product.slug)}
           className={cn(
@@ -166,21 +168,21 @@ export function ProductCard({
       </div>
 
       {product.colors.length > 1 ? (
-        <div className="mt-1.5 flex flex-wrap items-center gap-0.5" role="group" aria-label={`Available colors for ${product.name}`}>
+        <div className="mt-1.5 flex flex-wrap items-center gap-0.5" role="group" aria-label={t("Available colors for {product}", { product: product.name })}>
           {product.colors.map((color) => (
             <button
               type="button"
               key={color}
-              aria-label={`Show ${product.name} in ${color}`}
+              aria-label={t("Show {product} in {color}", { product: product.name, color: tm(color) })}
               aria-pressed={selectedColor === color}
-              title={color}
+              title={tm(color)}
               onClick={() => setSelectedColor(color)}
               className="swatch swatch-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
               <span aria-hidden="true" style={{ backgroundColor: product.colorHex?.[color] ?? swatchColors[color] ?? "#B8B2A7" }} />
             </button>
           ))}
-          {product.stock > 0 && product.stock <= 5 ? <span className="ms-auto pe-2 text-xs text-[var(--muted)]">{product.stock} left</span> : null}
+          {product.stock > 0 && product.stock <= 5 ? <span className="ms-auto pe-2 text-xs text-[var(--muted)]">{t("{count} left", { count: product.stock })}</span> : null}
         </div>
       ) : null}
     </article>

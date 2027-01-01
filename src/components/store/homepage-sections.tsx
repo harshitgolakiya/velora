@@ -11,10 +11,16 @@ import type { Collection, Product } from "@/lib/catalog";
 import type { StorefrontHomepageMediaItem, StorefrontHomepageSection } from "@/lib/catalog-db";
 import { homeCopy, localizedPath } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { categoryLabel } from "@/lib/i18n-shell";
 
 type HomeCopy = (typeof homeCopy)["en"];
 
 const C = "/images/campaign/";
+
+/** Section text from admin, or the built-in text when admin still holds the English default. */
+function homeText(copy: HomeCopy, key: "shopByCategory" | "shopAll", value?: string | null) {
+  return !value || value === homeCopy.en[key] ? copy[key] : value;
+}
 
 function homeHref(copy: HomeCopy, href: string) {
   return localizedPath(href, copy === homeCopy.ar ? "ar" : "en");
@@ -221,7 +227,7 @@ function productDisplayCategories(products: Product[], fallbackCategories: strin
   return productCategories.length ? productCategories : fallbackCategories;
 }
 
-function CategoryMediaAsset({ item, priority }: { item: StorefrontHomepageMediaItem; priority: boolean }) {
+function CategoryMediaAsset({ item, label, priority }: { item: StorefrontHomepageMediaItem; label: string; priority: boolean }) {
   if (item.mediaType === "CLOUDFLARE_STREAM" && item.cloudflareStreamId) {
     const streamId = item.cloudflareStreamId;
     const poster = item.posterUrl ? `&poster=${encodeURIComponent(item.posterUrl)}` : "";
@@ -237,7 +243,7 @@ function CategoryMediaAsset({ item, priority }: { item: StorefrontHomepageMediaI
     return (
       <>
         <Image src={item.posterUrl || categoryImages[item.title] || `${C}campaign-sage-portrait.webp`} alt="" fill sizes="(min-width: 640px) 25vw, 48vw" quality={72} className="object-cover" />
-        <iframe src={iframeUrl} title={item.title} className="absolute inset-0 h-full w-full pointer-events-none scale-[1.01] border-0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture" allowFullScreen tabIndex={-1} />
+        <iframe src={iframeUrl} title={label} className="absolute inset-0 h-full w-full pointer-events-none scale-[1.01] border-0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture" allowFullScreen tabIndex={-1} />
       </>
     );
   }
@@ -249,7 +255,7 @@ function CategoryMediaAsset({ item, priority }: { item: StorefrontHomepageMediaI
   return (
     <Image
       src={item.imageUrl || item.posterUrl || `${C}campaign-sage-portrait.webp`}
-      alt={item.title}
+      alt={label}
       fill
       priority={priority}
       loading={priority ? "eager" : "lazy"}
@@ -270,19 +276,19 @@ export function HomepageCategoryDiscovery({ section, categories, copy }: { secti
     <section data-testid="home-category-media" className="section bg-[var(--background)]">
       <div className="storefront-container">
         <div className="section-head">
-          <h2 className="display-lg">{section?.title ?? copy.shopByCategory}</h2>
+          <h2 className="display-lg">{homeText(copy, "shopByCategory", section?.title)}</h2>
           <Link href={homeHref(copy, section?.ctaHref ?? "/shop")} className="btn btn-link btn-sm">
-            {section?.ctaLabel ?? copy.shopAll}
+            {homeText(copy, "shopAll", section?.ctaLabel)}
           </Link>
         </div>
         <div className="homepage-media-grid -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-1 overflow-x-auto px-5 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0">
           {items.map((item, index) => (
             <Link key={item.id} href={homeHref(copy, item.href)} data-home-category-tile className="group block w-[47vw] shrink-0 snap-start sm:w-auto">
               <span className="storefront-product-media relative block aspect-[4/5]">
-                <CategoryMediaAsset item={item} priority={index < 2} />
+                <CategoryMediaAsset item={item} label={categoryLabel(copy === homeCopy.ar ? "ar" : "en", item.title)} priority={index < 2} />
               </span>
               <span className="mt-3 flex items-center justify-between gap-2 font-medium sm:text-lg">
-                <h3 className="underline-offset-4 group-hover:underline">{item.title}</h3>
+                <h3 className="underline-offset-4 group-hover:underline">{categoryLabel(copy === homeCopy.ar ? "ar" : "en", item.title)}</h3>
                 <ArrowRight className="size-5 shrink-0 stroke-[1.5] rtl:rotate-180" />
               </span>
             </Link>
@@ -410,7 +416,7 @@ export function HomepageCollectionStory({ collections, section, copy, products }
                           <Link href={homeHref(copy, `/product/${product.slug}`)} className="group/item flex min-h-12 items-center justify-between gap-4 py-3 text-[15px]">
                             <span className="min-w-0 truncate font-medium">{product.name}</span>
                             <span className="flex shrink-0 items-center gap-3 text-[var(--muted)]">
-                              {product.category}
+                              {categoryLabel(copy === homeCopy.ar ? "ar" : "en", product.category)}
                               <ArrowRight className="size-4 transition group-hover/item:translate-x-1 rtl:rotate-180" />
                             </span>
                           </Link>

@@ -5,6 +5,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Product } from "@/lib/catalog";
 import { ProductCard } from "./product-card";
+import { useUiText } from "@/lib/use-ui-text";
 
 type RecommendationEventType = "IMPRESSION" | "CLICK";
 
@@ -48,6 +49,7 @@ export function RecommendationRail({
   strategy?: string;
 }) {
   const tracked = useRef(false);
+  const { t } = useUiText();
   const [viewportRef, carousel] = useEmblaCarousel({ align: "start", containScroll: "trimSnaps" });
   const [canPrevious, setCanPrevious] = useState(false);
   const [canNext, setCanNext] = useState(false);
@@ -81,8 +83,8 @@ export function RecommendationRail({
   return (
     <div className="mt-4">
       <div className="mb-4 flex justify-end lg:-mt-14 lg:mb-6">
-        <button type="button" aria-label="Previous recommendations" disabled={!canPrevious} onClick={() => carousel?.scrollPrev()} className="btn btn-ghost btn-icon"><ChevronLeft className="size-4" /></button>
-        <button type="button" aria-label="Next recommendations" disabled={!canNext} onClick={() => carousel?.scrollNext()} className="btn btn-ghost btn-icon"><ChevronRight className="size-4" /></button>
+        <button type="button" aria-label={t("Previous recommendations")} disabled={!canPrevious} onClick={() => carousel?.scrollPrev()} className="btn btn-ghost btn-icon"><ChevronLeft className="size-4" /></button>
+        <button type="button" aria-label={t("Next recommendations")} disabled={!canNext} onClick={() => carousel?.scrollNext()} className="btn btn-ghost btn-icon"><ChevronRight className="size-4" /></button>
       </div>
       <div ref={viewportRef} className="overflow-hidden">
         <div className="flex gap-1">
@@ -91,7 +93,7 @@ export function RecommendationRail({
             key={product.id}
             className="relative min-w-0 shrink-0 basis-[62vw] sm:basis-[calc((100%_-_4px)/2)] lg:basis-[calc((100%_-_12px)/4)]"
             onClick={(event) => {
-              if ((event.target as HTMLElement).closest('a[href^="/product/"]')) {
+              if ((event.target as HTMLElement).closest('a[href^="/product/"], a[href^="/ar/product/"]')) {
                 recordRecommendationEvent(sourceProductId, product.id, "CLICK", strategy);
               }
             }}

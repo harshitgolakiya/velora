@@ -3,10 +3,12 @@ import { Breadcrumbs } from "@/components/store/breadcrumbs";
 import { ContentBlockRenderer } from "@/components/store/content-block-renderer";
 import { getPublishedPageContent } from "@/lib/content-cms";
 import { localizedAlternates } from "@/lib/seo";
+import { getPageText } from "@/lib/page-text";
 
 export const metadata: Metadata = { alternates: localizedAlternates("/story") };
 
 export default async function StoryPage() {
+  const { t, locale } = await getPageText();
   const page = await getPublishedPageContent("story");
   const storyImage = "/images/campaign/hero-courtyard.webp";
   const fallbackBlocks = [
@@ -34,8 +36,8 @@ export default async function StoryPage() {
     : fallbackBlocks;
   return (
     <section className="storefront-container-narrow py-8">
-      <Breadcrumbs items={[{ label: "The Story" }]} />
-      <ContentBlockRenderer blocks={blocks} />
+      <Breadcrumbs items={[{ label: t("The Story") }]} />
+      <ContentBlockRenderer locale={locale} blocks={blocks} />
     </section>
   );
 }

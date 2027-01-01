@@ -17,6 +17,7 @@ import {
   type GalleryPresentationMedia,
 } from "@/lib/product-gallery-presentation";
 import { cn } from "@/lib/utils";
+import { useUiText } from "@/lib/use-ui-text";
 
 const ProductGalleryViewer = dynamic(() => import("./product-gallery-viewer").then((mod) => mod.ProductGalleryViewer), {
   ssr: false,
@@ -31,6 +32,7 @@ function mediaFit(media: GalleryPresentationMedia | undefined) {
 export function ProductGallery({ product, selectedColor }: { product: Product; selectedColor?: string }) {
   const locale = localeFromPathname(usePathname());
   const copy = catalogCopy[locale];
+  const { t, tm } = useUiText();
   const rtl = locale === "ar";
   const media = useMemo<GalleryPresentationMedia[]>(() => resolveProductGalleryMedia(product, selectedColor), [product, selectedColor]);
   const [active, setActive] = useState(0);
@@ -144,7 +146,7 @@ export function ProductGallery({ product, selectedColor }: { product: Product; s
                   ) : (
                     <Image
                       src={item.url}
-                      alt={item.altText ?? `${product.name}${selectedColor ? ` in ${selectedColor}` : ""}`}
+                      alt={item.altText ?? (selectedColor ? t("{product} in {color}", { product: product.name, color: tm(selectedColor) }) : product.name)}
                       fill
                       sizes="(min-width: 1440px) 660px, (min-width: 1024px) 50vw, 100vw"
                       quality={80}
@@ -175,7 +177,7 @@ export function ProductGallery({ product, selectedColor }: { product: Product; s
             </div>
             <div className="mt-1 flex justify-center sm:hidden">
               {media.map((item, index) => (
-                <button type="button" key={`${item.url}-dot-${index}`} onClick={() => embla?.scrollTo(index)} aria-label={`View media ${index + 1}`} aria-current={index === active} className="group/dot grid h-10 w-7 place-items-center">
+                <button type="button" key={`${item.url}-dot-${index}`} onClick={() => embla?.scrollTo(index)} aria-label={t("View media {number}", { number: index + 1 })} aria-current={index === active} className="group/dot grid h-10 w-7 place-items-center">
                   <span className="gallery-dot group-aria-[current=true]/dot:bg-[var(--foreground)]" />
                 </button>
               ))}
@@ -184,20 +186,20 @@ export function ProductGallery({ product, selectedColor }: { product: Product; s
         ) : null}
 
         <div className="absolute end-3 top-3 z-10 flex gap-2">
-          <button type="button" onClick={shareProduct} aria-label={copied ? `Product link copied for ${product.name}` : `Share ${product.name}`} className="btn btn-on-photo btn-icon btn-sm">
+          <button type="button" onClick={shareProduct} aria-label={t(copied ? "Product link copied for {product}" : "Share {product}", { product: product.name })} className="btn btn-on-photo btn-icon btn-sm">
             {copied ? <Check className="size-4" /> : <Share2 className="size-4" />}
           </button>
           {activeMedia?.type === "IMAGE" ? (
-            <button type="button" onClick={() => setViewerOpen(true)} aria-label={`Open media gallery for ${product.name}`} className="btn btn-on-photo btn-icon btn-sm">
+            <button type="button" onClick={() => setViewerOpen(true)} aria-label={t("Open media gallery for {product}", { product: product.name })} className="btn btn-on-photo btn-icon btn-sm">
               <Expand className="size-4" />
             </button>
           ) : null}
         </div>
 
         {activeMedia?.type === "VIDEO" ? (
-          <button type="button" onClick={toggleVideo} className="btn btn-on-photo btn-sm absolute bottom-4 start-4 z-10" aria-label={playing ? "Pause video" : "Play video"}>
+          <button type="button" onClick={toggleVideo} className="btn btn-on-photo btn-sm absolute bottom-4 start-4 z-10" aria-label={playing ? t("Pause video") : t("Play video")}>
             {playing ? <Pause className="size-4 fill-current" /> : <Play className="size-4 fill-current" />}
-            Motion
+            {t("Motion")}
           </button>
         ) : null}
       </div>
@@ -216,7 +218,7 @@ export function ProductGallery({ product, selectedColor }: { product: Product; s
           viewerWidth={viewerWidth}
           zoomed={zoomed}
           setZoomed={setZoomed}
-          resolutionLabel={resolutionLabel}
+          resolutionLabel={resolutionLabel ? tm(resolutionLabel) : null}
           previous={previous}
           next={next}
         />

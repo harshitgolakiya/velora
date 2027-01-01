@@ -9,11 +9,11 @@ import { getReturnSettings } from "@/lib/store-settings";
 import { requestLocale } from "@/lib/cms";
 import { localizedPath } from "@/lib/i18n";
 import { ContextualSupport } from "@/components/store/contextual-support";
+import { localizedMetadata, pageTextFor } from "@/lib/page-text";
 
-export const metadata: Metadata = {
-  title: "Return or Exchange",
-  robots: { index: false, follow: false },
-};
+export function generateMetadata(): Promise<Metadata> {
+  return localizedMetadata({ title: "Return or Exchange" }, { robots: { index: false, follow: false } });
+}
 
 export default async function ReturnOrderPage({
   params,
@@ -21,6 +21,7 @@ export default async function ReturnOrderPage({
   params: Promise<{ orderNumber: string }>;
 }) {
   const locale = await requestLocale();
+  const { t, tm, dateLocale } = pageTextFor(locale);
   const session = await requireCustomerSession();
   if (!session) redirect(localizedPath("/account", locale));
   const userId = session.user.id;
@@ -55,14 +56,14 @@ export default async function ReturnOrderPage({
         className="inline-flex items-center gap-2 text-sm font-medium text-[var(--muted)] transition hover:text-[var(--foreground)]"
       >
         <ArrowLeft className="size-4" />
-        Back to order {order.orderNumber}
+        {t("Back to order {number}", { number: order.orderNumber })}
       </Link>
 
       <div className="mb-8 mt-7 border-b border-[var(--border)] pb-6">
-        <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">Order {order.orderNumber}</p>
-        <h1 className="mt-3 text-3xl font-medium sm:text-5xl">Return or exchange</h1>
+        <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">{t("Order {number}", { number: order.orderNumber })}</p>
+        <h1 className="mt-3 text-3xl font-medium sm:text-5xl">{t("Return or exchange")}</h1>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--muted)]">
-          Select the items and outcome you need. Replacement availability is checked against the same product and color.
+          {t("Select the items and outcome you need. Replacement availability is checked against the same product and color.")}
         </p>
       </div>
 
@@ -71,18 +72,18 @@ export default async function ReturnOrderPage({
           <div className="flex items-start gap-3">
             <ShieldCheck className="mt-0.5 size-5 shrink-0 text-[var(--accent-text)]" />
             <div>
-              <h2 className="font-medium">Before you start</h2>
+              <h2 className="font-medium">{t("Before you start")}</h2>
               <p className="mt-1 text-sm leading-6 text-[var(--muted)]">
                 {returnDeadline
                   ? returnDeadline >= new Date()
-                    ? `This order is within the standard return window through ${new Intl.DateTimeFormat("en-AE", { dateStyle: "long" }).format(returnDeadline)}.`
-                    : `The standard ${returnSettings.returnWindowDays}-day return window has ended. Defect claims may still be reviewed according to policy.`
-                  : returnSettings.requireDeliveredOrder ? "Return eligibility begins after delivery is completed." : "This order can be submitted for review before delivery."}
+                    ? t("This order is within the standard return window through {date}.", { date: new Intl.DateTimeFormat(dateLocale, { dateStyle: "long" }).format(returnDeadline) })
+                    : t("The standard {days}-day return window has ended. Defect claims may still be reviewed according to policy.", { days: returnSettings.returnWindowDays })
+                  : returnSettings.requireDeliveredOrder ? t("Return eligibility begins after delivery is completed.") : t("This order can be submitted for review before delivery.")}
               </p>
               <ul className="mt-3 grid gap-2 text-xs leading-5 text-[var(--muted)] sm:grid-cols-3">
-                <li>{returnSettings.policySummary}</li>
-                <li>Refunds are reviewed against the original payment and order status.</li>
-                <li>Exchange sizes are confirmed before pickup is arranged.</li>
+                <li>{tm(returnSettings.policySummary)}</li>
+                <li>{t("Refunds are reviewed against the original payment and order status.")}</li>
+                <li>{t("Exchange sizes are confirmed before pickup is arranged.")}</li>
               </ul>
             </div>
           </div>
@@ -170,7 +171,7 @@ export default async function ReturnOrderPage({
         }))}
       /> : (
         <div className="storefront-framed p-6 text-sm leading-6 text-[var(--muted)]">
-          A new return request cannot be started for this order yet. Review the policy guidance above or contact support for an exceptional issue.
+          {t("A new return request cannot be started for this order yet. Review the policy guidance above or contact support for an exceptional issue.")}
         </div>
       )}
       <div className="mt-6"><ContextualSupport context="return" orderNumber={order.orderNumber} /></div>

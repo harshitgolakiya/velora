@@ -11,11 +11,14 @@ import { getCartLineAvailability, getCartLineImage, type CartRecommendation } fr
 import { cn, formatAed } from "@/lib/utils";
 import { CartRecoveryBanner, ReservationTimer, useCartCopy } from "./cart-status";
 import { useLocalizedHref } from "@/lib/use-localized-href";
+import { useUiText } from "@/lib/use-ui-text";
 
 const FREE_SHIPPING_THRESHOLD = 300;
 
 function CartItemRow({ line }: { line: CartLine }) {
   const copy = useCartCopy();
+  const { tm, locale } = useUiText();
+  const money = (amount: number) => formatAed(amount, locale);
   const localize = useLocalizedHref();
   const [editing, setEditing] = useState(false);
   const updateQuantity = useStore((state) => state.updateQuantity);
@@ -41,7 +44,7 @@ function CartItemRow({ line }: { line: CartLine }) {
               <Link href={localize(`/product/${product.slug}`)} className="line-clamp-2 text-sm font-medium leading-5 hover:underline sm:text-[15px]">
                 {product.name}
               </Link>
-              <p className="mt-1 text-xs text-[var(--muted)]">{line.color} / {line.size}</p>
+              <p className="mt-1 text-xs text-[var(--muted)]">{tm(line.color)} / {line.size}</p>
             </div>
             <button onClick={() => removeFromCart(product.slug, line.size, line.color)} aria-label={copy.removeItem} className="btn btn-ghost btn-icon btn-sm -me-2 -mt-1 text-[var(--muted)]">
               <X className="size-4" />
@@ -65,7 +68,7 @@ function CartItemRow({ line }: { line: CartLine }) {
                 </button>
               ) : null}
             </div>
-            <p className="text-sm font-medium">{formatAed((product.salePrice ?? product.price) * line.quantity)}</p>
+            <p className="text-sm font-medium">{money((product.salePrice ?? product.price) * line.quantity)}</p>
           </div>
           {availability.allowsBackorder ? (
             <p className="mt-1 text-xs note-warn">{copy.availableOnBackorder}</p>
@@ -81,7 +84,7 @@ function CartItemRow({ line }: { line: CartLine }) {
             <span className="eyebrow eyebrow-muted">{copy.color}</span>
             <div className="mt-1 flex flex-wrap gap-0.5">
               {product.colors.map((c) => (
-                <button key={c} onClick={() => handleVariantChange(line.size, c)} aria-pressed={line.color === c} title={c} aria-label={c} className="swatch swatch-sm">
+                <button key={c} onClick={() => handleVariantChange(line.size, c)} aria-pressed={line.color === c} title={tm(c)} aria-label={tm(c)} className="swatch swatch-sm">
                   <span style={{ backgroundColor: product.colorHex?.[c] ?? "#B8B2A7" }} />
                 </button>
               ))}
@@ -109,6 +112,8 @@ function CartItemRow({ line }: { line: CartLine }) {
 
 function CartRecommendations({ onAdd }: { onAdd?: () => void }) {
   const copy = useCartCopy();
+  const { locale } = useUiText();
+  const money = (amount: number) => formatAed(amount, locale);
   const localize = useLocalizedHref();
   const [products, setProducts] = useState<CartRecommendation[]>([]);
   const [loading, setLoading] = useState(true);
@@ -144,7 +149,7 @@ function CartRecommendations({ onAdd }: { onAdd?: () => void }) {
               <Image src={prod.image || "/images/campaign/accessories-still.webp"} alt={prod.name} fill sizes="200px" priority={index === 0} className="object-cover transition duration-500 " />
             </div>
             <p className="mt-2 truncate text-xs font-medium">{prod.name}</p>
-            <p className="text-xs text-[var(--muted)]">{formatAed(prod.price)}</p>
+            <p className="text-xs text-[var(--muted)]">{money(prod.price)}</p>
           </Link>
         ))}
       </div>
@@ -154,6 +159,8 @@ function CartRecommendations({ onAdd }: { onAdd?: () => void }) {
 
 export function CartDrawer() {
   const copy = useCartCopy();
+  const { t, tm, locale } = useUiText();
+  const money = (amount: number) => formatAed(amount, locale);
   const localize = useLocalizedHref();
   const cart = useStore((state) => state.cart);
   const cartOpen = useStore((state) => state.cartOpen);
@@ -182,9 +189,9 @@ export function CartDrawer() {
           <div className="flex items-center justify-between border-b border-[var(--border)] px-6 py-5">
             <div>
               <Dialog.Title className="display-md">{copy.yourBag}</Dialog.Title>
-              {count > 0 ? <p className="mt-1 text-xs text-[var(--muted)]">{count} {count === 1 ? "piece" : "pieces"}</p> : null}
+              {count > 0 ? <p className="mt-1 text-xs text-[var(--muted)]">{count === 1 ? t("1 piece") : t("{count} pieces", { count })}</p> : null}
             </div>
-            <Dialog.Close aria-label="Close cart" className="btn btn-soft btn-icon btn-sm">
+            <Dialog.Close aria-label={t("Close cart")} className="btn btn-soft btn-icon btn-sm">
               <X className="size-4" />
             </Dialog.Close>
           </div>
@@ -195,7 +202,7 @@ export function CartDrawer() {
           {cart.length > 0 ? (
             <div className="border-b border-[var(--border)] px-6 py-4">
               <div className="flex justify-between text-xs text-[var(--muted)]">
-                <span className="inline-flex items-center gap-2"><Truck className="size-3.5 text-[var(--accent-text)]" />{isFreeShippingUnlocked ? copy.freeUaeShippingUnlocked : `${formatAed(FREE_SHIPPING_THRESHOLD - subtotal)} ${copy.toFreeUaeShipping}`}</span>
+                <span className="inline-flex items-center gap-2"><Truck className="size-3.5 text-[var(--accent-text)]" />{isFreeShippingUnlocked ? copy.freeUaeShippingUnlocked : `${money(FREE_SHIPPING_THRESHOLD - subtotal)} ${copy.toFreeUaeShipping}`}</span>
                 <span>{Math.round(progress)}%</span>
               </div>
               <div className="mt-2 h-1.5 overflow-hidden border border-[var(--border)]">
@@ -207,7 +214,7 @@ export function CartDrawer() {
           <div className="flex-1 overflow-y-auto px-6 py-5">
             {lastRemovedLine ? (
               <div role="status" className="card mb-4 flex items-center justify-between gap-3 px-4 py-3 text-xs">
-                <span className="min-w-0 truncate">{copy.removed} {lastRemovedLine.product.name} ({lastRemovedLine.color} / {lastRemovedLine.size})</span>
+                <span className="min-w-0 truncate">{copy.removed} {lastRemovedLine.product.name} ({tm(lastRemovedLine.color)} / {lastRemovedLine.size})</span>
                 <button onClick={undoRemove} className="inline-flex shrink-0 items-center gap-1 font-medium text-[var(--accent-text)] underline underline-offset-4">
                   <RotateCcw className="size-3" />
                   {copy.undo}
@@ -243,10 +250,10 @@ export function CartDrawer() {
           {cart.length > 0 ? (
             <div className="border-t border-[var(--border)] px-6 py-5">
               <dl className="space-y-1.5 text-sm text-[var(--muted)]">
-                <div className="flex justify-between"><dt>{copy.subtotal}</dt><dd className="text-[var(--foreground)]">{formatAed(subtotal)}</dd></div>
-                {discount > 0 ? <div className="flex justify-between note-ok"><dt>{copy.discount}</dt><dd>-{formatAed(discount)}</dd></div> : null}
-                <div className="flex justify-between"><dt>{copy.shipping}</dt><dd className="text-[var(--foreground)]">{shippingFee === 0 ? copy.free : formatAed(shippingFee)}</dd></div>
-                <div className="flex justify-between border-t border-[var(--border)] pt-3 text-base font-medium text-[var(--foreground)]"><dt>{copy.estimatedTotal}</dt><dd>{formatAed(total)}</dd></div>
+                <div className="flex justify-between"><dt>{copy.subtotal}</dt><dd className="text-[var(--foreground)]">{money(subtotal)}</dd></div>
+                {discount > 0 ? <div className="flex justify-between note-ok"><dt>{copy.discount}</dt><dd>-{money(discount)}</dd></div> : null}
+                <div className="flex justify-between"><dt>{copy.shipping}</dt><dd className="text-[var(--foreground)]">{shippingFee === 0 ? copy.free : money(shippingFee)}</dd></div>
+                <div className="flex justify-between border-t border-[var(--border)] pt-3 text-base font-medium text-[var(--foreground)]"><dt>{copy.estimatedTotal}</dt><dd>{money(total)}</dd></div>
               </dl>
               <div className="mt-4 grid gap-2">
                 {reservationExpired || reservationError ? (
@@ -264,7 +271,7 @@ export function CartDrawer() {
                   </Link>
                 </Dialog.Close>
               </div>
-              <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-[var(--muted)]"><ShieldCheck className="size-3.5 text-[var(--accent-text)]" />Secure checkout · Card, Apple Pay, split payments</p>
+              <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-[var(--muted)]"><ShieldCheck className="size-3.5 text-[var(--accent-text)]" />{t("Secure checkout · Card, Apple Pay, split payments")}</p>
             </div>
           ) : null}
         </Dialog.Content>

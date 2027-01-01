@@ -11,6 +11,8 @@ import { ProductCard } from "./product-card";
 import { ShopFilterDrawer } from "./shop-filter-drawer";
 import { catalogCopy, localeFromPathname } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { categoryLabel } from "@/lib/i18n-shell";
+import { useUiText } from "@/lib/use-ui-text";
 
 type FilterGroup = "sort" | "gender" | "size" | "type" | "style" | "color" | "collection" | "material";
 type FilterKey = Exclude<FilterGroup, "type"> | "category";
@@ -77,6 +79,7 @@ export function ShopControls({
   const pathname = usePathname();
   const locale = localeFromPathname(pathname);
   const copy = catalogCopy[locale];
+  const { t, tm } = useUiText();
   const localizedSortOptions = sortOptions.map((option, index) => ({
     ...option,
     label: [copy.sortRecommended, copy.sortNewest, copy.sortNameAsc, copy.sortNameDesc, copy.sortPriceLow, copy.sortPriceHigh][index],
@@ -202,31 +205,31 @@ export function ShopControls({
 
   const panel = (group: FilterGroup) => {
     if (group === "sort") return localizedSortOptions.map((option) => optionButton(sort === option.value, option.label, () => updateFilter("sort", option.value)));
-    if (group === "gender") return ["All", ...genders].map((item) => optionButton(gender === item, item === "All" ? copy.all : item, () => updateFilter("gender", item)));
+    if (group === "gender") return ["All", ...genders].map((item) => optionButton(gender === item, item === "All" ? copy.all : tm(item), () => updateFilter("gender", item)));
     if (group === "size") return ["All", ...sizes].map((item) => optionButton(size === item, item === "All" ? copy.allSizes : item, () => updateFilter("size", item)));
-    if (group === "type") return ["All", ...visibleCategories].map((item) => optionButton(category === item, item === "All" ? copy.allTypes : item, () => updateFilter("category", item)));
-    if (group === "style") return ["All", ...styles].map((item) => optionButton(style === item, item === "All" ? copy.allStyles : item, () => updateFilter("style", item)));
+    if (group === "type") return ["All", ...visibleCategories].map((item) => optionButton(category === item, item === "All" ? copy.allTypes : categoryLabel(locale, item), () => updateFilter("category", item)));
+    if (group === "style") return ["All", ...styles].map((item) => optionButton(style === item, item === "All" ? copy.allStyles : tm(item), () => updateFilter("style", item)));
     if (group === "collection") {
       return ["All", ...visibleCollections.map((item) => item.slug)].map((item) => {
         const label = item === "All" ? copy.allCollections : visibleCollections.find((entry) => entry.slug === item)?.name ?? item;
         return optionButton(selectedCollection === item, label, () => updateFilter("collection", item));
       });
     }
-    if (group === "color") return ["All", ...colors].map((item) => optionButton(color === item, item === "All" ? copy.allColors : item, () => updateFilter("color", item)));
-    return ["All", ...materials].map((item) => optionButton(material === item, item === "All" ? copy.allMaterials : item, () => updateFilter("material", item)));
+    if (group === "color") return ["All", ...colors].map((item) => optionButton(color === item, item === "All" ? copy.allColors : tm(item), () => updateFilter("color", item)));
+    return ["All", ...materials].map((item) => optionButton(material === item, item === "All" ? copy.allMaterials : tm(item), () => updateFilter("material", item)));
   };
 
   const activeCategoryDescription = category !== "All" ? categoryDetails.find((item) => item.name === category)?.description : undefined;
   const drawerSections = groupLabels.map((group) => group.value);
   const chips = [
-    category !== "All" ? { key: "category" as const, label: category } : null,
+    category !== "All" ? { key: "category" as const, label: categoryLabel(locale, category) } : null,
     size !== "All" ? { key: "size" as const, label: size } : null,
-    color !== "All" ? { key: "color" as const, label: color } : null,
+    color !== "All" ? { key: "color" as const, label: tm(color) } : null,
     !collection && selectedCollection !== "All" ? { key: "collection" as const, label: collections.find((item) => item.slug === selectedCollection)?.name ?? selectedCollection } : null,
     sort !== "popular" ? { key: "sort" as const, label: localizedSortOptions.find((item) => item.value === sort)?.label ?? sort } : null,
-    gender !== "All" ? { key: "gender" as const, label: gender } : null,
-    style !== "All" ? { key: "style" as const, label: style } : null,
-    material !== "All" ? { key: "material" as const, label: material } : null,
+    gender !== "All" ? { key: "gender" as const, label: tm(gender) } : null,
+    style !== "All" ? { key: "style" as const, label: tm(style) } : null,
+    material !== "All" ? { key: "material" as const, label: tm(material) } : null,
   ].filter(Boolean) as { key: FilterKey; label: string }[];
   const chipList = (prefix: string, extraClass?: string) =>
     chips.map((chip) => (
@@ -275,7 +278,7 @@ export function ShopControls({
         </div>
 
         {activeGroup ? (
-          <div className="storefront-expand-in hidden border-t border-[var(--border)] py-5 lg:block" data-filter-panel={activeGroup} aria-label={`${groupLabels.find((group) => group.value === activeGroup)?.label ?? activeGroup} filter options`}>
+          <div className="storefront-expand-in hidden border-t border-[var(--border)] py-5 lg:block" data-filter-panel={activeGroup} aria-label={t("{group} filter options", { group: groupLabels.find((group) => group.value === activeGroup)?.label ?? activeGroup })}>
             <div className="mb-4 flex items-center justify-between gap-4">
               <p className="eyebrow eyebrow-muted">{groupLabels.find((group) => group.value === activeGroup)?.label ?? activeGroup}</p>
               <button type="button" onClick={() => setActiveGroup(null)} className="btn btn-ghost btn-sm">

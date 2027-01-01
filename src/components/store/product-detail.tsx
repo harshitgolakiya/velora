@@ -9,6 +9,7 @@ import { formatAed } from "@/lib/utils";
 import { ProductActions } from "./product-actions";
 import { ProductGallery } from "./product-gallery";
 import { localeFromPathname, productCopy } from "@/lib/i18n";
+import { useUiText } from "@/lib/use-ui-text";
 
 export function ProductDetail({
   product,
@@ -21,6 +22,7 @@ export function ProductDetail({
   const pathname = usePathname();
   const locale = localeFromPathname(pathname);
   const labels = productCopy[locale];
+  const { t, tm } = useUiText();
   const searchParams = useSearchParams();
   const initialColor = searchParams.get("color");
   const initialSize = searchParams.get("size");
@@ -41,10 +43,10 @@ export function ProductDetail({
   const copy = splitProductCopy(product.description);
   const actionSelectedSize = requestedSize && !product.sizes.includes(requestedSize) ? requestedSize : selectedSize;
   const identityTags = [
-    product.bestSeller ? "Best seller" : null,
-    product.newArrival ? "New arrival" : null,
-    product.salePrice ? "Limited price" : null,
-    ...(product.tags ?? []).slice(0, 2),
+    product.bestSeller ? t("Best seller") : null,
+    product.newArrival ? t("New arrival") : null,
+    product.salePrice ? t("Limited price") : null,
+    ...(product.tags ?? []).slice(0, 2).map((tag) => tm(tag)),
   ].filter(Boolean) as string[];
 
   function updateSelection(color: string, size: string) {

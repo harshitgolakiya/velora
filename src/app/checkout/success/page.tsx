@@ -18,11 +18,11 @@ import { capturePayPalOrder, isPayPalConfigured } from "@/lib/paypal";
 import { prisma } from "@/lib/prisma";
 import { captureTabbyPayment, isTabbyConfigured, retrieveTabbyPayment } from "@/lib/tabby";
 import { formatAed } from "@/lib/utils";
+import { getPageText, localizedMetadata } from "@/lib/page-text";
 
-export const metadata: Metadata = {
-  title: "Order Confirmed",
-  robots: { index: false, follow: false },
-};
+export function generateMetadata(): Promise<Metadata> {
+  return localizedMetadata({ title: "Order Confirmed" }, { robots: { index: false, follow: false } });
+}
 
 async function resolveOrder(params: {
   session_id?: string;
@@ -138,6 +138,8 @@ export default async function CheckoutSuccessPage({
   }>;
 }) {
   const params = await searchParams;
+  const { t, tm, localize, locale } = await getPageText();
+  const money = (amount: number) => formatAed(amount, locale);
   let order = null;
   try {
     order = await resolveOrder(params);
@@ -153,24 +155,23 @@ export default async function CheckoutSuccessPage({
           <Clock3 className="size-7 text-[var(--accent-text)]" />
         </div>
         <h1 className="display-md mt-6">
-          Order not verified yet
+          {t("Order not verified yet")}
         </h1>
         <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-[var(--muted)]">
-          The confirmation link may be incomplete, or the payment provider may still
-          be processing. This usually resolves within a minute.
+          {t("The confirmation link may be incomplete, or the payment provider may still be processing. This usually resolves within a minute.")}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
-            href="/track-order"
+            href={localize("/track-order")}
             className="btn btn-secondary"
           >
-            Track an order
+            {t("Track an order")}
           </Link>
           <Link
-            href="/contact"
+            href={localize("/contact")}
             className="btn btn-primary"
           >
-            Contact support
+            {t("Contact support")}
           </Link>
         </div>
       </section>
@@ -186,45 +187,45 @@ export default async function CheckoutSuccessPage({
     ? [
         {
           icon: <Bell className="size-5" />,
-          title: "Confirmation email sent",
-          desc: `A summary of your order has been sent to ${order.email}.`,
+          title: t("Confirmation email sent"),
+          desc: t("A summary of your order has been sent to {email}.", { email: order.email }),
         },
         {
           icon: <Package className="size-5" />,
-          title: "Order is being prepared",
-          desc: "Our team will pick and pack your items within 1 business day.",
+          title: t("Order is being prepared"),
+          desc: t("Our team will pick and pack your items within 1 business day."),
         },
         {
           icon: <Truck className="size-5" />,
-          title: "Delivery to your door",
-          desc: "Standard delivery timing is confirmed at checkout. Have cash ready on arrival.",
+          title: t("Delivery to your door"),
+          desc: t("Standard delivery timing is confirmed at checkout. Have cash ready on arrival."),
         },
         {
           icon: <Star className="size-5" />,
-          title: "Share your feedback",
-          desc: "After delivery, we'd love to hear what you think about your order.",
+          title: t("Share your feedback"),
+          desc: t("After delivery, we'd love to hear what you think about your order."),
         },
       ]
     : [
         {
           icon: <Bell className="size-5" />,
-          title: "Confirmation email sent",
-          desc: `A receipt and order summary have been sent to ${order.email}.`,
+          title: t("Confirmation email sent"),
+          desc: t("A receipt and order summary have been sent to {email}.", { email: order.email }),
         },
         {
           icon: <Package className="size-5" />,
-          title: "Order is being prepared",
-          desc: "Our team will pick and pack your items within 1 business day.",
+          title: t("Order is being prepared"),
+          desc: t("Our team will pick and pack your items within 1 business day."),
         },
         {
           icon: <Truck className="size-5" />,
-          title: "Shipped with tracking",
-          desc: "You'll receive a tracking number by email as soon as your parcel ships.",
+          title: t("Shipped with tracking"),
+          desc: t("You'll receive a tracking number by email as soon as your parcel ships."),
         },
         {
           icon: <Star className="size-5" />,
-          title: "Share your feedback",
-          desc: "After delivery, leave a review and help others discover Velora.",
+          title: t("Share your feedback"),
+          desc: t("After delivery, leave a review and help others discover Velora."),
         },
       ];
 
@@ -244,28 +245,28 @@ export default async function CheckoutSuccessPage({
             )}
           </div>
           <p className="mt-5 text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">
-            Order {order.orderNumber}
+            {t("Order {number}", { number: order.orderNumber })}
           </p>
           <h1 className="display-lg mt-2">
             {paid
-              ? "Payment confirmed!"
+              ? t("Payment confirmed!")
               : cashOnDelivery
-                ? "Order placed - pay on delivery"
-                : "Order received"}
+                ? t("Order placed - pay on delivery")
+                : t("Order received")}
           </h1>
           <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-[var(--muted)]">
             {paid
-              ? `Thank you for your order. A confirmation has been sent to ${order.email}.`
+              ? t("Thank you for your order. A confirmation has been sent to {email}.", { email: order.email })
               : cashOnDelivery
-                ? `We'll collect ${formatAed(Number(order.total))} in cash when your order arrives. Confirmation sent to ${order.email}.`
-                : "Payment is not configured in this environment. The order was created for checkout testing."}
+                ? t("We'll collect {amount} in cash when your order arrives. Confirmation sent to {email}.", { amount: money(Number(order.total)), email: order.email })
+                : t("Payment is not configured in this environment. The order was created for checkout testing.")}
           </p>
         </div>
 
         {/* ── What happens next ─────────────────────────────────────────── */}
         <div className="mt-12">
           <h2 className="mb-5 text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">
-            What happens next
+            {t("What happens next")}
           </h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {nextSteps.map((step, i) => (
@@ -290,9 +291,9 @@ export default async function CheckoutSuccessPage({
           <div className="flex items-center gap-3 border-b border-[var(--border)] px-5 py-4">
             <Package className="size-5 text-[var(--accent-text)]" />
             <div>
-              <p className="text-sm font-medium">Order summary</p>
+              <p className="text-sm font-medium">{t("Order summary")}</p>
               <p className="text-xs text-[var(--muted)]">
-                {order.items.reduce((sum, item) => sum + item.quantity, 0)} items
+                {t("{count} items", { count: order.items.reduce((sum, item) => sum + item.quantity, 0) })}
               </p>
             </div>
           </div>
@@ -302,41 +303,41 @@ export default async function CheckoutSuccessPage({
                 <div>
                   <p className="font-medium">{item.title} × {item.quantity}</p>
                   <p className="mt-0.5 text-xs text-[var(--muted)]">
-                    {item.color} / {item.size}
+                    {tm(item.color)} / {item.size}
                   </p>
                 </div>
                 <span className="shrink-0 font-medium">
-                  {formatAed(Number(item.unitPrice) * item.quantity)}
+                  {money(Number(item.unitPrice) * item.quantity)}
                 </span>
               </div>
             ))}
           </div>
           <div className="space-y-2 border-t border-[var(--border)] px-5 py-4 text-sm">
             <div className="flex justify-between text-[var(--muted)]">
-              <span>Subtotal</span>
-              <span className="text-[var(--foreground)]">{formatAed(Number(order.subtotal))}</span>
+              <span>{t("Subtotal")}</span>
+              <span className="text-[var(--foreground)]">{money(Number(order.subtotal))}</span>
             </div>
             {Number(order.discountTotal) > 0 ? (
               <div className="flex justify-between text-[var(--accent-text)]">
-                <span>Discount</span>
-                <span>-{formatAed(Number(order.discountTotal))}</span>
+                <span>{t("Discount")}</span>
+                <span>-{money(Number(order.discountTotal))}</span>
               </div>
             ) : null}
             {Number(order.giftCardTotal) > 0 ? (
               <div className="flex justify-between text-[var(--accent-text)]">
-                <span>Gift card</span>
-                <span>-{formatAed(Number(order.giftCardTotal))}</span>
+                <span>{t("Gift card")}</span>
+                <span>-{money(Number(order.giftCardTotal))}</span>
               </div>
             ) : null}
             <div className="flex justify-between text-[var(--muted)]">
-              <span>Shipping</span>
+              <span>{t("Shipping")}</span>
               <span className="text-[var(--foreground)]">
-                {Number(order.shippingTotal) === 0 ? "Free" : formatAed(Number(order.shippingTotal))}
+                {Number(order.shippingTotal) === 0 ? t("Free") : money(Number(order.shippingTotal))}
               </span>
             </div>
             <div className="flex justify-between border-t border-[var(--border)] pt-3 text-base font-medium">
-              <span>Total</span>
-              <span>{formatAed(Number(order.total))}</span>
+              <span>{t("Total")}</span>
+              <span>{money(Number(order.total))}</span>
             </div>
           </div>
         </div>
@@ -346,12 +347,12 @@ export default async function CheckoutSuccessPage({
           <div className="card mt-4 flex gap-4 px-5 py-4">
             <MapPin className="mt-0.5 size-5 shrink-0 text-[var(--accent-text)]" />
             <div className="text-sm">
-              <p className="font-medium">Delivery address</p>
+              <p className="font-medium">{t("Delivery address")}</p>
               <p className="mt-1.5 leading-6 text-[var(--muted)]">
                 {order.shippingAddress.name}<br />
                 {order.shippingAddress.line1}
                 {order.shippingAddress.line2 ? <><br />{order.shippingAddress.line2}</> : null}<br />
-                {order.shippingAddress.city}, {order.shippingAddress.country ?? "United Arab Emirates"}<br />
+                {tm(order.shippingAddress.city)}, {tm(order.shippingAddress.country ?? "United Arab Emirates")}<br />
                 {order.shippingAddress.phone}
               </p>
             </div>
@@ -364,17 +365,17 @@ export default async function CheckoutSuccessPage({
             <div className="flex gap-3">
               <Truck className="mt-0.5 size-5 shrink-0 text-[var(--accent-text)]" />
               <div>
-                <p className="text-sm font-medium">Tracking number</p>
+                <p className="text-sm font-medium">{t("Tracking number")}</p>
                 <p className="mt-0.5 font-mono text-xs text-[var(--muted)]">
                   {order.shipment.trackingNo}
                 </p>
               </div>
             </div>
             <Link
-              href="/track-order"
+              href={localize("/track-order")}
               className="flex shrink-0 items-center gap-1.5 text-xs font-medium uppercase tracking-[0.08em] underline underline-offset-2"
             >
-              Track <ArrowRight className="size-3.5" />
+              {t("Track")} <ArrowRight className="size-3.5" />
             </Link>
           </div>
         ) : null}
@@ -384,16 +385,16 @@ export default async function CheckoutSuccessPage({
           <div className="flex items-center gap-3">
             <HeadphonesIcon className="size-5 shrink-0 text-[var(--accent-text)]" />
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium">Need help with your order?</p>
+              <p className="text-sm font-medium">{t("Need help with your order?")}</p>
               <p className="mt-0.5 text-xs text-[var(--muted)]">
-                Our team is available 9 am-9 pm Gulf time, 7 days a week.
+                {t("Our team is available 9 am-9 pm Gulf time, 7 days a week.")}
               </p>
             </div>
             <Link
-              href="/contact"
+              href={localize("/contact")}
               className="storefront-action shrink-0 border border-[var(--border)] px-4 py-2 text-xs font-medium uppercase tracking-[0.08em] transition tone-black-hover motion-reduce:transition-none"
             >
-              Contact us
+              {t("Contact us")}
             </Link>
           </div>
         </div>
@@ -401,17 +402,17 @@ export default async function CheckoutSuccessPage({
         {/* ── CTAs ─────────────────────────────────────────────────────── */}
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
           <Link
-            href="/track-order"
+            href={localize("/track-order")}
             className="btn btn-secondary"
           >
             <Truck className="size-4" />
-            Track order
+            {t("Track order")}
           </Link>
           <Link
-            href="/shop"
+            href={localize("/shop")}
             className="btn btn-primary"
           >
-            Continue shopping
+            {t("Continue shopping")}
             <ArrowRight className="size-4" />
           </Link>
         </div>

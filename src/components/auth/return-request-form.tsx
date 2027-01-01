@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Check, CheckCircle2, PackageCheck, RefreshCw, RotateCcw, WalletCards } from "lucide-react";
 import { useMemo, useState, type FormEvent } from "react";
 import { localeFromPathname, localizedPath, returnReasonLabel, returnRequestCopy } from "@/lib/i18n";
+import { useUiText } from "@/lib/use-ui-text";
 
 type Resolution = "return" | "exchange" | "refund";
 
@@ -113,6 +114,7 @@ export function ReturnRequestForm({
   const pathname = usePathname();
   const locale = localeFromPathname(pathname);
   const copy = returnRequestCopy[locale];
+  const { tm, dateLocale } = useUiText();
   const resolutionOptions: Array<{ value: Resolution; label: string; description: string; icon: typeof RotateCcw }> = [
     { value: "return", label: copy.returnLabel, description: copy.returnDescription, icon: resolutionIcons.return },
     { value: "exchange", label: copy.exchangeLabel, description: copy.exchangeDescription, icon: resolutionIcons.exchange },
@@ -167,7 +169,7 @@ export function ReturnRequestForm({
         body: JSON.stringify({ message: followUp }),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.message ?? copy.unableToSendResponse);
+      if (!response.ok) throw new Error(tm(result.message, copy.unableToSendResponse));
       setSubmittedRequest((current) => current ? {
         ...current,
         status: result.request.status,
@@ -175,7 +177,7 @@ export function ReturnRequestForm({
         events: result.request.events,
       } : current);
       setFollowUp("");
-      setFollowUpMessage(result.message);
+      setFollowUpMessage(tm(result.message));
     } catch (error) {
       setFollowUpMessage(error instanceof Error ? error.message : copy.unableToSendResponse);
     } finally {
@@ -192,8 +194,8 @@ export function ReturnRequestForm({
       files.forEach((file) => form.append("files", file));
       const response = await fetch(`/api/account/orders/${orderNumber}/return-request/evidence`, { method: "POST", body: form });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.message ?? copy.unableToUploadEvidence);
-      setEvidenceMessage(result.message ?? copy.evidenceUploaded);
+      if (!response.ok) throw new Error(tm(result.message, copy.unableToUploadEvidence));
+      setEvidenceMessage(tm(result.message, copy.evidenceUploaded));
       setSubmittedRequest((current) => current ? { ...current, evidence: [...current.evidence, ...result.evidence] } : current);
       setEvidenceFiles([]);
       return result.evidence as ExistingReturnRequest["evidence"];
@@ -212,13 +214,13 @@ export function ReturnRequestForm({
     try {
       const response = await fetch(`/api/account/orders/${orderNumber}/return-request`, { method: "DELETE" });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.message ?? copy.unableToCancelRequest);
+      if (!response.ok) throw new Error(tm(result.message, copy.unableToCancelRequest));
       setSubmittedRequest((current) => current ? {
         ...current,
         status: result.request.status,
         events: result.request.events,
       } : current);
-      setCancellationMessage(result.message);
+      setCancellationMessage(tm(result.message));
     } catch (error) {
       setCancellationMessage(error instanceof Error ? error.message : copy.unableToCancelRequest);
     } finally {
@@ -239,15 +241,15 @@ export function ReturnRequestForm({
               <div>
                 <h2 className="text-xl font-medium">{copy.requestSubmitted}</h2>
                 <p className="mt-1 text-sm text-[var(--muted)]">
-                  {requestRecord.resolution.toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase())} / {requestRecord.reason}
+                  {tm(requestRecord.resolution.toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase()))} / {returnReasonLabel(locale, requestRecord.reason)}
                 </p>
               </div>
               <span className="border border-[var(--accent)] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">
-                {requestRecord.status.replaceAll("_", " ")}
+                {tm(requestRecord.status.replaceAll("_", " "))}
               </span>
             </div>
             <p className="mt-2 text-xs text-[var(--muted)]">
-              {copy.submitted} {new Date(requestRecord.createdAt).toLocaleString("en-AE")}
+              {copy.submitted} {new Date(requestRecord.createdAt).toLocaleString(dateLocale)}
             </p>
           </div>
         </div>
@@ -260,7 +262,7 @@ export function ReturnRequestForm({
                 <div key={`${item.title}-${item.originalSize}-${index}`} className="flex flex-wrap items-center justify-between gap-3 py-4 text-sm">
                   <div>
                     <p className="font-medium">{item.title}</p>
-                    <p className="mt-1 text-xs text-[var(--muted)]">{item.color} / {copy.size} {item.originalSize} / {copy.qty} {item.quantity}</p>
+                    <p className="mt-1 text-xs text-[var(--muted)]">{tm(item.color)} / {copy.size} {item.originalSize} / {copy.qty} {item.quantity}</p>
                   </div>
                   {item.requestedSize ? (
                     <span className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">
@@ -293,11 +295,11 @@ export function ReturnRequestForm({
                   <h3 className="text-sm font-medium">{copy.returnPickup}</h3>
                   <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
                     {requestRecord.returnShipment.pickupStart && requestRecord.returnShipment.pickupEnd
-                      ? `${new Date(requestRecord.returnShipment.pickupStart).toLocaleString("en-AE")} - ${new Date(requestRecord.returnShipment.pickupEnd).toLocaleTimeString("en-AE", { hour: "2-digit", minute: "2-digit" })}`
+                      ? `${new Date(requestRecord.returnShipment.pickupStart).toLocaleString(dateLocale)} - ${new Date(requestRecord.returnShipment.pickupEnd).toLocaleTimeString(dateLocale, { hour: "2-digit", minute: "2-digit" })}`
                       : copy.pickupWindowPending}
                   </p>
                   <p className="mt-1 text-xs text-[var(--muted)]">
-                    {requestRecord.returnShipment.carrier ?? copy.carrierPending}{requestRecord.returnShipment.trackingNo ? ` / ${requestRecord.returnShipment.trackingNo}` : ""} / {requestRecord.returnShipment.status.replaceAll("_", " ")}
+                    {requestRecord.returnShipment.carrier ?? copy.carrierPending}{requestRecord.returnShipment.trackingNo ? ` / ${requestRecord.returnShipment.trackingNo}` : ""} / {tm(requestRecord.returnShipment.status.replaceAll("_", " "))}
                   </p>
                 </div>
                 {requestRecord.returnShipment.labelId ? (
@@ -324,9 +326,9 @@ export function ReturnRequestForm({
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <h3 className="text-sm font-medium">{copy.refundProgress}</h3>
-                  <p className="mt-1 text-xs leading-5 text-[var(--muted)]">AED {requestRecord.refund.amount.toFixed(2)} / {requestRecord.refund.provider.replaceAll("_", " ")} / {requestRecord.refund.status.replaceAll("_", " ").toLowerCase()}</p>
+                  <p className="mt-1 text-xs leading-5 text-[var(--muted)]">{locale === "ar" ? `${requestRecord.refund.amount.toFixed(2)} د.إ.` : `AED ${requestRecord.refund.amount.toFixed(2)}`} / {requestRecord.refund.provider.replaceAll("_", " ")} / {tm(requestRecord.refund.status.replaceAll("_", " ").toLowerCase())}</p>
                 </div>
-                <span className="border border-[var(--accent)] px-3 py-1 text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">{requestRecord.refund.status.replaceAll("_", " ")}</span>
+                <span className="border border-[var(--accent)] px-3 py-1 text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">{tm(requestRecord.refund.status.replaceAll("_", " "))}</span>
               </div>
               {requestRecord.refund.note ? <p className="mt-3 text-xs leading-5 text-[var(--muted)]">{requestRecord.refund.note}</p> : null}
             </div>
@@ -337,7 +339,7 @@ export function ReturnRequestForm({
               <div>
                 <h3 className="text-sm font-medium">{copy.replacementOrder} {requestRecord.replacementOrder.orderNumber}</h3>
                 <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
-                  {requestRecord.replacementOrder.fulfillmentStatus.replaceAll("_", " ")} / {requestRecord.replacementOrder.shipmentStatus?.replaceAll("_", " ") ?? copy.shipmentPending}
+                  {tm(requestRecord.replacementOrder.fulfillmentStatus.replaceAll("_", " "))} / {tm(requestRecord.replacementOrder.shipmentStatus?.replaceAll("_", " "), copy.shipmentPending)}
                   {requestRecord.replacementOrder.trackingNo ? ` / ${requestRecord.replacementOrder.trackingNo}` : ""}
                 </p>
               </div>
@@ -355,9 +357,9 @@ export function ReturnRequestForm({
                   <li key={event.id} className="grid grid-cols-[12px_minmax(0,1fr)] gap-3 text-sm">
                     <span className="mt-1.5 size-2 rounded-full bg-[var(--accent)]" />
                     <span>
-                      <span className="font-medium">{event.status.replaceAll("_", " ").toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase())}</span>
-                      <span className="ms-2 text-xs text-[var(--muted)]">{new Date(event.createdAt).toLocaleString("en-AE")}</span>
-                      {event.message ? <span className="mt-1 block text-xs leading-5 text-[var(--muted)]">{event.message}</span> : null}
+                      <span className="font-medium">{tm(event.status.replaceAll("_", " ").toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase()))}</span>
+                      <span className="ms-2 text-xs text-[var(--muted)]">{new Date(event.createdAt).toLocaleString(dateLocale)}</span>
+                      {event.message ? <span className="mt-1 block text-xs leading-5 text-[var(--muted)]">{tm(event.message)}</span> : null}
                     </span>
                   </li>
                 ))}
@@ -477,8 +479,8 @@ export function ReturnRequestForm({
         }),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.message ?? copy.unableToSubmitRequest);
-      let submissionMessage = result.message ?? copy.requestSubmitted;
+      if (!response.ok) throw new Error(tm(result.message, copy.unableToSubmitRequest));
+      let submissionMessage = tm(result.message, copy.requestSubmitted);
       if (evidenceFiles.length) {
         try {
           await uploadEvidence(evidenceFiles);
@@ -595,7 +597,7 @@ export function ReturnRequestForm({
                         <span className="font-medium">{item.title}</span>
                         <span className="text-xs text-[var(--muted)]">{copy.purchased} {item.quantity}</span>
                       </span>
-                      <span className="mt-1 block text-xs text-[var(--muted)]">{item.color} / {copy.currentSize} {item.size}</span>
+                      <span className="mt-1 block text-xs text-[var(--muted)]">{tm(item.color)} / {copy.currentSize} {item.size}</span>
                     </span>
                   </label>
 
@@ -637,7 +639,7 @@ export function ReturnRequestForm({
                         </div>
                       ) : (
                         <p className="mt-2 text-xs leading-5 text-[var(--muted)]">
-                          {copy.noOtherSizesAvailable} {item.color}{copy.submitAndSupportWillContact}
+                          {copy.noOtherSizesAvailable} {tm(item.color)}{copy.submitAndSupportWillContact}
                         </p>
                       )}
                     </div>

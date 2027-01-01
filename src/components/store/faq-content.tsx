@@ -3,9 +3,11 @@
 import { useMemo, useState } from "react";
 import { ChevronDown, Search } from "lucide-react";
 import type { ContentBlock } from "@/lib/content-cms";
+import { useUiText } from "@/lib/use-ui-text";
 
 export function FaqContent({ blocks }: { blocks: ContentBlock[] }) {
   const [query, setQuery] = useState("");
+  const { t } = useUiText();
   const groups = useMemo(
     () =>
       blocks
@@ -25,16 +27,16 @@ export function FaqContent({ blocks }: { blocks: ContentBlock[] }) {
     <div>
       <label className="relative mt-8 block max-w-2xl">
         <Search className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-[var(--muted)]" />
-        <span className="sr-only">Search frequently asked questions</span>
+        <span className="sr-only">{t("Search frequently asked questions")}</span>
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search delivery, returns, sizing, payments..."
+          placeholder={t("Search delivery, returns, sizing, payments...")}
           className="storefront-action h-14 w-full border border-[var(--border)] bg-[var(--surface)] ps-12 pe-4 text-sm outline-none focus:border-[var(--accent)] focus:bg-[var(--background)]"
         />
       </label>
       <p className="mt-3 text-xs text-[var(--muted)]">
-        {count} {count === 1 ? "answer" : "answers"}
+        {t(count === 1 ? "{count} answer" : "{count} answers", { count })}
       </p>
       <div className="mt-10 space-y-10 sm:mt-12 sm:space-y-14">
         {groups.map((group) => (
@@ -55,7 +57,7 @@ export function FaqContent({ blocks }: { blocks: ContentBlock[] }) {
         ))}
         {!groups.length ? (
           <div className="storefront-railed px-5 py-12 text-center text-sm text-[var(--muted)]">
-            No answers match &quot;{query}&quot;. Try a broader search.
+            {t('No answers match "{query}". Try a broader search.', { query })}
           </div>
         ) : null}
       </div>

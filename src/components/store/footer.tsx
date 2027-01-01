@@ -9,6 +9,7 @@ import { LanguageSwitcher } from "@/components/store/language-switcher";
 import { enabledSorted, localText, type GlobalContent } from "@/lib/global-content";
 import { openPrivacyChoicesEvent } from "@/lib/consent-preferences";
 import { localeFromPathname, localizedPath, shellCopy } from "@/lib/i18n-shell";
+import { useUiText } from "@/lib/use-ui-text";
 
 export function Footer({ globalContent }: { globalContent: GlobalContent }) {
   const pathname = usePathname();
@@ -18,6 +19,7 @@ export function Footer({ globalContent }: { globalContent: GlobalContent }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
+  const { t, tm } = useUiText();
   const footerGroups = enabledSorted(globalContent.footerGroups).map((group) => ({
     ...group,
     titleText: localText(group.title, locale),
@@ -36,10 +38,10 @@ export function Footer({ globalContent }: { globalContent: GlobalContent }) {
       const res = await fetch("/api/newsletter", { method: "POST", body });
       const result = await res.json();
       setStatus(res.ok ? "success" : "error");
-      setFeedback(result.message ?? (res.ok ? "You are subscribed." : "Unable to subscribe right now."));
+      setFeedback(tm(result.message, t(res.ok ? "You are subscribed." : "Unable to subscribe right now.")));
     } catch {
       setStatus("error");
-      setFeedback("Unable to connect. Check your connection and try again.");
+      setFeedback(t("Unable to connect. Check your connection and try again."));
     }
   };
 

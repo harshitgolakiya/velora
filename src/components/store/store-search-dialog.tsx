@@ -10,6 +10,8 @@ import { trackSearchClick } from "@/lib/search-click-client";
 import { localeFromPathname, searchCopy } from "@/lib/i18n";
 import { formatAed } from "@/lib/utils";
 import { useLocalizedHref } from "@/lib/use-localized-href";
+import { categoryLabel, collectionLabel } from "@/lib/i18n-shell";
+import { useUiText } from "@/lib/use-ui-text";
 
 type PredictiveResults = {
   query: string;
@@ -80,7 +82,7 @@ export function StoreSearchDialog({
   const [loading, setLoading] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const localizedPopularSearches = locale === "ar" ? ["بيلاتس", "حمالة رياضية", "ليقنز أسود", "تنس"] : popularSearches;
-  const localizedQuickCategories = locale === "ar" ? ["حمالات رياضية", "ليقنز", "جاكيتات", "توبات"] : quickCategories;
+  const { tm } = useUiText();
 
   const productLinks = results.products.map((product) => localize(`/product/${product.slug}`));
 
@@ -287,7 +289,7 @@ export function StoreSearchDialog({
                           }}
                           className="storefront-action flex min-h-10 items-center text-sm hover:text-[var(--accent-text)]"
                         >
-                          {category}
+                          {categoryLabel(locale, category)}
                         </Link>
                       </Dialog.Close>
                     ))}
@@ -314,7 +316,7 @@ export function StoreSearchDialog({
                           }}
                           className="storefront-action flex min-h-10 items-center text-sm hover:text-[var(--accent-text)]"
                         >
-                          {collection.name}
+                          {collectionLabel(locale, collection.slug, collection.name)}
                         </Link>
                       </Dialog.Close>
                     ))}
@@ -343,7 +345,7 @@ export function StoreSearchDialog({
                         >
                           <span className="block font-medium">{page.title}</span>
                           <span className="mt-0.5 block text-xs uppercase tracking-[0.08em] text-[var(--muted)]">
-                            {page.category}
+                            {tm(page.category)}
                           </span>
                         </Link>
                       </Dialog.Close>
@@ -368,13 +370,13 @@ export function StoreSearchDialog({
 
               {!query.trim() ? (
                 <div className="mb-5 grid gap-2 sm:grid-cols-4">
-                  {localizedQuickCategories.map((category) => (
+                  {quickCategories.map((category) => (
                     <Dialog.Close key={category} asChild>
                       <Link
                         href={localize(`/shop?category=${encodeURIComponent(category)}`)}
                         className="storefront-action storefront-panel-row flex min-h-11 items-center justify-between border border-[var(--border)] px-3 text-sm hover:border-[var(--foreground)]"
                       >
-                        {category}
+                        {categoryLabel(locale, category)}
                         <ArrowRight className="size-4" />
                       </Link>
                     </Dialog.Close>
@@ -418,7 +420,7 @@ export function StoreSearchDialog({
                       <div className="min-w-0">
                         <p className="truncate font-medium"><Highlight text={product.name} query={query} /></p>
                         <p className="mt-1 truncate text-xs text-[var(--muted)]">
-                          {product.category}{product.colors.length ? ` · ${product.colors.join(", ")}` : ""}
+                          {categoryLabel(locale, product.category)}{product.colors.length ? ` · ${product.colors.map((color) => tm(color)).join(locale === "ar" ? "، " : ", ")}` : ""}
                         </p>
                       </div>
                     <p className="whitespace-nowrap text-sm">{formatAed(product.price, locale)}</p>

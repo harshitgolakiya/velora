@@ -27,6 +27,7 @@ import { getShippingMethodsForEmirate, getShippingQuote } from "@/lib/shipping-s
 import { getEnabledExpressCheckoutWallets, getEnabledPaymentMethods } from "@/lib/payment-method-settings";
 import { clearStoredSearchAttribution, getStoredSearchAttribution } from "@/lib/search-click-client";
 import { findAddressSuggestion, getAddressSuggestions } from "@/lib/address-autocomplete";
+import { useUiText } from "@/lib/use-ui-text";
 
 const emirates = [
   "Abu Dhabi",
@@ -190,6 +191,7 @@ export function CheckoutForm({
   const pathname = usePathname();
   const locale = localeFromPathname(pathname);
   const copy = checkoutCopy[locale];
+  const { t, tm } = useUiText();
   const cartLabels = cartCopy[locale];
   const checkoutSchema = useMemo(() => createCheckoutSchema(copy), [copy]);
   const hydrated = useStoreHydrated();
@@ -412,7 +414,7 @@ export function CheckoutForm({
       const result = await response.json();
       if (!response.ok) {
         setCheckoutErrorCode(result.code ?? null);
-        throw new Error(result.error ?? copy.unableToStartCheckout);
+        throw new Error(tm(result.error, copy.unableToStartCheckout));
       }
       if (result.url || result.confirmationUrl) {
         // Clear abandonment email on successful submission
@@ -426,7 +428,7 @@ export function CheckoutForm({
       }
       clearStoredSearchAttribution();
       setCheckoutMessage(
-        `${result.message ?? copy.checkoutPrepared} ${copy.order} ${result.orderNumber}.`,
+        `${tm(result.message, copy.checkoutPrepared)} ${copy.order} ${result.orderNumber}.`,
       );
     } catch (error) {
       setCheckoutError(
@@ -470,7 +472,7 @@ export function CheckoutForm({
         if (result.code === "USAGE_LIMIT") {
           throw new Error(copy.couponUsageLimit);
         }
-        throw new Error(result.message ?? copy.unableToApplyCoupon);
+        throw new Error(tm(result.message, copy.unableToApplyCoupon));
       }
       setDiscount(result.coupon.discount);
       setFreeShipping(result.coupon.freeShipping);
@@ -514,7 +516,7 @@ export function CheckoutForm({
         }),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.message ?? copy.unableToApplyGiftCard);
+      if (!response.ok) throw new Error(tm(result.message, copy.unableToApplyGiftCard));
       setGiftCardAmount(result.giftCard.appliedAmount);
       setGiftCardMessage(
         `${copy.giftCardApplied} · ${formatAed(result.giftCard.appliedAmount, locale)} · ${copy.balance} ${formatAed(result.giftCard.balance, locale)}`,
@@ -536,7 +538,7 @@ export function CheckoutForm({
           <span className="mx-auto grid size-14 place-items-center rounded-full card">
             <PackageCheck className="size-6 text-[var(--accent-text)]" />
           </span>
-          <h1 className="mt-5 text-2xl font-medium">Loading checkout</h1>
+          <h1 className="mt-5 text-2xl font-medium">{t("Loading checkout")}</h1>
         </div>
       </div>
     );
@@ -576,7 +578,7 @@ export function CheckoutForm({
         })}
         noValidate
       >
-        <nav aria-label="Checkout progress" className="card p-3 sm:p-4">
+        <nav aria-label={t("Checkout progress")} className="card p-3 sm:p-4">
           <ol className="grid grid-cols-4 gap-1 sm:gap-2">
             {checkoutStages.map((item, index) => {
               const completed = index < stageIndex;
@@ -756,7 +758,7 @@ export function CheckoutForm({
                 className={inputClass}
               >
                 {emirates.map((emirate) => (
-                  <option key={emirate}>{emirate}</option>
+                  <option key={emirate} value={emirate}>{tm(emirate)}</option>
                 ))}
               </select>
             </Field>
@@ -806,8 +808,8 @@ export function CheckoutForm({
                     <Truck className="size-5 text-[var(--muted)]" />
                   )}
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-medium">{option.label}</span>
-                    <span className="block text-xs text-[var(--muted)]">{option.estimate}</span>
+                    <span className="block text-sm font-medium">{tm(option.label)}</span>
+                    <span className="block text-xs text-[var(--muted)]">{tm(option.estimate)}</span>
                   </span>
                   <span className="text-sm font-medium">
                     {quote?.total === 0 ? copy.free : formatAed(quote?.total ?? option.price, locale)}
@@ -821,7 +823,7 @@ export function CheckoutForm({
         </div>
 
         {/* Payment method */}
-        {stageIndex > 2 ? <StageSummary title={stageLabels.payment} summary={availablePaymentMethods.find((method) => method.id === paymentMethod)?.label ?? paymentMethod} editLabel={stageActions.edit} onEdit={() => setStage("payment")} /> : null}
+        {stageIndex > 2 ? <StageSummary title={stageLabels.payment} summary={tm(availablePaymentMethods.find((method) => method.id === paymentMethod)?.label ?? paymentMethod)} editLabel={stageActions.edit} onEdit={() => setStage("payment")} /> : null}
         <div className={stage === "payment" ? "space-y-4" : "hidden"}>
         <SectionCard title={copy.paymentMethodTitle}>
           <div className="space-y-3">
@@ -848,8 +850,8 @@ export function CheckoutForm({
                   <LockKeyhole className="size-5 text-[var(--muted)]" />
                 )}
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-medium">{method.label}</span>
-                  <span className="block text-xs text-[var(--muted)]">{method.description}</span>
+                  <span className="block text-sm font-medium">{tm(method.label)}</span>
+                  <span className="block text-xs text-[var(--muted)]">{tm(method.description)}</span>
                 </span>
               </label>
             ))}
@@ -912,7 +914,7 @@ export function CheckoutForm({
             <div>
               <p>{copy.paymentCancelledAlert}</p>
               <button type="submit" className="mt-2 font-medium underline">
-                Retry payment
+                {t("Retry payment")}
               </button>
             </div>
           </div>
@@ -941,12 +943,12 @@ export function CheckoutForm({
                     }}
                     className="font-medium underline"
                   >
-                    Review checkout options
+                    {t("Review checkout options")}
                   </button>
                 ) : null}
                 {!checkoutErrorCode || checkoutErrorCode === "ORDER_PREPARE_FAILED" ? (
                   <button type="submit" className="font-medium underline">
-                    Try again
+                    {t("Try again")}
                   </button>
                 ) : null}
               </div>
@@ -960,6 +962,7 @@ export function CheckoutForm({
         {/* Submit CTA */}
         <div className="space-y-3 pt-2">
           <Button
+            type="submit"
             className="h-14 w-full text-sm font-medium uppercase tracking-[0.08em]"
             disabled={!sessionKey || checkoutBlocked || submitting || form.formState.isSubmitting}
           >
@@ -1028,7 +1031,7 @@ export function CheckoutForm({
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{line.product.name}</p>
                   <p className="mt-0.5 text-xs text-[var(--muted)]">
-                    {line.color} / {line.size}
+                    {tm(line.color)} / {line.size}
                   </p>
                 </div>
                 <span className="text-sm font-medium">

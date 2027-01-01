@@ -2,8 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Sparkles } from "lucide-react";
 import type { ContentBlock } from "@/lib/content-cms";
+import { localizedPath, type Locale } from "@/lib/i18n-shell";
+import { translateText, type UiText } from "@/lib/ui-text";
 
-export function ContentBlockRenderer({ blocks }: { blocks: ContentBlock[] }) {
+export function ContentBlockRenderer({ blocks, locale = "en" }: { blocks: ContentBlock[]; locale?: Locale }) {
+  const t = (text: UiText) => translateText(locale, text);
+  const localize = (href: string) => (href.startsWith("/") ? localizedPath(href, locale) : href);
   return (
     <div className="space-y-10 sm:space-y-14">
       {blocks.map((block, index) => {
@@ -45,7 +49,7 @@ export function ContentBlockRenderer({ blocks }: { blocks: ContentBlock[] }) {
                 {block.body ? <p className="storefront-body-copy mt-6 max-w-2xl opacity-82">{block.body}</p> : null}
                 {block.ctaHref && block.ctaLabel ? (
                   <Link
-                    href={block.ctaHref}
+                    href={localize(block.ctaHref)}
                     className="btn btn-on-photo mt-8 w-fit"
                   >
                     {block.ctaLabel}
@@ -62,7 +66,7 @@ export function ContentBlockRenderer({ blocks }: { blocks: ContentBlock[] }) {
             <section key={block.id} className="storefront-section-rule grid gap-5 pt-6 lg:grid-cols-[0.68fr_1.32fr]">
               <div>
                 <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">
-                  {block.type === "POLICY" ? "Policy" : "Guide"}
+                  {block.type === "POLICY" ? t("Policy") : t("Guide")}
                 </p>
                 <h2 className="display-lg mt-3">{block.heading}</h2>
               </div>
@@ -77,7 +81,7 @@ export function ContentBlockRenderer({ blocks }: { blocks: ContentBlock[] }) {
           return (
             <section key={block.id} className="storefront-section-rule grid gap-5 pt-6 lg:grid-cols-[0.68fr_1.32fr]">
               <div>
-                <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">Answers</p>
+                <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">{t("Answers")}</p>
                 <h2 className="display-lg mt-3">{block.category}</h2>
               </div>
               <div className="storefront-railed divide-y divide-[var(--border)]">
@@ -99,7 +103,7 @@ export function ContentBlockRenderer({ blocks }: { blocks: ContentBlock[] }) {
           return (
             <section key={block.id} className="storefront-section-rule pt-6">
               <div className="mb-7 grid gap-4 lg:grid-cols-[0.68fr_1.32fr]">
-                <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">Service notes</p>
+                <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">{t("Service notes")}</p>
                 <h2 className="display-lg max-w-3xl">{block.heading}</h2>
               </div>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -111,8 +115,8 @@ export function ContentBlockRenderer({ blocks }: { blocks: ContentBlock[] }) {
                     <h3 className="text-lg font-medium">{item.title}</h3>
                     <p className="mt-3 text-sm leading-6 text-[var(--muted)]">{item.body}</p>
                     {item.href ? (
-                      <Link href={item.href} className="btn btn-link btn-sm mt-5">
-                        Learn more
+                      <Link href={localize(item.href)} className="btn btn-link btn-sm mt-5">
+                        {t("Learn more")}
                         <ArrowRight className="size-4" />
                       </Link>
                     ) : null}
@@ -126,7 +130,7 @@ export function ContentBlockRenderer({ blocks }: { blocks: ContentBlock[] }) {
         return (
           <section key={block.id} className="storefront-section-rule pt-6">
             <div className="mb-7 grid gap-4 lg:grid-cols-[0.68fr_1.32fr]">
-              <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">Compare</p>
+              <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">{t("Compare")}</p>
               <h2 className="display-lg max-w-3xl">{block.heading}</h2>
             </div>
             <div className="grid gap-3 sm:hidden">
@@ -135,15 +139,15 @@ export function ContentBlockRenderer({ blocks }: { blocks: ContentBlock[] }) {
                   <h3 className="text-lg font-medium">{item.name}</h3>
                   <dl className="mt-4 grid gap-3 text-sm">
                     <div className="flex items-start justify-between gap-4">
-                      <dt className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">Support</dt>
+                      <dt className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{t("Support")}</dt>
                       <dd className="text-end text-[var(--muted)]">{item.support}</dd>
                     </div>
                     <div className="flex items-start justify-between gap-4">
-                      <dt className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">Feel</dt>
+                      <dt className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{t("Feel")}</dt>
                       <dd className="text-end text-[var(--muted)]">{item.feel}</dd>
                     </div>
                     <div className="flex items-start justify-between gap-4">
-                      <dt className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">Best for</dt>
+                      <dt className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{t("Best for")}</dt>
                       <dd className="text-end text-[var(--muted)]">{item.bestFor}</dd>
                     </div>
                   </dl>
@@ -154,10 +158,10 @@ export function ContentBlockRenderer({ blocks }: { blocks: ContentBlock[] }) {
               <table className="w-full min-w-[720px] border-collapse text-start">
                 <thead>
                   <tr className="border-b border-[var(--border)] bg-[var(--card)] text-xs uppercase tracking-[0.08em] text-[var(--muted)]">
-                    <th className="px-5 py-4 text-start">Material</th>
-                    <th className="px-5 py-4 text-start">Support</th>
-                    <th className="px-5 py-4 text-start">Feel</th>
-                    <th className="px-5 py-4 text-start">Best for</th>
+                    <th className="px-5 py-4 text-start">{t("Material")}</th>
+                    <th className="px-5 py-4 text-start">{t("Support")}</th>
+                    <th className="px-5 py-4 text-start">{t("Feel")}</th>
+                    <th className="px-5 py-4 text-start">{t("Best for")}</th>
                   </tr>
                 </thead>
                 <tbody>

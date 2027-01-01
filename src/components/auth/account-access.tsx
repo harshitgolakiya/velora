@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { signIn, signOut } from "next-auth/react";
 import { Heart, LogOut, MapPin, Package, UserRound } from "lucide-react";
 import { authCopy, localeFromPathname, localizedPath } from "@/lib/i18n";
+import { useUiText } from "@/lib/use-ui-text";
 
 type AccountUser = {
   name?: string | null;
@@ -33,6 +34,7 @@ export function AccountAccess({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const { tm } = useUiText();
   const [verificationEmail, setVerificationEmail] = useState("");
 
   if (user) {
@@ -80,7 +82,7 @@ export function AccountAccess({
         body: JSON.stringify({ email }),
       });
       const result = await response.json();
-      setMessage(result.message ?? copy.passwordResetSent);
+      setMessage(tm(result.message, copy.passwordResetSent));
       setSubmitting(false);
       return;
     }
@@ -100,7 +102,7 @@ export function AccountAccess({
         const fieldMessages = Object.values(result.errors?.fieldErrors ?? {})
           .flat()
           .filter(Boolean);
-        setError(fieldMessages[0] ?? result.message ?? copy.unableToCreateAccount);
+        setError(tm((fieldMessages[0] as string | undefined) ?? result.message, copy.unableToCreateAccount));
         setSubmitting(false);
         return;
       }
@@ -137,7 +139,7 @@ export function AccountAccess({
       body: JSON.stringify({ email: verificationEmail }),
     });
     const result = await response.json();
-    setMessage(result.message ?? copy.verificationResent);
+    setMessage(tm(result.message, copy.verificationResent));
     setSubmitting(false);
   }
 

@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
 import { focalObjectPosition, type GalleryPresentationMedia } from "@/lib/product-gallery-presentation";
 import { usePathname } from "next/navigation";
 import { catalogCopy, localeFromPathname } from "@/lib/i18n";
+import { useUiText } from "@/lib/use-ui-text";
 
 export function ProductGalleryViewer({
   productName,
@@ -36,29 +37,30 @@ export function ProductGalleryViewer({
 }) {
   const locale = localeFromPathname(usePathname());
   const copy = catalogCopy[locale];
+  const { t } = useUiText();
   const PrevIcon = locale === "ar" ? ChevronRight : ChevronLeft;
   const NextIcon = locale === "ar" ? ChevronLeft : ChevronRight;
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="storefront-overlay fixed inset-0 z-[100] bg-[var(--scrim)]" />
-        <Dialog.Content aria-label="Product media gallery" className="storefront-gallery-viewer fixed inset-0 z-[120] overflow-auto bg-[var(--background)]">
-          <Dialog.Title className="sr-only">{productName} full-screen image</Dialog.Title>
-          <Dialog.Description className="sr-only">Use the arrow controls or keyboard arrow keys to browse product images.</Dialog.Description>
+        <Dialog.Content aria-label={t("Product media gallery")} className="storefront-gallery-viewer fixed inset-0 z-[120] overflow-auto bg-[var(--background)]">
+          <Dialog.Title className="sr-only">{t("{product} full-screen image", { product: productName })}</Dialog.Title>
+          <Dialog.Description className="sr-only">{t("Use the arrow controls or keyboard arrow keys to browse product images.")}</Dialog.Description>
           <div className="fixed end-4 top-4 z-[103] flex gap-2">
             <button
               type="button"
               onClick={() => {
                 if (canSourceZoom) setZoomed((value) => !value);
               }}
-              aria-label={canSourceZoom ? (zoomed ? "Zoom out" : "Zoom in") : "Source image is not large enough to zoom"}
+              aria-label={canSourceZoom ? (zoomed ? t("Zoom out") : t("Zoom in")) : t("Source image is not large enough to zoom")}
               disabled={!canSourceZoom}
               className="btn btn-soft btn-icon"
             >
               {zoomed ? <ZoomOut className="size-5" /> : <ZoomIn className="size-5" />}
             </button>
             <Dialog.Close asChild>
-              <button type="button" aria-label="Close full-screen image" className="btn btn-soft btn-icon">
+              <button type="button" aria-label={t("Close full-screen image")} className="btn btn-soft btn-icon">
                 <X className="size-5" />
               </button>
             </Dialog.Close>
@@ -74,7 +76,7 @@ export function ProductGalleryViewer({
           >
             <Image
               src={activeMedia?.url ?? "/images/campaign/hero-courtyard.webp"}
-              alt={activeMedia?.altText ?? `${productName} full-screen`}
+              alt={activeMedia?.altText ?? t("{product} full-screen", { product: productName })}
               fill
               sizes={activeImageWidth ? `${activeImageWidth}px` : zoomed ? "150vw" : "100vw"}
               quality={84}

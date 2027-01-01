@@ -4,6 +4,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import Link from "next/link";
 import { UserRound, X } from "lucide-react";
 import { AccountAccess } from "@/components/auth/account-access";
+import { useUiText } from "@/lib/use-ui-text";
 
 export function AccountDialog({
   open,
@@ -14,6 +15,7 @@ export function AccountDialog({
   onOpenChange: (open: boolean) => void;
   accountHref?: string;
 }) {
+  const { t } = useUiText();
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
@@ -23,16 +25,16 @@ export function AccountDialog({
             <div className="min-w-0">
               <Dialog.Title className="display-md flex items-center gap-2">
                 <UserRound className="size-5 text-[var(--accent-text)]" />
-                Account access
+                {t("Account access")}
               </Dialog.Title>
               <Dialog.Description className="mt-1 text-sm leading-6 text-[var(--muted)]">
-                Sign in or create an account without leaving your current page.
+                {t("Sign in or create an account without leaving your current page.")}
               </Dialog.Description>
             </div>
             <Dialog.Close asChild>
               <button
                 type="button"
-                aria-label="Close account login"
+                aria-label={t("Close account login")}
                 className="storefront-action storefront-icon-button grid size-10 shrink-0 place-items-center border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--foreground)]"
               >
                 <X className="size-5" />
@@ -46,7 +48,7 @@ export function AccountDialog({
                 href={accountHref}
                 className="storefront-action mt-4 inline-flex min-h-10 items-center text-sm font-medium underline underline-offset-4 hover:text-[var(--accent-text)]"
               >
-                Open full account page
+                {t("Open full account page")}
               </Link>
             </Dialog.Close>
           </div>

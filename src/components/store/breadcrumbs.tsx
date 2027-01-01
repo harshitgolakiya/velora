@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { absoluteUrl } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { useLocalizedHref } from "@/lib/use-localized-href";
+import { useUiText } from "@/lib/use-ui-text";
 
 export interface BreadcrumbItem {
   label: string;
@@ -15,12 +16,13 @@ export interface BreadcrumbItem {
 
 export function Breadcrumbs({ items, className }: { items: BreadcrumbItem[]; className?: string }) {
   const localize = useLocalizedHref();
+  const { t } = useUiText();
   const locale = localeFromPathname(usePathname());
   const allItems: BreadcrumbItem[] = [{ label: catalogCopy[locale].home, href: "/" }, ...items];
   const Separator = locale === "ar" ? ChevronLeft : ChevronRight;
 
   return (
-    <nav aria-label="Breadcrumb" className={cn("mb-4 overflow-x-auto whitespace-nowrap sm:mb-6", className)}>
+    <nav aria-label={t("Breadcrumb")} className={cn("mb-4 overflow-x-auto whitespace-nowrap sm:mb-6", className)}>
       <ol className="flex min-h-10 items-center gap-1.5 text-sm text-[var(--muted)]">
         {allItems.map((item, index) => {
           const isLast = index === allItems.length - 1;

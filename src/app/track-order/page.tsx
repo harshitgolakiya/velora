@@ -6,10 +6,14 @@ import { authOptions } from "@/lib/auth";
 import { localizedAlternates } from "@/lib/seo";
 import { getServerSession } from "next-auth";
 import { ContextualSupport } from "@/components/store/contextual-support";
+import { getPageText, localizedMetadata } from "@/lib/page-text";
 
-export const metadata: Metadata = { alternates: localizedAlternates("/track-order") };
+export function generateMetadata(): Promise<Metadata> {
+  return localizedMetadata({ title: "Track Order" }, { alternates: localizedAlternates("/track-order") });
+}
 
 export default async function TrackOrderPage() {
+  const { t } = await getPageText();
   const session = await getServerSession(authOptions);
   const activeOrders = session?.user?.id && session.user.email
     ? await getActiveAccountOrders(session.user.id, session.user.email)
@@ -17,14 +21,14 @@ export default async function TrackOrderPage() {
 
   return (
     <section className="storefront-container py-10 sm:py-12">
-      <Breadcrumbs items={[{ label: "Track Order" }]} />
-      <h1 className="display-lg">{session?.user ? "Track your orders" : "Track order"}</h1>
+      <Breadcrumbs items={[{ label: t("Track Order") }]} />
+      <h1 className="display-lg">{session?.user ? t("Track your orders") : t("Track order")}</h1>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--muted)] sm:text-base">
         {session?.user
           ? activeOrders.length
-            ? "Follow orders that are being prepared or are currently on the way."
-            : "You have no orders currently in progress. You can still look up another order below."
-          : "Enter the order number and email used at checkout."}
+            ? t("Follow orders that are being prepared or are currently on the way.")
+            : t("You have no orders currently in progress. You can still look up another order below.")
+          : t("Enter the order number and email used at checkout.")}
       </p>
       <OrderTracker
         customerEmail={session?.user?.email ?? undefined}

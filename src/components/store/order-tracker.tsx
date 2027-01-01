@@ -7,6 +7,8 @@ import { ArrowRight, CheckCircle2, ChevronDown, Package, Search, Truck } from "l
 import { Button } from "@/components/ui/button";
 import { localeFromPathname, orderTrackerCopy } from "@/lib/i18n";
 import { getPaymentStatusLabel } from "@/lib/payment-display";
+import { useUiText } from "@/lib/use-ui-text";
+import { localizedPath } from "@/lib/i18n";
 
 function useOrderTrackerCopy() {
   const pathname = usePathname();
@@ -65,7 +67,7 @@ function LookupForm({
         <input name="email" required type="email" defaultValue={customerEmail} suppressHydrationWarning className={trackerInputClass} placeholder="you@example.com" />
       </label>
       {error ? <p role="alert" className="text-sm text-[var(--sale)]">{error}</p> : null}
-      <Button disabled={loading} className="h-12">
+      <Button type="submit" disabled={loading} className="h-12">
         <Search className="size-4" />
         {loading ? copy.findingOrder : copy.trackOrder}
       </Button>
@@ -82,6 +84,7 @@ export function OrderTracker({
 }) {
   const copy = useOrderTrackerCopy();
   const [order, setOrder] = useState<TrackedOrder | null>(initialOrders[0] ?? null);
+  const { tm, locale, dateLocale } = useUiText();
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -97,7 +100,7 @@ export function OrderTracker({
         body: JSON.stringify({ orderNumber: data.get("orderNumber"), email: data.get("email") }),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.message ?? copy.unableToTrackOrder);
+      if (!response.ok) throw new Error(tm(result.message, copy.unableToTrackOrder));
       setOrder(result.order);
     } catch (trackError) {
       setError(trackError instanceof Error ? trackError.message : copy.unableToTrackOrder);
@@ -135,7 +138,7 @@ export function OrderTracker({
                     <span className="min-w-0 flex-1">
                       <span className="block font-medium">{candidate.orderNumber}</span>
                       <span className="mt-1 block text-xs text-[var(--muted)]">
-                        {candidate.itemCount} {candidate.itemCount === 1 ? copy.item : copy.items} / {statusLabel(candidate.shipmentStatus ?? candidate.fulfillmentStatus)}
+                        {candidate.itemCount} {candidate.itemCount === 1 ? copy.item : copy.items} / {tm(statusLabel(candidate.shipmentStatus ?? candidate.fulfillmentStatus))}
                       </span>
                     </span>
                     <ArrowRight className={`size-4 shrink-0 transition motion-reduce:transition-none ${active ? "text-[var(--accent-text)]" : "text-[var(--muted)]"}`} />
@@ -174,16 +177,16 @@ export function OrderTracker({
             <div>
               <p className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">{copy.order}</p>
               <h2 className="display-md mt-1">{order.orderNumber}</h2>
-              <p className="mt-2 text-xs text-[var(--muted)]">{copy.updated} {new Date(order.updatedAt).toLocaleString("en-AE")}</p>
+              <p className="mt-2 text-xs text-[var(--muted)]">{copy.updated} {new Date(order.updatedAt).toLocaleString(dateLocale)}</p>
             </div>
-            <span className="bg-[var(--accent)] px-3 py-2 text-xs font-medium uppercase text-[var(--on-accent)]">{statusLabel(order.status)}</span>
+            <span className="bg-[var(--accent)] px-3 py-2 text-xs font-medium uppercase text-[var(--on-accent)]">{tm(statusLabel(order.status))}</span>
           </div>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
             {[
-              [CheckCircle2, copy.payment, getPaymentStatusLabel(order.paymentStatus, order.paymentProvider)],
-              [Package, copy.fulfillment, statusLabel(order.fulfillmentStatus)],
-              [Truck, copy.shipment, statusLabel(order.shipmentStatus ?? copy.notDispatched)],
+              [CheckCircle2, copy.payment, tm(getPaymentStatusLabel(order.paymentStatus, order.paymentProvider))],
+              [Package, copy.fulfillment, tm(statusLabel(order.fulfillmentStatus))],
+              [Truck, copy.shipment, order.shipmentStatus ? tm(statusLabel(order.shipmentStatus)) : statusLabel(copy.notDispatched)],
             ].map(([Icon, label, value]) => (
               <div key={label as string} className="card bg-[var(--card)] p-4">
                 <Icon className="size-5 text-[var(--accent-text)]" />
@@ -205,8 +208,8 @@ export function OrderTracker({
                 <li key={event.id} className="grid grid-cols-[24px_minmax(0,1fr)] gap-3 pb-5 last:pb-0">
                   <span className="mt-1 grid size-5 place-items-center rounded-full bg-[var(--accent)] text-xs font-medium text-[var(--on-accent)]">{index + 1}</span>
                   <span>
-                    <span className="block text-sm font-medium">{event.message ?? statusLabel(event.status)}</span>
-                    <span className="mt-1 block text-xs text-[var(--muted)]">{[event.carrier, event.trackingNo, new Date(event.createdAt).toLocaleString("en-AE")].filter(Boolean).join(" / ")}</span>
+                    <span className="block text-sm font-medium">{tm(event.message ?? statusLabel(event.status))}</span>
+                    <span className="mt-1 block text-xs text-[var(--muted)]">{[event.carrier, event.trackingNo, new Date(event.createdAt).toLocaleString(dateLocale)].filter(Boolean).join(" / ")}</span>
                   </span>
                 </li>
               ))}
@@ -218,7 +221,7 @@ export function OrderTracker({
           )}
 
           {customerEmail ? (
-            <Link href={`/account/orders/${order.orderNumber}`} className="btn btn-secondary mt-6">
+            <Link href={localizedPath(`/account/orders/${order.orderNumber}`, locale)} className="btn btn-secondary mt-6">
               {copy.viewFullOrderDetails} <ArrowRight className="size-4" />
             </Link>
           ) : null}

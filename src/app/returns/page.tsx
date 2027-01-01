@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CmsPage } from "@/components/store/cms-page";
 import { getPageContentMetadata } from "@/lib/content-cms";
 import { getReturnSettings } from "@/lib/store-settings";
+import { getPageText } from "@/lib/page-text";
 
 export function generateMetadata(): Promise<Metadata> {
   return getPageContentMetadata({
@@ -14,6 +15,7 @@ export function generateMetadata(): Promise<Metadata> {
 
 export default async function ReturnsPage() {
   const settings = await getReturnSettings();
+  const { t, tm } = await getPageText();
 
   return (
     <>
@@ -42,9 +44,9 @@ export default async function ReturnsPage() {
       />
       <section className="storefront-container-narrow -mt-8 mb-16">
         <div className="storefront-railed px-5 py-6 sm:px-6">
-          <p className="text-xs font-medium uppercase tracking-[0.08em]">Current return policy</p>
+          <p className="text-xs font-medium uppercase tracking-[0.08em]">{t("Current return policy")}</p>
           <p className="storefront-body-copy mt-2 max-w-3xl text-[var(--muted)]">
-            Eligible requests use a {settings.returnWindowDays}-day window after delivery. {settings.policySummary}
+            {t("Eligible requests use a {days}-day window after delivery.", { days: settings.returnWindowDays })} {tm(settings.policySummary)}
           </p>
         </div>
       </section>

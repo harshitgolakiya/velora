@@ -17,6 +17,8 @@ import { formatAed } from "@/lib/utils";
 import { CartRecoveryBanner, ReservationTimer } from "@/components/store/cart-status";
 import { useLocalizedHref } from "@/lib/use-localized-href";
 import { ContextualSupport } from "@/components/store/contextual-support";
+import { categoryLabel } from "@/lib/i18n-shell";
+import { useUiText } from "@/lib/use-ui-text";
 
 function useCartCopy() {
   const pathname = usePathname();
@@ -25,6 +27,8 @@ function useCartCopy() {
 
 function CartItemRow({ line }: { line: CartLine }) {
   const copy = useCartCopy();
+  const { tm, locale } = useUiText();
+  const money = (amount: number) => formatAed(amount, locale);
   const localize = useLocalizedHref();
   const [editing, setEditing] = useState(false);
   const updateQuantity = useStore((state) => state.updateQuantity);
@@ -64,7 +68,7 @@ function CartItemRow({ line }: { line: CartLine }) {
                 {line.product.name}
               </Link>
               <p className="mt-1 truncate text-sm text-[var(--muted)]">
-                {line.color} / {line.size}
+                {tm(line.color)} / {line.size}
               </p>
             </div>
             <button
@@ -114,7 +118,7 @@ function CartItemRow({ line }: { line: CartLine }) {
               ) : null}
             </div>
             <p className="shrink-0 whitespace-nowrap text-base font-medium">
-              {formatAed((line.product.salePrice ?? line.product.price) * line.quantity)}
+              {money((line.product.salePrice ?? line.product.price) * line.quantity)}
             </p>
           </div>
           {availability.allowsBackorder ? (
@@ -138,7 +142,7 @@ function CartItemRow({ line }: { line: CartLine }) {
                   className={`storefront-action size-7 border-2 hover:scale-105 ${
                     line.color === c ? "border-[var(--foreground)] ring-1 ring-[var(--foreground)]" : "border-[var(--paper)]"
                   }`}
-                  title={c}
+                  title={tm(c)}
                 />
               ))}
             </div>
@@ -177,6 +181,8 @@ function CartItemRow({ line }: { line: CartLine }) {
 function PageRecommendations() {
   const localize = useLocalizedHref();
   const copy = useCartCopy();
+  const { locale } = useUiText();
+  const money = (amount: number) => formatAed(amount, locale);
   const [products, setProducts] = useState<CartRecommendation[]>([]);
   const [loading, setLoading] = useState(true);
   const cart = useStore((state) => state.cart);
@@ -227,9 +233,9 @@ function PageRecommendations() {
             </div>
             <div className="flex flex-1 flex-col justify-between pt-3">
               <div>
-                <p className="text-xs uppercase tracking-wider text-[var(--muted)]">{prod.category}</p>
+                <p className="text-xs uppercase tracking-wider text-[var(--muted)]">{categoryLabel(locale, prod.category)}</p>
                 <h3 className="mt-1 truncate font-medium text-[var(--foreground)]">{prod.name}</h3>
-                <p className="mt-1 text-sm text-[var(--muted)]">{formatAed(prod.price)}</p>
+                <p className="mt-1 text-sm text-[var(--muted)]">{money(prod.price)}</p>
               </div>
               <Link
                 href={localize(`/product/${prod.slug}`)}
@@ -247,6 +253,8 @@ function PageRecommendations() {
 
 export default function CartPage() {
   const copy = useCartCopy();
+  const { t, tm, locale } = useUiText();
+  const money = (amount: number) => formatAed(amount, locale);
   const localize = useLocalizedHref();
   const hydrated = useStoreHydrated();
   const cart = useStore((state) => state.cart);
@@ -286,7 +294,7 @@ export default function CartPage() {
       <div className="max-w-xl">
         <p className="display-md">{copy.yourCartEmpty}</p>
         <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
-          Build your first edit from sculpting leggings, breathable bras, and warm-weather layers.
+          {t("Build your first edit from sculpting leggings, breathable bras, and warm-weather layers.")}
         </p>
       </div>
       <div className="grid gap-3 sm:justify-items-end">
@@ -297,7 +305,7 @@ export default function CartPage() {
           {copy.shopCatalog}
         </Link>
         <Link href={localize("/shop?sort=popular")} className="btn btn-link btn-sm">
-          Best sellers
+          {t("Best sellers")}
         </Link>
       </div>
     </div>
@@ -317,7 +325,7 @@ export default function CartPage() {
           {lastRemovedLine && (
             <div role="status" className="storefront-expand-in storefront-framed flex items-center justify-between px-4 py-3 text-sm">
               <span className="text-[var(--foreground)] font-medium">
-                {copy.removed} {lastRemovedLine.product.name} ({lastRemovedLine.color} / {lastRemovedLine.size})
+                {copy.removed} {lastRemovedLine.product.name} ({tm(lastRemovedLine.color)} / {lastRemovedLine.size})
               </span>
               <button
                 onClick={undoRemove}
@@ -339,7 +347,7 @@ export default function CartPage() {
                   <span>
                     {isFreeShippingUnlocked
                       ? copy.freeUaeShippingUnlocked
-                      : `${formatAed(300 - subtotal)} ${copy.toFreeUaeShipping}`}
+                      : `${money(300 - subtotal)} ${copy.toFreeUaeShipping}`}
                   </span>
                   <span>{Math.round(progress)}%</span>
                 </div>
@@ -388,7 +396,7 @@ export default function CartPage() {
                 <h2 className="mb-3 text-base font-medium">{copy.promoCouponCode}</h2>
                 {coupon ? (
                   <div role="status" className="storefront-action flex items-center justify-between border border-[var(--border)] px-4 py-2.5 text-sm text-[var(--accent-text)]">
-                    <span className="font-medium">{coupon.code} {copy.applied} (-{formatAed(coupon.discount)})</span>
+                    <span className="font-medium">{coupon.code} {copy.applied} (-{money(coupon.discount)})</span>
                     <button onClick={removeCoupon} className="font-bold text-[var(--accent-text)] underline transition hover:text-[var(--foreground)] motion-reduce:transition-none">
                       {copy.remove}
                     </button>
@@ -410,7 +418,7 @@ export default function CartPage() {
                         {copy.apply}
                       </button>
                     </div>
-                    {couponError && <p role="alert" className="mt-2 text-xs font-medium text-[var(--sale)]">{couponError}</p>}
+                    {couponError && <p role="alert" className="mt-2 text-xs font-medium text-[var(--sale)]">{tm(couponError)}</p>}
                   </div>
                 )}
               </div>
@@ -424,18 +432,18 @@ export default function CartPage() {
             <div className="mt-6 space-y-3 border-b border-[var(--border)] pb-5 text-sm text-[var(--muted)]">
               <div className="flex justify-between">
                 <span>{copy.itemsSubtotal}</span>
-                <span className="font-medium text-[var(--foreground)]">{formatAed(subtotal)}</span>
+                <span className="font-medium text-[var(--foreground)]">{money(subtotal)}</span>
               </div>
               {discount > 0 && (
                 <div className="flex justify-between text-[var(--accent-text)]">
                   <span>{copy.promoDiscount}</span>
-                  <span className="font-medium">-{formatAed(discount)}</span>
+                  <span className="font-medium">-{money(discount)}</span>
                 </div>
               )}
               <div className="flex justify-between">
                 <span>{copy.shipping}</span>
                 <span className="font-medium text-[var(--foreground)]">
-                  {shipping === 0 ? copy.free : formatAed(shipping)}
+                  {shipping === 0 ? copy.free : money(shipping)}
                 </span>
               </div>
               <p className="pt-1 text-xs leading-5 text-[var(--muted)]">{copy.shippingEstimateNote}</p>
@@ -444,7 +452,7 @@ export default function CartPage() {
             <div className="mt-4 space-y-4">
               <div className="flex justify-between text-lg font-medium">
                 <span>{copy.estimatedTotal}</span>
-                <span>{formatAed(total)}</span>
+                <span>{money(total)}</span>
               </div>
 
               {reservationExpired || reservationError ? (

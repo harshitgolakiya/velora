@@ -6,6 +6,7 @@ import { ContentBlockRenderer } from "@/components/store/content-block-renderer"
 import { authOptions } from "@/lib/auth";
 import { getActiveAccountOrders } from "@/lib/account-data";
 import { getPageContentMetadata, getPublishedPageContent, type ContentBlock } from "@/lib/content-cms";
+import { getPageText } from "@/lib/page-text";
 
 export function generateMetadata(): Promise<Metadata> {
   return getPageContentMetadata({
@@ -28,6 +29,7 @@ const fallbackBlocks: ContentBlock[] = [
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = await searchParams;
+  const { t, locale } = await getPageText();
   const session = await getServerSession(authOptions);
   const [orders, page] = await Promise.all([
     session?.user?.id && session.user.email ? getActiveAccountOrders(session.user.id, session.user.email) : [],
@@ -35,8 +37,8 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   ]);
   return (
     <section className="storefront-container-narrow py-8">
-      <Breadcrumbs items={[{ label: "Contact" }]} />
-      <ContentBlockRenderer blocks={page?.blocks.length ? page.blocks : fallbackBlocks} />
+      <Breadcrumbs items={[{ label: t("Contact") }]} />
+      <ContentBlockRenderer blocks={page?.blocks.length ? page.blocks : fallbackBlocks} locale={locale} />
       <div className="mt-8 sm:mt-10">
         <ContactForm
           activeOrders={orders.map((order) => ({ orderNumber: order.orderNumber, status: order.status }))}

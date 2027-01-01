@@ -11,6 +11,7 @@ import { enabledSorted, localText, type GlobalContent } from "@/lib/global-conte
 import { categoryLabel, collectionLabel, localeFromPathname, localizedPath, shellCopy, stripLocale } from "@/lib/i18n-shell";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
+import { useUiText } from "@/lib/use-ui-text";
 
 const navCategories = ["Tops", "Sports Bras", "Jackets", "Leggings", "Accessories"];
 
@@ -23,12 +24,12 @@ const navCollections = [
 const navFeaturedProducts = [
   {
     href: "/shop?category=Leggings",
-    name: "Performance leggings",
+    name: "Performance leggings" as const,
     image: "/images/campaign/legging-sage-back.webp",
   },
   {
     href: "/shop?category=Sports%20Bras",
-    name: "Supportive sports bras",
+    name: "Supportive sports bras" as const,
     image: "/images/campaign/bra-sage-front.webp",
   },
 ];
@@ -55,6 +56,7 @@ export function Header({ globalContent }: { globalContent: GlobalContent }) {
   const basePath = stripLocale(pathname);
   const copy = shellCopy[locale];
   const localize = (href: string) => localizedPath(href, locale);
+  const { t } = useUiText();
   const nav = enabledSorted(globalContent.primaryNavigation).map((item) => ({
     href: item.href,
     label: localText(item.label, locale),
@@ -207,7 +209,7 @@ export function Header({ globalContent }: { globalContent: GlobalContent }) {
             type="button"
             onClick={openMenu}
             className="storefront-action storefront-icon-button col-start-1 row-start-1 -ms-2.5 grid size-10 place-items-center justify-self-start xl:hidden"
-            aria-label="Open menu"
+            aria-label={t("Open menu")}
           >
             <Menu className="size-5 stroke-[1.5]" />
           </button>
@@ -279,7 +281,7 @@ export function Header({ globalContent }: { globalContent: GlobalContent }) {
                         <div className="storefront-product-media relative aspect-[4/5] bg-[var(--card)]">
                           <Image src={product.image} alt="" fill sizes="220px" className="object-cover" />
                         </div>
-                        <p className="mt-3 font-medium underline-offset-4 group-hover/card:underline">{product.name}</p>
+                        <p className="mt-3 font-medium underline-offset-4 group-hover/card:underline">{t(product.name)}</p>
                       </Link>
                     ))}
                   </div>

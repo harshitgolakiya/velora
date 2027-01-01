@@ -1,10 +1,15 @@
+"use client";
+
+import { useUiText } from "@/lib/use-ui-text";
+
 function Pulse({ className }: { className: string }) {
   return <div aria-hidden className={`skeleton animate-pulse ${className}`} />;
 }
 
 export function CheckoutRouteLoading() {
+  const { t } = useUiText();
   return (
-    <section className="storefront-container py-8 sm:py-10" aria-label="Loading checkout" aria-busy="true">
+    <section className="storefront-container py-8 sm:py-10" aria-label={t("Loading checkout")} aria-busy="true">
       <Pulse className="h-4 w-32" />
       <Pulse className="mt-5 h-11 w-64" />
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
@@ -18,8 +23,9 @@ export function CheckoutRouteLoading() {
 }
 
 export function AccountRouteLoading({ detail = false }: { detail?: boolean }) {
+  const { t } = useUiText();
   return (
-    <section className="storefront-container py-10 sm:py-12" aria-label="Loading account" aria-busy="true">
+    <section className="storefront-container py-10 sm:py-12" aria-label={t("Loading account")} aria-busy="true">
       <Pulse className="h-3 w-28" />
       <Pulse className="mt-4 h-11 w-72 max-w-full" />
       <Pulse className="mt-4 h-4 w-full max-w-lg" />

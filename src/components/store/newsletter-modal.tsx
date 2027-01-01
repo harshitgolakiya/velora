@@ -5,10 +5,12 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, Sparkles, TicketPercent, X } from "lucide-react";
 import { consentStorageKey } from "@/lib/consent-preferences";
+import { useUiText } from "@/lib/use-ui-text";
 
 export function NewsletterModal({ initialDelayMs = 8000 }: { initialDelayMs?: number }) {
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
+  const { t, tm } = useUiText();
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
 
@@ -44,9 +46,9 @@ export function NewsletterModal({ initialDelayMs = 8000 }: { initialDelayMs?: nu
     setOpen(false);
   };
   const benefits = [
-    "Limited color previews",
-    "Fit and fabric notes",
-    "Early sale access",
+    t("Limited color previews"),
+    t("Fit and fabric notes"),
+    t("Early sale access"),
   ];
 
   const handleSubmit = async (event: React.FormEvent) => {
@@ -60,16 +62,16 @@ export function NewsletterModal({ initialDelayMs = 8000 }: { initialDelayMs?: nu
       const result = await res.json();
       if (res.ok) {
         setStatus("success");
-        setFeedback(result.message);
+        setFeedback(tm(result.message));
         window.localStorage.setItem("velora-newsletter", "subscribed");
         window.setTimeout(dismiss, 2200);
       } else {
         setStatus("error");
-        setFeedback(result.message ?? "Unable to subscribe right now.");
+        setFeedback(tm(result.message, t("Unable to subscribe right now.")));
       }
     } catch {
       setStatus("error");
-      setFeedback("Unable to connect. Check your connection and try again.");
+      setFeedback(t("Unable to connect. Check your connection and try again."));
     }
   };
 
@@ -82,32 +84,32 @@ export function NewsletterModal({ initialDelayMs = 8000 }: { initialDelayMs?: nu
           style={{ backgroundColor: "var(--surface)" }}
           onEscapeKeyDown={dismiss}
         >
-          <Dialog.Title className="sr-only">Join the Velora newsletter</Dialog.Title>
+          <Dialog.Title className="sr-only">{t("Join the Velora newsletter")}</Dialog.Title>
           <Dialog.Description className="sr-only">
-            Subscribe for collection previews, stories, and limited color releases.
+            {t("Subscribe for collection previews, stories, and limited color releases.")}
           </Dialog.Description>
           <div className="relative hidden min-h-[560px] sm:block">
             <Image src="/images/campaign/campaign-sage-portrait.webp" alt="" fill sizes="320px" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[var(--ink)]/66 via-[var(--ink)]/10 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 text-[var(--paper)]">
-              <p className="eyebrow eyebrow-light">Members edit</p>
-              <p className="display-md mt-3 text-[var(--paper)]">First look, cleaner styling.</p>
+              <p className="eyebrow eyebrow-light">{t("Members edit")}</p>
+              <p className="display-md mt-3 text-[var(--paper)]">{t("First look, cleaner styling.")}</p>
             </div>
           </div>
           <div className="flex flex-col justify-center p-5 pt-16 sm:p-10">
             <Dialog.Close
-              aria-label="Close newsletter"
+              aria-label={t("Close newsletter")}
               className="btn btn-soft btn-icon btn-sm absolute end-4 top-4"
             >
               <X className="size-5" />
             </Dialog.Close>
             <p className="badge badge-outline gap-2 h-8">
               <TicketPercent className="size-3.5 text-[var(--accent-text)]" />
-              Private access
+              {t("Private access")}
             </p>
-            <h2 className="display-lg mt-5">The next movement, first.</h2>
+            <h2 className="display-lg mt-5">{t("The next movement, first.")}</h2>
             <p className="storefront-body-copy mt-4 text-[var(--muted)] sm:mt-5">
-              Collection previews, considered stories, and limited color before general release.
+              {t("Collection previews, considered stories, and limited color before general release.")}
             </p>
             <div className="mt-5 grid gap-2 sm:mt-6">
               {benefits.map((benefit) => (
@@ -124,19 +126,19 @@ export function NewsletterModal({ initialDelayMs = 8000 }: { initialDelayMs?: nu
             ) : (
               <form className="mt-7 border-b border-[var(--foreground)] transition focus-within:border-[var(--accent)] motion-reduce:transition-none sm:mt-8" onSubmit={handleSubmit}>
                 <div className="flex items-center gap-3">
-                  <label htmlFor="newsletter-modal-email" className="sr-only">Email address</label>
+                  <label htmlFor="newsletter-modal-email" className="sr-only">{t("Email address")}</label>
                   <input
                     id="newsletter-modal-email"
                     required
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Email address"
+                    placeholder={t("Email address")}
                     suppressHydrationWarning
                     className="h-12 min-w-0 flex-1 border-0 bg-transparent px-0 text-sm outline-none placeholder:text-[var(--muted)]"
                   />
                   <button type="submit" disabled={status === "loading"} className="storefront-action inline-flex min-h-10 items-center gap-2 px-2 text-xs font-medium uppercase tracking-[0.08em] disabled:opacity-50">
-                    {status === "loading" ? "Joining..." : "Join"}
+                    {status === "loading" ? t("Joining...") : t("Join")}
                     <ArrowRight className="size-4" />
                   </button>
                 </div>

@@ -7,6 +7,7 @@ import { Heart, Search, ShoppingBag, UserRound, X } from "lucide-react";
 import { LanguageSwitcher } from "@/components/store/language-switcher";
 import { categoryLabel, collectionLabel, type Locale } from "@/lib/i18n-shell";
 import { cn } from "@/lib/utils";
+import { translateText, type UiText } from "@/lib/ui-text";
 
 const navCategories = ["Tops", "Sports Bras", "Jackets", "Leggings", "Accessories"];
 
@@ -64,6 +65,7 @@ export function MobileMenu({
   openCart: () => void;
   openAccount: () => void;
 }) {
+  const t = (text: UiText) => translateText(locale, text);
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
@@ -76,11 +78,11 @@ export function MobileMenu({
             <Dialog.Title asChild>
               <Link href={localize("/")} className="storefront-wordmark">Velora</Link>
             </Dialog.Title>
-            <Dialog.Close aria-label="Close menu" className="btn btn-ghost btn-icon -me-3">
+            <Dialog.Close aria-label={t("Close menu")} className="btn btn-ghost btn-icon -me-3">
               <X className="size-5 stroke-[1.5]" />
             </Dialog.Close>
           </div>
-          <nav className="storefront-stagger mt-4 flex flex-col text-[1.875rem] leading-none tracking-[-0.025em]" aria-label="Primary mobile navigation">
+          <nav className="storefront-stagger mt-4 flex flex-col text-[1.875rem] leading-none tracking-[-0.025em]" aria-label={t("Primary mobile navigation")}>
             {nav.map((item) => (
               <Dialog.Close key={item.label} asChild>
                 <Link

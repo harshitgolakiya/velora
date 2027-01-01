@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useStore } from "@/lib/store";
+import { useUiText } from "@/lib/use-ui-text";
 
 export function ReorderButton({
   orderNumber,
@@ -13,6 +14,7 @@ export function ReorderButton({
 }) {
   const [message, setMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const { t, tm } = useUiText();
   const replaceCart = useStore((state) => state.replaceCart);
   const router = useRouter();
 
@@ -49,9 +51,9 @@ export function ReorderButton({
         disabled={loading}
         className="btn btn-primary btn-block"
       >
-        {loading ? "Checking availability" : children}
+        {loading ? t("Checking availability") : children}
       </button>
-      {message ? <p className="mt-2 text-xs leading-5 text-[var(--muted)]">{message}</p> : null}
+      {message ? <p className="mt-2 text-xs leading-5 text-[var(--muted)]">{tm(message)}</p> : null}
     </div>
   );
 }

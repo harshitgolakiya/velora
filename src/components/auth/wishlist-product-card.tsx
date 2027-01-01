@@ -5,12 +5,14 @@ import { Check, ShoppingBag } from "lucide-react";
 import type { Product } from "@/lib/catalog";
 import { useStore } from "@/lib/store";
 import { ProductCard } from "@/components/store/product-card";
+import { useUiText } from "@/lib/use-ui-text";
 
 function firstAvailableVariant(product: Product) {
   return product.variants?.find((variant) => variant.stock > 0 || variant.allowBackorder);
 }
 
 export function WishlistProductCard({ product }: { product: Product }) {
+  const { t, tm } = useUiText();
   const fallbackVariant = firstAvailableVariant(product);
   const savedIntent = useStore((state) => state.wishlistIntents[product.slug]);
   const intendedVariant = product.variants?.find((variant) => variant.id === savedIntent?.variantId)
@@ -27,13 +29,13 @@ export function WishlistProductCard({ product }: { product: Product }) {
   const unavailable = !selectedVariant || (selectedVariant.stock <= 0 && !selectedVariant.allowBackorder);
   const stockMessage = selectedVariant
     ? selectedVariant.allowBackorder && selectedVariant.stock <= 0
-      ? "Backorder available"
+      ? t("Backorder available")
       : selectedVariant.stock > 0
         ? selectedVariant.stock <= 3
-          ? `Only ${selectedVariant.stock} left`
-          : "Ready to move"
-        : "Select an available size"
-    : "Choose a color and size";
+          ? t("Only {count} left", { count: selectedVariant.stock })
+          : t("Ready to move")
+        : t("Select an available size")
+    : t("Choose a color and size");
   const addToCart = useStore((state) => state.addToCart);
   const toggleWishlist = useStore((state) => state.toggleWishlist);
   const setWishlistIntent = useStore((state) => state.setWishlistIntent);
@@ -74,19 +76,19 @@ export function WishlistProductCard({ product }: { product: Product }) {
       <div className="grid gap-2 border border-[var(--border)] bg-[var(--background)] p-3">
         <div className="grid gap-2 min-[360px]:grid-cols-2">
           <label className="grid gap-1 text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">
-            Color
+            {t("Color")}
             <select
               value={color}
               onChange={(event) => chooseColor(event.target.value)}
               className="h-10 min-w-0 border border-[var(--border)] bg-[var(--surface)] px-2 text-sm font-medium normal-case tracking-normal text-[var(--foreground)] outline-none transition focus:border-[var(--accent)] motion-reduce:transition-none"
             >
               {product.colors.map((name) => (
-                <option key={name} value={name}>{name}</option>
+                <option key={name} value={name}>{tm(name)}</option>
               ))}
             </select>
           </label>
           <label className="grid gap-1 text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">
-            Size
+            {t("Size")}
             <select
               value={size}
               onChange={(event) => chooseSize(event.target.value)}
@@ -98,7 +100,7 @@ export function WishlistProductCard({ product }: { product: Product }) {
                   value={variant.size.name}
                   disabled={variant.stock <= 0 && !variant.allowBackorder}
                 >
-                  {variant.size.name}{variant.stock <= 0 && !variant.allowBackorder ? " - out" : ""}
+                  {variant.size.name}{variant.stock <= 0 && !variant.allowBackorder ? ` - ${t("out")}` : ""}
                 </option>
               ))}
             </select>
@@ -111,7 +113,7 @@ export function WishlistProductCard({ product }: { product: Product }) {
           className="btn btn-primary"
         >
           {added ? <Check className="size-4" /> : <ShoppingBag className="size-4" />}
-          {added ? "Added" : "Move to bag"}
+          {added ? t("Added") : t("Move to bag")}
         </button>
         <p className="text-xs text-[var(--muted)]" role="status">{stockMessage}</p>
       </div>

@@ -8,10 +8,13 @@ import { getCmsCategories, getCmsCategoryDetails, getCmsCollections, getCmsProdu
 import { localizedAlternates } from "@/lib/seo";
 import { requestLocale } from "@/lib/cms";
 import { catalogCopy } from "@/lib/i18n";
+import { localizedMetadata } from "@/lib/page-text";
 
-export const metadata: Metadata = {
-  title: "Shop",
-  description: "Shop Velora premium sports bras, leggings, jackets, tops, and active essentials in AED.",
+export function generateMetadata(): Promise<Metadata> {
+  return localizedMetadata({
+    title: "Shop",
+    description: "Shop Velora premium sports bras, leggings, jackets, tops, and active essentials in AED.",
+  }, {
   alternates: localizedAlternates("/shop"),
   openGraph: {
     title: "Shop Velora",
@@ -19,7 +22,8 @@ export const metadata: Metadata = {
     url: "/shop",
     type: "website",
   },
-};
+  });
+}
 
 export default async function ShopPage() {
   const [products, categories, categoryDetails, collections, locale] = await Promise.all([

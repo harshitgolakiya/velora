@@ -4,8 +4,10 @@ import Image from "next/image";
 import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, Flag, ImagePlus, Star } from "lucide-react";
 import type { Product } from "@/lib/catalog";
+import { useUiText } from "@/lib/use-ui-text";
 
 export function ProductReviews({ product }: { product: Product }) {
+  const { t, tm, dateLocale } = useUiText();
   const [rating, setRating] = useState(5);
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
@@ -56,14 +58,14 @@ export function ProductReviews({ product }: { product: Product }) {
       body: JSON.stringify({ rating, title, body }),
     });
     const result = await response.json();
-    setMessage(result.message ?? (response.ok ? "Review submitted for moderation." : "Unable to submit review."));
+    setMessage(tm(result.message, t(response.ok ? "Review submitted for moderation." : "Unable to submit review.")));
     if (response.ok) {
       if (files.length) {
         const form = new FormData();
         files.forEach((file) => form.append("files", file));
         const uploadResponse = await fetch(`/api/products/${product.id}/reviews/media`, { method: "POST", body: form });
         const uploadResult = await uploadResponse.json();
-        setMessage(uploadResult.message ?? result.message);
+        setMessage(tm(uploadResult.message ?? result.message));
         if (uploadResponse.ok) setFiles([]);
       }
       const ownResponse = await fetch(`/api/products/${product.id}/reviews`);
@@ -77,9 +79,9 @@ export function ProductReviews({ product }: { product: Product }) {
     <section className="mt-20 border-t border-[var(--border)] pt-12" id="reviews">
       <div className={`grid gap-10 ${canReview || ownReview ? "lg:grid-cols-[minmax(0,1fr)_360px]" : ""}`}>
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">Customer reviews</p>
+          <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{t("Customer reviews")}</p>
           <h2 className="display-md mt-3">
-            {reviews.length ? `${product.rating.toFixed(1)} from ${product.reviews} ${product.reviews === 1 ? "review" : "reviews"}` : "No approved reviews yet"}
+            {reviews.length ? t(product.reviews === 1 ? "{rating} from {count} review" : "{rating} from {count} reviews", { rating: product.rating.toFixed(1), count: product.reviews }) : t("No approved reviews yet")}
           </h2>
           {reviews.length ? (
             <div className="mt-7 grid max-w-lg gap-2">
@@ -92,24 +94,24 @@ export function ProductReviews({ product }: { product: Product }) {
               ))}
             </div>
           ) : (
-            <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--muted)]">Delivered customers can submit a verified review. Reviews appear after moderation.</p>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--muted)]">{t("Delivered customers can submit a verified review. Reviews appear after moderation.")}</p>
           )}
         </div>
 
         {canReview || ownReview ? <form onSubmit={submitReview} className="card p-6">
-          <h3 className="display-md">{ownReview ? "Edit your review" : "Write a review"}</h3>
-          <p className="mt-2 text-xs leading-5 text-[var(--muted)]">Sign in with the account used for a delivered purchase. Submissions are moderated before publishing.</p>
+          <h3 className="display-md">{ownReview ? t("Edit your review") : t("Write a review")}</h3>
+          <p className="mt-2 text-xs leading-5 text-[var(--muted)]">{t("Sign in with the account used for a delivered purchase. Submissions are moderated before publishing.")}</p>
           {ownReview ? (
             <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-              <span className="storefront-panel-row border border-[var(--border)] px-2 py-1 font-medium uppercase tracking-[0.08em]">{ownReview.status}</span>
+              <span className="storefront-panel-row border border-[var(--border)] px-2 py-1 font-medium uppercase tracking-[0.08em]">{tm(ownReview.status)}</span>
               <span className="text-[var(--muted)]">
                 {ownReview.canEdit && ownReview.editableUntil
-                  ? `Editable until ${new Intl.DateTimeFormat("en-AE", { dateStyle: "medium" }).format(new Date(ownReview.editableUntil))}`
-                  : "Edit window closed"}
+                  ? t("Editable until {date}", { date: new Intl.DateTimeFormat(dateLocale, { dateStyle: "medium" }).format(new Date(ownReview.editableUntil)) })
+                  : t("Edit window closed")}
               </span>
             </div>
           ) : null}
-          <div className="mt-4 flex gap-1" role="group" aria-label="Review rating">
+          <div className="mt-4 flex gap-1" role="group" aria-label={t("Review rating")}>
             {Array.from({ length: 5 }).map((_, index) => {
               const value = index + 1;
               return (
@@ -117,7 +119,7 @@ export function ProductReviews({ product }: { product: Product }) {
                   type="button"
                   key={value}
                   onClick={() => setRating(value)}
-                  aria-label={`${value} stars`}
+                  aria-label={t("{count} stars", { count: value })}
                   aria-pressed={rating === value}
                   className="storefront-action grid size-10 place-items-center text-[var(--accent-text)] outline-none tone-black-hover focus-visible:ring-2 focus-visible:ring-[var(--foreground)] focus-visible:ring-offset-2 motion-reduce:transition-none"
                 >
@@ -126,14 +128,14 @@ export function ProductReviews({ product }: { product: Product }) {
               );
             })}
           </div>
-          <label className="mt-4 grid gap-1.5 text-sm font-medium">Review title
+          <label className="mt-4 grid gap-1.5 text-sm font-medium">{t("Review title")}
             <input required minLength={3} maxLength={100} value={title} onChange={(event) => setTitle(event.target.value)} className="field" />
           </label>
-          <label className="mt-4 grid gap-1.5 text-sm font-medium">Your review
+          <label className="mt-4 grid gap-1.5 text-sm font-medium">{t("Your review")}
             <textarea required minLength={20} maxLength={2000} rows={5} value={body} onChange={(event) => setBody(event.target.value)} className="field resize-y" />
           </label>
           <label className="mt-4 grid gap-2 text-sm font-medium">
-            <span className="inline-flex items-center gap-2"><ImagePlus className="size-4" /> Add photos <span className="font-normal text-[var(--muted)]">(up to 3)</span></span>
+            <span className="inline-flex items-center gap-2"><ImagePlus className="size-4" /> {t("Add photos")} <span className="font-normal text-[var(--muted)]">{t("(up to 3)")}</span></span>
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp"
@@ -146,11 +148,11 @@ export function ProductReviews({ product }: { product: Product }) {
           </label>
           {ownReview?.media.length ? (
             <div className="mt-3 space-y-1 text-xs text-[var(--muted)]">
-              {ownReview.media.map((media) => <p key={media.id}>{media.originalName} · {media.status.toLowerCase()}</p>)}
+              {ownReview.media.map((media) => <p key={media.id}>{media.originalName} · {tm(media.status.toLowerCase())}</p>)}
             </div>
           ) : null}
           {message ? <p role="status" className="mt-3 text-xs leading-5 text-[var(--muted)]">{message}</p> : null}
-          <button disabled={submitting || (ownReview ? !ownReview.canEdit : false)} className="btn btn-primary btn-block mt-5">{submitting ? "Submitting..." : ownReview ? "Update review" : "Submit review"}</button>
+          <button disabled={submitting || (ownReview ? !ownReview.canEdit : false)} className="btn btn-primary btn-block mt-5">{submitting ? t("Submitting...") : ownReview ? t("Update review") : t("Submit review")}</button>
         </form> : null}
       </div>
 
@@ -159,10 +161,10 @@ export function ProductReviews({ product }: { product: Product }) {
           {reviews.map((review) => (
             <article key={review.id} className="grid gap-4 py-7 sm:grid-cols-[180px_1fr]">
               <div>
-                <div className="flex" aria-label={`${review.rating} out of 5 stars`}>{Array.from({ length: 5 }).map((_, index) => <Star key={index} className={`size-3.5 ${index < review.rating ? "fill-current" : "opacity-20"}`} />)}</div>
-                <p className="mt-2 text-sm font-medium">{review.customerName ?? "Customer"}</p>
-                {review.verifiedPurchase ? <p className="mt-1 inline-flex items-center gap-1 text-xs text-[var(--accent-text)]"><CheckCircle2 className="size-3.5" /> Verified purchase</p> : null}
-                <p className="mt-2 text-xs text-[var(--muted)]">{new Intl.DateTimeFormat("en-AE", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(review.createdAt))}</p>
+                <div className="flex" aria-label={t("{count} out of 5 stars", { count: review.rating })}>{Array.from({ length: 5 }).map((_, index) => <Star key={index} className={`size-3.5 ${index < review.rating ? "fill-current" : "opacity-20"}`} />)}</div>
+                <p className="mt-2 text-sm font-medium">{review.customerName ?? t("Customer")}</p>
+                {review.verifiedPurchase ? <p className="mt-1 inline-flex items-center gap-1 text-xs text-[var(--accent-text)]"><CheckCircle2 className="size-3.5" /> {t("Verified purchase")}</p> : null}
+                <p className="mt-2 text-xs text-[var(--muted)]">{new Intl.DateTimeFormat(dateLocale, { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(review.createdAt))}</p>
               </div>
               <div>
                 <h3 className="font-medium">{review.title}</h3>
@@ -171,14 +173,14 @@ export function ProductReviews({ product }: { product: Product }) {
                   <div className="mt-5 flex flex-wrap gap-3">
                     {review.media.map((media) => (
                       <a key={media.id} href={media.url} target="_blank" rel="noreferrer" className="storefront-action relative block aspect-square w-24 overflow-hidden bg-[var(--card)]">
-                        <Image src={media.url} alt={media.altText ?? `Customer photo for ${product.name}`} fill sizes="96px" className="object-cover" />
+                        <Image src={media.url} alt={media.altText ?? t("Customer photo for {product}", { product: product.name })} fill sizes="96px" className="object-cover" />
                       </a>
                     ))}
                   </div>
                 ) : null}
                 {review.adminResponse ? (
                   <div className="storefront-panel-row mt-5 border border-[var(--border)] border-s-[3px] border-s-[var(--accent)] p-4">
-                    <p className="text-xs font-medium uppercase tracking-[0.08em]">Response from the team</p>
+                    <p className="text-xs font-medium uppercase tracking-[0.08em]">{t("Response from the team")}</p>
                     <p className="mt-1 text-sm leading-6 text-[var(--muted)]">{review.adminResponse}</p>
                   </div>
                 ) : null}
@@ -186,18 +188,18 @@ export function ProductReviews({ product }: { product: Product }) {
                   {reportingReviewId === review.id ? (
                     <div className="storefront-expand-in flex flex-wrap items-center gap-2">
                       <select value={reportReason} onChange={(event) => setReportReason(event.target.value)} className="storefront-action h-10 border border-[var(--border)] bg-[var(--background)] px-2 text-xs outline-none focus:border-[var(--accent)]">
-                        <option value="SPAM">Spam</option><option value="OFFENSIVE">Offensive content</option><option value="PRIVACY">Privacy issue</option><option value="MISLEADING">Misleading</option><option value="OTHER">Other</option>
+                        <option value="SPAM">{t("Spam")}</option><option value="OFFENSIVE">{t("Offensive content")}</option><option value="PRIVACY">{t("Privacy issue")}</option><option value="MISLEADING">{t("Misleading")}</option><option value="OTHER">{t("Other")}</option>
                       </select>
                       <button type="button" onClick={async () => {
                         const response = await fetch(`/api/reviews/${review.id}/report`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reason: reportReason }) });
                         const result = await response.json();
-                        setMessage(result.message);
+                        setMessage(tm(result.message));
                         if (response.ok) setReportingReviewId(null);
-                      }} className="btn btn-primary btn-sm">Send report</button>
-                      <button type="button" onClick={() => setReportingReviewId(null)} className="storefront-action min-h-10 px-2 text-xs underline">Cancel</button>
+                      }} className="btn btn-primary btn-sm">{t("Send report")}</button>
+                      <button type="button" onClick={() => setReportingReviewId(null)} className="storefront-action min-h-10 px-2 text-xs underline">{t("Cancel")}</button>
                     </div>
                   ) : (
-                    <button type="button" onClick={() => setReportingReviewId(review.id)} className="storefront-action inline-flex min-h-10 items-center gap-1.5 px-2 text-xs text-[var(--muted)] hover:text-[var(--foreground)]"><Flag className="size-3.5" /> Report review</button>
+                    <button type="button" onClick={() => setReportingReviewId(review.id)} className="storefront-action inline-flex min-h-10 items-center gap-1.5 px-2 text-xs text-[var(--muted)] hover:text-[var(--foreground)]"><Flag className="size-3.5" /> {t("Report review")}</button>
                   )}
                 </div>
               </div>

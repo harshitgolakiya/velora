@@ -13,6 +13,7 @@ import { getPaymentStatusLabel } from "@/lib/payment-display";
 import { formatAed } from "@/lib/utils";
 import { WishlistProductCard } from "@/components/auth/wishlist-product-card";
 import { AccountNavigation } from "@/components/auth/account-navigation";
+import { useUiText } from "@/lib/use-ui-text";
 
 export type Address = {
   id: string;
@@ -170,6 +171,7 @@ export function AccountDashboard({
   const locale = localeFromPathname(pathname);
   const copy = accountCopy[locale];
   const dateLocale = locale === "ar" ? "ar-AE" : "en-AE";
+  const { t, tm } = useUiText();
   const [name, setName] = useState(initialUser.name ?? "");
   const [profileMessage, setProfileMessage] = useState<string | null>(null);
   const [preferences, setPreferences] = useState({
@@ -263,7 +265,7 @@ export function AccountDashboard({
       })
         .then(async (response) => {
           const result = await response.json();
-          if (!response.ok) throw new Error(result.message ?? copy.unableToSaveWishlist);
+          if (!response.ok) throw new Error(tm(result.message, copy.unableToSaveWishlist));
           const intents = mapWishlistIntents(result.items);
           previousWishlistKey.current = createWishlistKey(result.slugs, intents);
           setWishlist(result.slugs, intents);
@@ -275,7 +277,7 @@ export function AccountDashboard({
     }, 350);
 
     return () => window.clearTimeout(timeout);
-  }, [setWishlist, wishlist, wishlistIntents, copy, section]);
+  }, [setWishlist, wishlist, wishlistIntents, copy, section, tm]);
 
   useEffect(() => {
     if (section !== "settings") return;
@@ -283,7 +285,7 @@ export function AccountDashboard({
     void fetch("/api/account/sessions", { cache: "no-store" })
       .then(async (response) => {
         const result = await response.json();
-        if (!response.ok) throw new Error(result.message ?? copy.unableToLoadDevices);
+        if (!response.ok) throw new Error(tm(result.message, copy.unableToLoadDevices));
         if (!cancelled) setSessions(Array.isArray(result.sessions) ? result.sessions : []);
       })
       .catch((error) => {
@@ -292,7 +294,7 @@ export function AccountDashboard({
     return () => {
       cancelled = true;
     };
-  }, [copy.unableToLoadDevices, section]);
+  }, [copy.unableToLoadDevices, section, tm]);
 
   async function saveProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -318,7 +320,7 @@ export function AccountDashboard({
     });
     const result = await response.json();
     if (!response.ok) {
-      setPreferencesMessage(result.message ?? copy.unableToSavePreferences);
+      setPreferencesMessage(tm(result.message, copy.unableToSavePreferences));
       setPendingAction(null);
       return;
     }
@@ -345,12 +347,12 @@ export function AccountDashboard({
     });
     const result = await response.json();
     if (!response.ok) {
-      setPrivacyMessage(result.message ?? copy.unableToDeleteAccount);
+      setPrivacyMessage(tm(result.message, copy.unableToDeleteAccount));
       setDeletingAccount(false);
       return;
     }
     await signOut({ redirect: false });
-    window.location.assign("/");
+    window.location.assign(localizedPath("/", locale));
   }
 
   async function saveFitPreferences(event: FormEvent<HTMLFormElement>) {
@@ -367,7 +369,7 @@ export function AccountDashboard({
     });
     const result = await response.json();
     if (!response.ok) {
-      setFitMessage(result.message ?? copy.unableToSaveFitPreferences);
+      setFitMessage(tm(result.message, copy.unableToSaveFitPreferences));
       setPendingAction(null);
       return;
     }
@@ -403,7 +405,7 @@ export function AccountDashboard({
     );
     const result = await response.json();
     if (!response.ok) {
-      setAddressMessage(result.message ?? copy.unableToSaveAddress);
+      setAddressMessage(tm(result.message, copy.unableToSaveAddress));
       setPendingAction(null);
       return;
     }
@@ -435,7 +437,7 @@ export function AccountDashboard({
     });
     const result = await response.json();
     if (!response.ok) {
-      setSessionsMessage(result.message ?? copy.unableToRevokeDevice);
+      setSessionsMessage(tm(result.message, copy.unableToRevokeDevice));
       return;
     }
     setSessions((current) =>
@@ -466,7 +468,7 @@ export function AccountDashboard({
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--muted)]">
                 {activeOrder
-                  ? `${readableStatus(activeOrder.fulfillmentStatus)} · ${activeOrder.itemCount} ${copy.items} · ${formatAed(activeOrder.total)}`
+                  ? `${tm(readableStatus(activeOrder.fulfillmentStatus))} · ${activeOrder.itemCount} ${copy.items} · ${formatAed(activeOrder.total, locale)}`
                   : initialOrders.length
                     ? copy.noActiveOrders
                     : copy.firstOrderHint}
@@ -535,9 +537,9 @@ export function AccountDashboard({
                       </p>
                     </div>
                     <span className={`w-fit  px-2.5 py-1 text-xs font-medium uppercase ${statusClass(order.status)}`}>
-                      {readableStatus(order.status)}
+                      {tm(readableStatus(order.status))}
                     </span>
-                    <span className="col-span-2 font-medium sm:col-span-1">{formatAed(order.total)}</span>
+                    <span className="col-span-2 font-medium sm:col-span-1">{formatAed(order.total, locale)}</span>
                   </summary>
                   <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out group-open:grid-rows-[1fr] motion-reduce:transition-none">
                     <div className="min-h-0 overflow-hidden px-4 sm:px-5">
@@ -546,14 +548,14 @@ export function AccountDashboard({
                           <div key={`${order.id}-${index}`} className="flex justify-between gap-4 text-sm">
                             <div>
                               <p>{item.title} × {item.quantity}</p>
-                              <p className="text-xs text-[var(--muted)]">{item.color} / {item.size}</p>
+                              <p className="text-xs text-[var(--muted)]">{tm(item.color)} / {item.size}</p>
                             </div>
-                            <span>{formatAed(item.unitPrice * item.quantity)}</span>
+                            <span>{formatAed(item.unitPrice * item.quantity, locale)}</span>
                           </div>
                         ))}
                         <div className="mt-4 grid gap-2 text-xs text-[var(--muted)] sm:grid-cols-2">
-                          <p>{copy.fulfillment}: {readableStatus(order.fulfillmentStatus)}</p>
-                          <p>{copy.payment}: {getPaymentStatusLabel(order.paymentStatus, order.paymentProvider)}</p>
+                          <p>{copy.fulfillment}: {tm(readableStatus(order.fulfillmentStatus))}</p>
+                          <p>{copy.payment}: {tm(getPaymentStatusLabel(order.paymentStatus, order.paymentProvider))}</p>
                           <p>{copy.tracking}: {order.trackingNo ?? copy.pending}</p>
                         </div>
                         <div className="mt-5 flex flex-wrap gap-3">
@@ -603,12 +605,12 @@ export function AccountDashboard({
                   <article key={request.id} className="p-4 sm:p-5">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
-                        <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">{readableStatus(request.resolution)}</p>
+                        <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--accent-text)]">{tm(readableStatus(request.resolution))}</p>
                         <h3 className="mt-1 font-medium">{copy.order} {request.orderNumber}</h3>
                         <p className="mt-1 text-xs text-[var(--muted)]">{request.reason} / {copy.submitted} {new Intl.DateTimeFormat(dateLocale, { dateStyle: "medium" }).format(new Date(request.createdAt))}</p>
                       </div>
                       <span className={`px-2.5 py-1 text-xs font-medium uppercase ${request.status === "REJECTED" ? "text-[var(--sale)] ring-1 ring-[var(--border)]" : "bg-[var(--hover)] text-[var(--foreground)] ring-1 ring-[var(--border)]"}`}>
-                        {readableStatus(request.status)}
+                        {tm(readableStatus(request.status))}
                       </span>
                     </div>
 
@@ -628,7 +630,7 @@ export function AccountDashboard({
                         <div key={`${request.id}-${index}`} className="text-sm">
                           <p className="font-medium">{item.title} × {item.quantity}</p>
                           <p className="mt-1 text-xs text-[var(--muted)]">
-                            {item.color} / {item.originalSize}{item.requestedSize ? ` -> ${item.requestedSize}` : ""}
+                            {tm(item.color)} / {item.originalSize}{item.requestedSize ? ` -> ${item.requestedSize}` : ""}
                           </p>
                         </div>
                       ))}
@@ -704,7 +706,7 @@ export function AccountDashboard({
                   <p className="font-medium">{address.name}</p>
                   <p className="mt-2 leading-6 text-[var(--muted)]">
                     {address.line1}{address.line2 ? <><br />{address.line2}</> : null}<br />
-                    {address.city}, {address.country}<br />
+                    {tm(address.city)}, {tm(address.country)}<br />
                     {address.phone}
                   </p>
                   <div className="mt-4 flex gap-3">
@@ -816,7 +818,7 @@ export function AccountDashboard({
           <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{copy.fitPreferencesBody}</p>
           <form onSubmit={(event) => void saveFitPreferences(event)} className="mt-5 grid gap-3">
             <label className="grid gap-1.5 text-sm font-medium">{copy.preferredSize}
-              <input value={fitPreferences.preferredSize} onChange={(event) => setFitPreferences((current) => ({ ...current, preferredSize: event.target.value }))} placeholder="e.g. M, XL, One Size" className={formFieldClass} />
+              <input value={fitPreferences.preferredSize} onChange={(event) => setFitPreferences((current) => ({ ...current, preferredSize: event.target.value }))} placeholder={t("e.g. M, XL, One Size")} className={formFieldClass} />
             </label>
             <label className="grid gap-1.5 text-sm font-medium">{copy.preferredFit}
               <select value={fitPreferences.fitPreference} onChange={(event) => setFitPreferences((current) => ({ ...current, fitPreference: event.target.value }))} className={formFieldClass}>
@@ -847,7 +849,7 @@ export function AccountDashboard({
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <p className="text-sm font-medium">
-                        {item.deviceLabel}{item.current ? ` / ${copy.thisDevice}` : ""}
+                        {tm(item.deviceLabel)}{item.current ? ` / ${copy.thisDevice}` : ""}
                       </p>
                       <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
                         {copy.lastActive} {new Intl.DateTimeFormat(dateLocale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(item.lastSeenAt))}

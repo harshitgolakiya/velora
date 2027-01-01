@@ -7,6 +7,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import type { Product } from "@/lib/catalog";
 import { ProductCard } from "./product-card";
 import { useLocalizedHref } from "@/lib/use-localized-href";
+import { useUiText } from "@/lib/use-ui-text";
 
 const storageKey = "velora-recently-viewed";
 
@@ -18,6 +19,7 @@ export function RecentlyViewedProducts({
   products: Product[];
 }) {
   const localize = useLocalizedHref();
+  const { t } = useUiText();
   const [recentSlugs, setRecentSlugs] = useState<string[]>([]);
   const [viewportRef, carousel] = useEmblaCarousel({ align: "start", containScroll: "trimSnaps" });
   const [canPrevious, setCanPrevious] = useState(false);
@@ -68,18 +70,18 @@ export function RecentlyViewedProducts({
         <div>
           <p className="eyebrow eyebrow-muted inline-flex items-center gap-2">
             <Clock3 className="size-3.5 text-[var(--accent-text)]" />
-            Your edit
+            {t("Your edit")}
           </p>
-          <h2 className="display-md mt-3">Recently viewed</h2>
+          <h2 className="display-md mt-3">{t("Recently viewed")}</h2>
           <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--muted)]">
-            Pick up where you left off, with the same color controls and saved preferences.
+            {t("Pick up where you left off, with the same color controls and saved preferences.")}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" aria-label="Previous recently viewed products" disabled={!canPrevious} onClick={() => carousel?.scrollPrev()} className="btn btn-soft btn-icon"><ChevronLeft className="size-4" /></button>
-          <button type="button" aria-label="Next recently viewed products" disabled={!canNext} onClick={() => carousel?.scrollNext()} className="btn btn-soft btn-icon"><ChevronRight className="size-4" /></button>
+          <button type="button" aria-label={t("Previous recently viewed products")} disabled={!canPrevious} onClick={() => carousel?.scrollPrev()} className="btn btn-soft btn-icon"><ChevronLeft className="size-4" /></button>
+          <button type="button" aria-label={t("Next recently viewed products")} disabled={!canNext} onClick={() => carousel?.scrollNext()} className="btn btn-soft btn-icon"><ChevronRight className="size-4" /></button>
           <Link href={localize("/shop")} className="btn btn-secondary btn-sm ms-2">
-            Continue shopping
+            {t("Continue shopping")}
             <ArrowRight className="size-4" />
           </Link>
         </div>

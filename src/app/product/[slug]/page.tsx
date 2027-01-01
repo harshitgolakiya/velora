@@ -14,6 +14,8 @@ import { getProductRecommendations } from "@/lib/product-recommendations";
 import { getRecommendationSettings } from "@/lib/store-settings";
 import { buildReviewStructuredData } from "@/lib/review-presentation";
 import { absoluteUrl, localizedAlternates, primaryImage, productJsonLd } from "@/lib/seo";
+import { getPageText } from "@/lib/page-text";
+import { categoryLabel } from "@/lib/i18n-shell";
 
 const getProductForPage = cache((slug: string) => getCmsProduct(slug));
 const getProductsForStaticParams = cache(() => getCmsProducts("en"));
@@ -57,6 +59,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { t, locale } = await getPageText();
   const { slug } = await params;
   const [product, recommendationSettings] = await Promise.all([
     getProductForPage(slug),
@@ -93,8 +96,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <Breadcrumbs
         className="hidden sm:block"
         items={[
-          { label: "Shop", href: "/shop" },
-          { label: product.category, href: "/shop" },
+          { label: t("Shop"), href: "/shop" },
+          { label: categoryLabel(locale, product.category), href: "/shop" },
           { label: product.name },
         ]}
       />
@@ -110,7 +113,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div className="mt-16 scroll-mt-28 lg:mt-24">
         {recommendationSettings.enabled ? (
           <>
-            <h2 className="display-lg">You may also like</h2>
+            <h2 className="display-lg">{t("You may also like")}</h2>
             <DeferredRecommendationRail
               sourceProductId={product.id}
               products={

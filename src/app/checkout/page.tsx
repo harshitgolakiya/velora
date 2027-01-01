@@ -5,11 +5,11 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getCheckoutSettings } from "@/lib/store-settings";
 import { ContextualSupport } from "@/components/store/contextual-support";
+import { localizedMetadata } from "@/lib/page-text";
 
-export const metadata: Metadata = {
-  title: "Checkout",
-  robots: { index: false, follow: false },
-};
+export function generateMetadata(): Promise<Metadata> {
+  return localizedMetadata({ title: "Checkout" }, { robots: { index: false, follow: false } });
+}
 
 export default async function CheckoutPage({
   searchParams,

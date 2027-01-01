@@ -7,9 +7,11 @@ import { Check, Heart, LoaderCircle, Minus, PackageCheck, Plus, Ruler, ShieldChe
 import type { Product } from "@/lib/catalog";
 import { formatCartReservationError } from "@/lib/cart-ui";
 import { cartCopy, localeFromPathname, localizedPath, productCopy } from "@/lib/i18n";
+import { categoryLabel } from "@/lib/i18n-shell";
 import { useStore } from "@/lib/store";
 import { cn, formatAed } from "@/lib/utils";
 import { getVariantAvailability } from "@/lib/variant-availability";
+import { useUiText } from "@/lib/use-ui-text";
 
 const fallbackColorHex: Record<string, string> = {
   Black: "#2C2824",
@@ -40,6 +42,7 @@ export function ProductActions({
   const pathname = usePathname();
   const locale = localeFromPathname(pathname);
   const copy = productCopy[locale];
+  const { t, tm } = useUiText();
   const cartLabels = cartCopy[locale];
   const [internalSize, setInternalSize] = useState(product.sizes[0]);
   const [internalColor, setInternalColor] = useState(product.colors[0]);
@@ -73,7 +76,7 @@ export function ProductActions({
   const effectiveQty = Math.min(qty, maxSelectableQty);
   const backorderMessage =
     selectedVariant?.backorderMessage?.trim() ||
-    (selectedVariant?.backorderShipsAt ? `Ships after ${new Date(selectedVariant.backorderShipsAt).toLocaleDateString()}.` : copy.backorderNote);
+    (selectedVariant?.backorderShipsAt ? t("Ships after {date}.", { date: new Date(selectedVariant.backorderShipsAt).toLocaleDateString(locale === "ar" ? "ar-AE" : undefined) }) : copy.backorderNote);
   const unitPrice = product.salePrice ?? product.price;
   const mobileBarPrice = formatAed(unitPrice * effectiveQty, locale);
   const confidenceItems = [
@@ -139,8 +142,8 @@ export function ProductActions({
         body: JSON.stringify({ type: "BACK_IN_STOCK", email: alertEmail, productId: product.id, variantId: selectedVariant?.id }),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.message ?? copy.unableToSaveAlert);
-      setAlertMessage(result.message ?? copy.alertSaved);
+      if (!response.ok) throw new Error(tm(result.message, copy.unableToSaveAlert));
+      setAlertMessage(tm(result.message, copy.alertSaved));
       setAlertState(result.created === false ? "existing" : "success");
     } catch (error) {
       setAlertMessage(error instanceof Error ? error.message : copy.unableToSaveAlert);
@@ -159,8 +162,8 @@ export function ProductActions({
         body: JSON.stringify({ type: "BACK_IN_STOCK", email: alertEmail, productId: product.id, variantId: selectedVariant?.id }),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.message ?? copy.unableToRemoveAlert);
-      setAlertMessage(result.message);
+      if (!response.ok) throw new Error(tm(result.message, copy.unableToRemoveAlert));
+      setAlertMessage(tm(result.message));
       setAlertState("idle");
     } catch (error) {
       setAlertMessage(error instanceof Error ? error.message : copy.unableToRemoveAlert);
@@ -214,7 +217,7 @@ export function ProductActions({
       <div>
         <div className={sectionLabel}>
           <span className="font-medium">{copy.color}</span>
-          <span className="text-[var(--muted)]">{color}</span>
+          <span className="text-[var(--muted)]">{tm(color)}</span>
         </div>
         <div className="-ms-1 mt-2 flex flex-wrap gap-1" role="group" aria-label={copy.chooseColor}>
           {product.colors.map((name) => {
@@ -224,7 +227,7 @@ export function ProductActions({
                 type="button"
                 key={name}
                 onClick={() => selectColor(name)}
-                aria-label={`${copy.select} ${name}`}
+                aria-label={`${copy.select} ${tm(name)}`}
                 aria-pressed={color === name}
                 title={name}
                 className="swatch focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
@@ -254,7 +257,7 @@ export function ProductActions({
               <Dialog.Content className="storefront-drawer-right storefront-panel fixed inset-y-0 end-0 z-[110] w-full max-w-lg overflow-y-auto bg-[var(--surface)] p-6 text-[var(--foreground)] sm:p-8">
                 <div className="flex items-start justify-between gap-5">
                   <div>
-                    <Dialog.Title className="display-md">{product.category} {copy.sizeGuide.toLowerCase()}</Dialog.Title>
+                    <Dialog.Title className="display-md">{locale === "ar" ? `${copy.sizeGuide}: ${categoryLabel(locale, product.category)}` : `${product.category} ${copy.sizeGuide.toLowerCase()}`}</Dialog.Title>
                     <Dialog.Description className="mt-3 text-sm leading-6 text-[var(--muted)]">{copy.sizeGuideDescription}</Dialog.Description>
                   </div>
                   <Dialog.Close aria-label={copy.closeSizeGuide} className="btn btn-soft btn-icon btn-sm shrink-0">
@@ -314,7 +317,7 @@ export function ProductActions({
       {availability.needsRecovery ? (
         <div className="card p-4 text-sm leading-6">
           <p className="font-medium">
-            {copy.size} {size} {copy.selectedUnavailable} {color}.
+            {copy.size} {size} {copy.selectedUnavailable} {tm(color)}.
           </p>
           {availability.availableSizesForColor.length ? (
             <div className="mt-3">
@@ -333,7 +336,7 @@ export function ProductActions({
               <p className="text-[var(--muted)]">{copy.sameSizeAvailable}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {availability.sameSizeAlternativeColors.map((name) => (
-                  <button type="button" key={name} aria-label={`Select ${name} in size ${size}`} onClick={() => selectColor(name, size)} className="chip chip-sm">
+                  <button type="button" key={name} aria-label={t("Select {color} in size {size}", { color: tm(name), size })} onClick={() => selectColor(name, size)} className="chip chip-sm">
                     {name}
                   </button>
                 ))}
@@ -382,9 +385,9 @@ export function ProductActions({
           {outOfStock ? (
             <p className="note-warn">{copy.outOfStockNote}</p>
           ) : lowStock ? (
-            <p className="note-warn">{copy.onlyLeftIn} {stockLimit} {copy.leftInPrefix} {color}, {copy.sizePrefix} {effectiveSize}.</p>
+            <p className="note-warn">{copy.onlyLeftIn} {stockLimit} {copy.leftInPrefix} {tm(color)}, {copy.sizePrefix} {effectiveSize}.</p>
           ) : canBackorder ? (
-            <p className="note-warn">{backorderMessage}{backorderCapacity != null ? ` ${backorderCapacity} available for backorder.` : null}</p>
+            <p className="note-warn">{backorderMessage}{backorderCapacity != null ? ` ${t("{count} available for backorder.", { count: backorderCapacity })}` : null}</p>
           ) : (
             <p className="note-ok inline-flex items-center gap-1.5"><Check className="size-3.5" /> {copy.inStockReady}</p>
           )}
@@ -446,12 +449,12 @@ export function ProductActions({
         data-visible={stickyBar ? "true" : "false"}
         aria-hidden={!stickyBar}
         inert={!stickyBar}
-        aria-label="Mobile purchase summary"
+        aria-label={t("Mobile purchase summary")}
       >
         <div className="mb-2 flex items-center justify-between gap-4">
           <button type="button" onClick={() => controlsRef.current?.scrollIntoView({ block: "start", behavior: "smooth" })} className="min-w-0 text-left">
             <span className="block truncate text-sm font-medium">{product.name}</span>
-            <span className="block truncate text-xs text-[var(--muted)]">{color} / {effectiveSize}{effectiveQty > 1 ? ` / Qty ${effectiveQty}` : ""}</span>
+            <span className="block truncate text-xs text-[var(--muted)]">{tm(color)} / {effectiveSize}{effectiveQty > 1 ? ` / ${t("Qty {count}", { count: effectiveQty })}` : ""}</span>
           </button>
           <span className="shrink-0 text-sm font-medium">{mobileBarPrice}</span>
         </div>
@@ -470,7 +473,7 @@ export function ProductActions({
         <div className="storefront-container flex items-center gap-5">
           <div className="min-w-0">
             <p className="truncate font-medium">{product.name}</p>
-            <p className="text-xs text-[var(--muted)]">{color} / {effectiveSize}</p>
+            <p className="text-xs text-[var(--muted)]">{tm(color)} / {effectiveSize}</p>
           </div>
           <p className="ms-auto text-sm font-medium">{formatAed(unitPrice, locale)}</p>
           <button type="button" onClick={addSelectedVariant} disabled={outOfStock || status === "adding"} className="btn btn-primary min-w-48">

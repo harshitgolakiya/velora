@@ -7,6 +7,7 @@ import { getPublishedGlobalContent } from "@/lib/global-content-store";
 import { dirForLocale, type Locale } from "@/lib/i18n";
 import { localizedAlternates, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
+import { getPageText } from "@/lib/page-text";
 
 const hostGrotesk = Host_Grotesk({
   subsets: ["latin"],
@@ -42,7 +43,7 @@ const themeInitScript = `
 })();
 `;
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://velora.ae"),
   alternates: localizedAlternates("/"),
   title: {
@@ -72,6 +73,15 @@ export const metadata: Metadata = {
     images: ["/images/campaign/hero-courtyard.webp"],
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getPageText();
+  return {
+    ...baseMetadata,
+    title: { default: t("Velora | Premium Activewear"), template: "%s | Velora" },
+    description: t("Premium activewear for workouts, Pilates, yoga, tennis, active days, and everyday movement."),
+  };
+}
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const locale = ((await headers()).get("x-velora-locale") === "ar" ? "ar" : "en") satisfies Locale;

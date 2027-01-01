@@ -13,13 +13,15 @@ import { localizedSearchablePages, searchStore, suggestSearchQuery } from "@/lib
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { localizedPath, searchCopy, type Locale } from "@/lib/i18n";
+import { categoryLabel } from "@/lib/i18n-shell";
+import { localizedMetadata } from "@/lib/page-text";
 
-export const metadata: Metadata = {
-  title: "Search",
-  description: "Search products, categories, collections, colors, and materials.",
-  alternates: localizedAlternates("/search"),
-  robots: { index: false, follow: true },
-};
+export function generateMetadata(): Promise<Metadata> {
+  return localizedMetadata(
+    { title: "Search", description: "Search products, categories, collections, colors, and materials." },
+    { alternates: localizedAlternates("/search"), robots: { index: false, follow: true } },
+  );
+}
 
 export default async function SearchPage({
   searchParams,
@@ -69,7 +71,7 @@ export default async function SearchPage({
                 position={index}
                 className="storefront-action inline-flex min-h-10 items-center border border-[var(--border)] px-3 text-sm tone-black-hover"
               >
-                {category}
+                {categoryLabel(locale, category)}
               </SearchResultLink>
             ))}
             {results.collections.map((collection, index) => (
@@ -126,7 +128,7 @@ export default async function SearchPage({
                 position={index}
                 className="storefront-action inline-flex min-h-10 items-center border border-[var(--border)] px-4 text-sm tone-black-hover"
               >
-                {category}
+                {categoryLabel(locale, category)}
               </SearchResultLink>
             ))}
             <Link href={localize("/shop")} className="storefront-action inline-flex min-h-10 items-center bg-[var(--accent)] px-5 text-sm text-[var(--on-accent)]">
