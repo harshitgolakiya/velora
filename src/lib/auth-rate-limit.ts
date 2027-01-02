@@ -3,6 +3,9 @@ type Entry = {
   resetAt: number;
 };
 
+/** Sign-in error code that tells the forms the limit was reached, not that the password was wrong. */
+export const SIGN_IN_LIMIT_ERROR = "TooManySignInAttempts";
+
 const attempts = new Map<string, Entry>();
 
 export function checkAuthRateLimit(
@@ -27,6 +30,10 @@ export function checkAuthRateLimit(
     remaining: Math.max(0, limit - current.count),
     resetAt: current.resetAt,
   };
+}
+
+export function clearAuthRateLimit(key: string) {
+  attempts.delete(key.toLowerCase().trim());
 }
 
 export function clearAuthRateLimits() {

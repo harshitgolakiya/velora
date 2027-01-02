@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { signIn, signOut } from "next-auth/react";
 import { Heart, LogOut, MapPin, Package, UserRound } from "lucide-react";
+import { SIGN_IN_LIMIT_ERROR } from "@/lib/auth-rate-limit";
 import { authCopy, localeFromPathname, localizedPath } from "@/lib/i18n";
 import { useUiText } from "@/lib/use-ui-text";
 import { usePageReady } from "@/lib/use-page-ready";
@@ -124,7 +125,7 @@ export function AccountAccess({
       redirect: false,
     });
     if (!result?.ok) {
-      setError(copy.incorrectCredentials);
+      setError(result?.error === SIGN_IN_LIMIT_ERROR ? copy.tooManySignInAttempts : copy.incorrectCredentials);
       setSubmitting(false);
       return;
     }

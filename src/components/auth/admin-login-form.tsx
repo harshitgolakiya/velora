@@ -3,6 +3,8 @@
 import { useState, type FormEvent } from "react";
 import { signIn } from "next-auth/react";
 import { Eye, EyeOff, LockKeyhole } from "lucide-react";
+import { SIGN_IN_LIMIT_ERROR } from "@/lib/auth-rate-limit";
+import { authCopy } from "@/lib/i18n";
 import { usePageReady } from "@/lib/use-page-ready";
 
 export function AdminLoginForm({ callbackUrl = "/admin" }: { callbackUrl?: string }) {
@@ -24,7 +26,7 @@ export function AdminLoginForm({ callbackUrl = "/admin" }: { callbackUrl?: strin
     });
 
     if (!result?.ok) {
-      setError("The email or password is incorrect.");
+      setError(result?.error === SIGN_IN_LIMIT_ERROR ? authCopy.en.tooManySignInAttempts : authCopy.en.incorrectCredentials);
       setSubmitting(false);
       return;
     }

@@ -5,7 +5,7 @@ import FacebookProvider from "next-auth/providers/facebook";
 import GoogleProvider from "next-auth/providers/google";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
-import { checkAuthRateLimit } from "./auth-rate-limit";
+import { checkAuthRateLimit, clearAuthRateLimit, SIGN_IN_LIMIT_ERROR } from "./auth-rate-limit";
 import { passwordSchema } from "./password-policy";
 import { prisma } from "./prisma";
 
@@ -59,7 +59,9 @@ export const authOptions: NextAuthOptions = {
       async authorize(credentials) {
         const parsed = credentialsSchema.safeParse(credentials);
         if (!parsed.success) return null;
-        if (!checkAuthRateLimit(`signin:${parsed.data.email}`).allowed) return null;
+        // Count the try before checking the password, so simultaneous guesses cannot pass the limit.
+        const rateLimitKey = `signin:${parsed.data.email}`;
+        if (!checkAuthRateLimit(rateLimitKey).allowed) throw new Error(SIGN_IN_LIMIT_ERROR);
 
         const user = await prisma.user.findUnique({
           where: { email: parsed.data.email },
@@ -70,6 +72,8 @@ export const authOptions: NextAuthOptions = {
 
         const valid = await bcrypt.compare(parsed.data.password, user.passwordHash);
         if (!valid) return null;
+
+        clearAuthRateLimit(rateLimitKey);
 
         return { id: user.id, email: user.email, name: user.name, role: user.role };
       },
