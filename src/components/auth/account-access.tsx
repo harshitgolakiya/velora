@@ -6,6 +6,7 @@ import { signIn, signOut } from "next-auth/react";
 import { Heart, LogOut, MapPin, Package, UserRound } from "lucide-react";
 import { authCopy, localeFromPathname, localizedPath } from "@/lib/i18n";
 import { useUiText } from "@/lib/use-ui-text";
+import { usePageReady } from "@/lib/use-page-ready";
 
 type AccountUser = {
   name?: string | null;
@@ -35,6 +36,7 @@ export function AccountAccess({
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const { tm } = useUiText();
+  const pageReady = usePageReady();
   const [verificationEmail, setVerificationEmail] = useState("");
 
   if (user) {
@@ -182,7 +184,7 @@ export function AccountAccess({
           </button>
         ))}
       </div>
-      <form onSubmit={submit} className="mt-6 grid gap-4">
+      <form method="post" onSubmit={submit} className="mt-6 grid gap-4">
         {mode === "signin" && socialProviders.length ? (
           <div className="grid gap-2">
             {socialProviders.map((provider) => (
@@ -218,7 +220,7 @@ export function AccountAccess({
         ) : null}
         {error ? <p role="alert" className="text-sm text-[var(--sale)]">{error}</p> : null}
         {message ? <p role="status" className="text-sm leading-6 text-[var(--muted)]">{message}</p> : null}
-        <button disabled={submitting} className="btn btn-primary">
+        <button disabled={!pageReady || submitting} className="btn btn-primary">
           {submitting ? copy.pleaseWait : mode === "signin" ? copy.signIn : mode === "register" ? copy.createAccount : copy.sendResetLink}
         </button>
         {mode === "signin" ? (

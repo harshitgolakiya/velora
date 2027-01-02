@@ -3,8 +3,10 @@
 import { useState, type FormEvent } from "react";
 import { signIn } from "next-auth/react";
 import { Eye, EyeOff, LockKeyhole } from "lucide-react";
+import { usePageReady } from "@/lib/use-page-ready";
 
 export function AdminLoginForm({ callbackUrl = "/admin" }: { callbackUrl?: string }) {
+  const pageReady = usePageReady();
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -31,7 +33,7 @@ export function AdminLoginForm({ callbackUrl = "/admin" }: { callbackUrl?: strin
   }
 
   return (
-    <form onSubmit={submit} className="mt-8 grid gap-5">
+    <form method="post" onSubmit={submit} className="mt-8 grid gap-5">
       <label className="grid gap-2 text-sm font-medium">
         Email address
         <input
@@ -64,7 +66,7 @@ export function AdminLoginForm({ callbackUrl = "/admin" }: { callbackUrl?: strin
       </label>
       {error ? <p role="alert" className="text-sm text-[var(--sale)]">{error}</p> : null}
       <button
-        disabled={submitting}
+        disabled={!pageReady || submitting}
         className="btn btn-primary"
       >
         <LockKeyhole className="size-4" />

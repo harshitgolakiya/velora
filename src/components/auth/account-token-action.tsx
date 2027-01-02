@@ -4,11 +4,13 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { useUiText } from "@/lib/use-ui-text";
 import { useLocalizedHref } from "@/lib/use-localized-href";
+import { usePageReady } from "@/lib/use-page-ready";
 
 export function AccountTokenAction({ mode, token }: { mode: "verify" | "reset"; token: string }) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(mode === "verify" ? "loading" : "idle");
   const [message, setMessage] = useState<string>(mode === "verify" ? "Verifying your email address..." : "");
   const { t, tm } = useUiText();
+  const pageReady = usePageReady();
   const localize = useLocalizedHref();
 
   useEffect(() => {
@@ -64,7 +66,7 @@ export function AccountTokenAction({ mode, token }: { mode: "verify" | "reset"; 
       <p className="eyebrow eyebrow-muted">{t("Account security")}</p>
       <h1 className="display-md mt-3">{mode === "verify" ? t("Email verification") : t("Choose a new password")}</h1>
       {mode === "reset" && status !== "success" ? (
-        <form onSubmit={resetPassword} className="mt-6 grid gap-4">
+        <form method="post" onSubmit={resetPassword} className="mt-6 grid gap-4">
           <label className="grid gap-2 text-sm font-medium">
             {t("New password")}
             <input required name="password" type="password" autoComplete="new-password" className="storefront-action h-12 border border-[var(--border)] bg-[var(--background)] px-4 outline-none transition focus:border-[var(--accent)] motion-reduce:transition-none" />
@@ -74,7 +76,7 @@ export function AccountTokenAction({ mode, token }: { mode: "verify" | "reset"; 
             <input required name="confirmation" type="password" autoComplete="new-password" className="storefront-action h-12 border border-[var(--border)] bg-[var(--background)] px-4 outline-none transition focus:border-[var(--accent)] motion-reduce:transition-none" />
           </label>
           <p className="text-xs leading-5 text-[var(--muted)]">{t("Use 12+ characters with uppercase, lowercase, number, and symbol.")}</p>
-          <button disabled={status === "loading"} className="btn btn-primary">
+          <button disabled={!pageReady || status === "loading"} className="btn btn-primary">
             {status === "loading" ? t("Updating") : t("Update password")}
           </button>
         </form>
