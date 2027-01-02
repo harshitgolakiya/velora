@@ -7,7 +7,8 @@ import type { ContentBlock } from "@/lib/content-cms";
 
 type Version = { id: string; version: number; createdBy: string; createdAt: string; status: string };
 type EditablePage = { id: string; slug: string; title: string; summary?: string; body: string; blocks: ContentBlock[]; contentType: string; status: string; locale: string; seoTitle?: string; seoDescription?: string; socialImage?: string; scheduledAt?: string; versions: Version[] };
-const control = "h-10 w-full border border-[var(--border)] bg-[var(--background)] px-3 text-sm outline-none focus:border-[var(--accent)]";
+/** Each field follows the direction of its own text, so Arabic reads right to left. */
+const control = "[unicode-bidi:plaintext] h-10 w-full border border-[var(--border)] bg-[var(--background)] px-3 text-sm outline-none focus:border-[var(--accent)]";
 const textarea = `${control} h-auto py-2`;
 
 function newBlock(type: ContentBlock["type"]): ContentBlock {
@@ -19,12 +20,13 @@ function newBlock(type: ContentBlock["type"]): ContentBlock {
   return { id, type, heading: type === "POLICY" ? "Policy section" : "Text section", body: "Draft content." };
 }
 
-export function ContentEditor({ initialPage }: { initialPage: EditablePage }) {
+export function ContentEditor({ initialPage, translationId }: { initialPage: EditablePage; translationId?: string }) {
   const router = useRouter();
   const [page, setPage] = useState(initialPage);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [blockType, setBlockType] = useState<ContentBlock["type"]>("TEXT");
+  const otherLanguage = page.locale === "ar" ? "English" : "Arabic";
   const updateBlock = (index: number, patch: Record<string, unknown>) => setPage((current) => ({ ...current, blocks: current.blocks.map((block, position) => position === index ? { ...block, ...patch } as ContentBlock : block) }));
   const moveBlock = (index: number, direction: -1 | 1) => setPage((current) => {
     const target = index + direction;
@@ -45,6 +47,16 @@ export function ContentEditor({ initialPage }: { initialPage: EditablePage }) {
     setPage((current) => ({ ...current, ...result.page }));
     setMessage("Page saved and version snapshot created.");
     router.refresh();
+  }
+
+  async function openTranslation() {
+    if (translationId) return router.push(`/admin/content/${translationId}`);
+    setSaving(true); setMessage(null);
+    const response = await fetch("/api/admin/pages", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...page, locale: page.locale === "ar" ? "en" : "ar", status: "DRAFT", scheduledAt: null }) });
+    const result = await response.json();
+    setSaving(false);
+    if (!response.ok) return setMessage(result.message ?? `Unable to create the ${otherLanguage} version`);
+    router.push(`/admin/content/${result.page.id}`);
   }
 
   return (
@@ -77,6 +89,7 @@ export function ContentEditor({ initialPage }: { initialPage: EditablePage }) {
           {message ? <p role="status" className="text-sm text-[var(--muted)]">{message}</p> : null}
         </div>
         <aside className="space-y-5">
+          <section className="border border-[var(--border)] bg-[var(--surface)] p-4"><h2 className="text-xs font-semibold uppercase tracking-[0.12em]">Language</h2><p className="mt-4 text-sm">{page.locale === "ar" ? "Arabic" : "English"}</p><button type="button" disabled={saving} onClick={openTranslation} className="mt-3 h-10 w-full border border-[var(--border)] px-3 text-xs font-semibold uppercase disabled:opacity-50">{translationId ? `Open ${otherLanguage} version` : `Create ${otherLanguage} version`}</button></section>
           <section className="border border-[var(--border)] bg-[var(--surface)] p-4"><h2 className="text-xs font-semibold uppercase tracking-[0.12em]">Publication</h2><label className="mt-4 grid gap-1 text-xs font-semibold uppercase">Status<select value={page.status} onChange={(e) => setPage({ ...page, status: e.target.value })} className={control}><option value="DRAFT">Draft</option><option value="SCHEDULED">Scheduled</option><option value="PUBLISHED">Published</option></select></label>{page.status === "SCHEDULED" ? <label className="mt-3 grid gap-1 text-xs font-semibold uppercase">Publish at<input type="datetime-local" value={page.scheduledAt?.slice(0, 16) ?? ""} onChange={(e) => setPage({ ...page, scheduledAt: e.target.value })} className={control} /></label> : null}<label className="mt-3 grid gap-1 text-xs font-semibold uppercase">Content type<select value={page.contentType} onChange={(e) => setPage({ ...page, contentType: e.target.value })} className={control}><option value="EDITORIAL">Editorial</option><option value="GUIDE">Guide</option><option value="FAQ">FAQ</option><option value="POLICY">Policy</option><option value="SUPPORT">Support</option><option value="LEGAL">Legal</option></select></label></section>
           <section className="border border-[var(--border)] bg-[var(--surface)] p-4"><h2 className="text-xs font-semibold uppercase tracking-[0.12em]">Search preview</h2><label className="mt-4 grid gap-1 text-xs font-semibold uppercase">SEO title<input value={page.seoTitle ?? ""} onChange={(e) => setPage({ ...page, seoTitle: e.target.value })} className={control} /></label><label className="mt-3 grid gap-1 text-xs font-semibold uppercase">SEO description<textarea rows={4} value={page.seoDescription ?? ""} onChange={(e) => setPage({ ...page, seoDescription: e.target.value })} className={textarea} /></label><label className="mt-3 grid gap-1 text-xs font-semibold uppercase">Social image<input value={page.socialImage ?? ""} onChange={(e) => setPage({ ...page, socialImage: e.target.value })} className={control} placeholder="/images/..." /></label><div className="mt-4 border border-[var(--border)] bg-[var(--background)] p-3 text-sm"><p className="font-semibold">{page.seoTitle || page.title}</p><p className="mt-1 text-xs leading-5 text-[var(--muted)]">{page.seoDescription || page.summary || "SEO description preview"}</p></div></section>
           <section className="border border-[var(--border)] bg-[var(--surface)] p-4"><h2 className="text-xs font-semibold uppercase tracking-[0.12em]">Version history</h2><div className="mt-3 max-h-80 divide-y divide-[var(--border)] overflow-y-auto">{page.versions.length ? page.versions.map((version) => <div key={version.id} className="flex items-center justify-between gap-3 py-3"><div><p className="text-sm font-medium">Version {version.version}</p><p className="text-xs text-[var(--muted)]">{new Date(version.createdAt).toLocaleString()} · {version.createdBy}</p></div><button type="button" onClick={async () => { const response = await fetch(`/api/admin/pages/${page.id}/rollback`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ versionId: version.id }) }); const result = await response.json(); if (!response.ok) return setMessage(result.message); setPage((current) => ({ ...current, ...result.page, versions: current.versions })); setMessage(`Restored version ${version.version} as a draft.`); }} className="grid size-8 place-items-center" title="Restore as draft"><RotateCcw className="size-4" /></button></div>) : <p className="py-3 text-xs text-[var(--muted)]">Versions appear after the first save.</p>}</div></section>

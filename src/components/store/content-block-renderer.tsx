@@ -53,7 +53,7 @@ export function ContentBlockRenderer({ blocks, locale = "en" }: { blocks: Conten
                     className="btn btn-on-photo mt-8 w-fit"
                   >
                     {block.ctaLabel}
-                    <ArrowRight className="size-4" />
+                    <ArrowRight className="size-4 rtl:rotate-180" />
                   </Link>
                 ) : null}
               </div>
@@ -117,7 +117,7 @@ export function ContentBlockRenderer({ blocks, locale = "en" }: { blocks: Conten
                     {item.href ? (
                       <Link href={localize(item.href)} className="btn btn-link btn-sm mt-5">
                         {t("Learn more")}
-                        <ArrowRight className="size-4" />
+                        <ArrowRight className="size-4 rtl:rotate-180" />
                       </Link>
                     ) : null}
                   </div>

@@ -11,7 +11,11 @@ export default async function AdminContentEditPage({ params }: { params: Promise
   const row = await prisma.pageContent.findUnique({ where: { id }, include: { versions: { orderBy: { version: "desc" }, take: 30 } } });
   if (!row) notFound();
   const page = mapPageContent(row);
-  return <ContentEditor initialPage={{
+  const translation = await prisma.pageContent.findUnique({
+    where: { slug_locale: { slug: row.slug, locale: row.locale === "ar" ? "en" : "ar" } },
+    select: { id: true },
+  });
+  return <ContentEditor key={page.id} translationId={translation?.id} initialPage={{
     id: page.id,
     slug: page.slug,
     title: page.title,

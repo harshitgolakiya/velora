@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { ArrowLeft, FileText, Plus } from "lucide-react";
 
-type PageRow = { id: string; slug: string; title: string; contentType: string; status: string; updatedAt: string; versionCount: number };
+type PageRow = { id: string; slug: string; title: string; locale: string; contentType: string; status: string; updatedAt: string; versionCount: number };
 
 export function ContentManager({ pages }: { pages: PageRow[] }) {
   const router = useRouter();
@@ -60,7 +60,7 @@ export function ContentManager({ pages }: { pages: PageRow[] }) {
             <div className="divide-y divide-[var(--border)]">
               {pages.length ? pages.map((page) => (
                 <button key={page.id} type="button" onClick={() => router.push(`/admin/content/${page.id}`)} className="grid w-full gap-3 px-5 py-4 text-left transition hover:bg-[var(--hover)] sm:grid-cols-[1fr_160px_120px_110px] sm:items-center">
-                  <span className="flex min-w-0 items-center gap-3"><FileText className="size-4 shrink-0 text-[var(--muted)]" /><span className="min-w-0"><span className="block truncate font-medium">{page.title}</span><span className="block text-xs text-[var(--muted)]">/{page.slug}</span></span></span>
+                  <span className="flex min-w-0 items-center gap-3"><FileText className="size-4 shrink-0 text-[var(--muted)]" /><span className="min-w-0"><span className="block truncate font-medium">{page.title}</span><span className="block text-xs text-[var(--muted)]">/{page.slug} · {page.locale === "ar" ? "Arabic" : "English"}</span></span></span>
                   <span className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">{page.contentType}</span>
                   <span className="text-xs font-semibold uppercase">{page.status}</span>
                   <span className="text-xs text-[var(--muted)]">{page.versionCount} versions</span>

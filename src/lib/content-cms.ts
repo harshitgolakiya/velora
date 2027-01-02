@@ -2,6 +2,8 @@ import "server-only";
 
 import type { Metadata } from "next";
 import { z } from "zod";
+import { requestLocale } from "./cms";
+import type { Locale } from "./i18n-shell";
 import { localizedAlternates } from "./seo";
 import { prisma } from "./prisma";
 
@@ -58,7 +60,7 @@ export const pageContentInputSchema = z.object({
   blocks: z.array(contentBlockSchema).max(40),
   contentType: z.enum(["EDITORIAL", "FAQ", "POLICY", "SUPPORT", "LEGAL", "GUIDE"]),
   status: z.enum(["DRAFT", "SCHEDULED", "PUBLISHED"]),
-  locale: z.string().trim().min(2).max(8).default("en"),
+  locale: z.enum(["en", "ar"]).default("en"),
   seoTitle: safeText.max(70).optional().nullable(),
   seoDescription: safeText.max(170).optional().nullable(),
   socialImage: safeMedia.optional().nullable(),
@@ -90,11 +92,13 @@ export async function publishDuePageContent(now = new Date()) {
   });
 }
 
-export async function getPublishedPageContent(slug: string) {
-  const page = await prisma.pageContent.findUnique({ where: { slug } });
-  return page && isPageContentPublic(page.status, page.scheduledAt)
-    ? { ...page, blocks: parseContentBlocks(page.blocks) }
-    : null;
+/** The page in the shopper's language, or in English while no translation is published. */
+export async function getPublishedPageContent(slug: string, locale?: Locale) {
+  const wanted = locale ?? await requestLocale();
+  const versions = await prisma.pageContent.findMany({ where: { slug, locale: { in: [wanted, "en"] } } });
+  const published = versions.filter((page) => isPageContentPublic(page.status, page.scheduledAt));
+  const page = published.find((version) => version.locale === wanted) ?? published[0];
+  return page ? { ...page, blocks: parseContentBlocks(page.blocks) } : null;
 }
 
 export async function getPageContentMetadata({
@@ -102,13 +106,15 @@ export async function getPageContentMetadata({
   path,
   title,
   description,
+  locale,
 }: {
   slug: string;
   path: string;
   title: string;
   description?: string;
+  locale?: Locale;
 }): Promise<Metadata> {
-  const page = await getPublishedPageContent(slug);
+  const page = await getPublishedPageContent(slug, locale);
   const metadataTitle = page?.seoTitle || page?.title || title;
   const metadataDescription = page?.seoDescription || page?.summary || description;
   const images = page?.socialImage ? [page.socialImage] : undefined;

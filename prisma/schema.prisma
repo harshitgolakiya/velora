@@ -1317,7 +1317,7 @@ model ScheduledReport {
 
 model PageContent {
   id             String               @id @default(cuid())
-  slug           String               @unique
+  slug           String
   title          String
   summary        String?
   body           String
@@ -1334,6 +1334,7 @@ model PageContent {
   createdAt      DateTime             @default(now())
   updatedAt      DateTime             @updatedAt
 
+  @@unique([slug, locale])
   @@index([status, scheduledAt])
   @@index([contentType, status])
 }

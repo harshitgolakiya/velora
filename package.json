@@ -32,6 +32,7 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:seed": "tsx prisma/seed.ts",
     "content:seed": "tsx scripts/seed-page-content.ts",
+    "content:seed:ar": "tsx scripts/seed-arabic-page-content.ts",
     "import:woocommerce": "tsx scripts/import-woocommerce-products.ts"
   },
   "dependencies": {

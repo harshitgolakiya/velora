@@ -54,7 +54,7 @@ const pages: PageSeed[] = [
 async function main() {
   for (const page of pages) {
     await prisma.pageContent.upsert({
-      where: { slug: page.slug },
+      where: { slug_locale: { slug: page.slug, locale: "en" } },
       update: {
         ...page,
         body: "",

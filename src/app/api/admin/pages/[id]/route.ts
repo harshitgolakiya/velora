@@ -34,7 +34,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
       publishedAt: data.status === "PUBLISHED" ? existing.publishedAt ?? new Date() : null,
     },
   });
-  await recordAdminActivity({ actor: auth.access.email, action: "page_content.updated", entityType: "PageContent", entityId: page.id, metadata: { slug: page.slug, status: page.status } });
+  await recordAdminActivity({ actor: auth.access.email, action: "page_content.updated", entityType: "PageContent", entityId: page.id, metadata: { slug: page.slug, locale: page.locale, status: page.status } });
   revalidatePath(`/${existing.slug}`);
   if (existing.slug !== page.slug) revalidatePath(`/${page.slug}`);
   return NextResponse.json({ page: mapPageContent(page) });
